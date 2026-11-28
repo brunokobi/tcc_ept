@@ -6,12 +6,14 @@
 3. Looks up the known items listed in sintese.md §5.2 by title.
 Writes the candidates to docs/revisao/busca/S5_bola_de_neve.csv for screening.
 
-Usage: python scripts/snowball_literature.py
+Usage: python scripts/snowball_literature.py [--frente]
+(--frente: forward snowballing, works citing the included studies → S6_bola_de_neve_frente.csv)
 """
 
 from __future__ import annotations
 
 import re
+import sys
 import time
 from collections import Counter
 
@@ -74,8 +76,40 @@ def describe(ids: list[str]) -> list[dict]:
     return rows
 
 
+def forward(tri: pd.DataFrame) -> pd.DataFrame:
+    """Works citing the included studies (forward snowballing), first page of 200 per study."""
+    seen = set(tri.openalex.dropna().map(work_id))
+    inc = tri[tri.incluido == "sim"].openalex.dropna().map(work_id).tolist()
+    rows, count = {}, Counter()
+    for wid in inc:
+        data = get(API, {"filter": f"cites:{wid}", "per-page": 200,
+                         "select": "id,display_name,publication_year,doi,authorships,"
+                                   "primary_location"})
+        for w in data.get("results", []):
+            k = work_id(w["id"])
+            count[k] += 1
+            if k in seen or k in rows:
+                continue
+            src = ((w.get("primary_location") or {}).get("source") or {}).get("display_name")
+            rows[k] = {"openalex": w["id"], "titulo": w.get("display_name") or "",
+                       "ano": w.get("publication_year"), "doi": w.get("doi"), "fonte": src,
+                       "autores": "; ".join(a["author"]["display_name"]
+                                            for a in w.get("authorships", [])[:6])}
+        time.sleep(0.3)
+    out = pd.DataFrame(rows.values())
+    out["cita_incluidos"] = out.openalex.map(lambda u: count[work_id(u)])
+    out = out[out.ano.fillna(0) >= 2008]
+    keep = (out.cita_incluidos >= 2) | out.titulo.str.contains(TERMS)
+    return out[keep].assign(origem="cita_os_incluidos").reset_index(drop=True)
+
+
 def main() -> None:
     tri = pd.read_csv(REV / "triagem.csv", dtype=str)
+    if "--frente" in sys.argv:
+        out = forward(tri)
+        out.to_csv(REV / "busca" / "S6_bola_de_neve_frente.csv", index=False)
+        print(f"candidatos (para frente): {len(out)}")
+        return
     seen = set(tri.openalex.dropna().map(work_id))
     inc = tri[tri.incluido == "sim"].openalex.dropna().map(work_id).tolist()
     cites = Counter()

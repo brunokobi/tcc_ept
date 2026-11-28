@@ -40,17 +40,17 @@ O modelo de integração de Tinto (1975) explica a evasão pela integração aca
 
 ### 2.3 Revisão sistemática
 
-A revisão seguiu um protocolo PRISMA (`docs/revisao/`). A busca foi feita na OpenAlex, que indexa SciELO, periódicos com DOI e repositórios de teses e dissertações, com quatro expressões de busca em título e resumo para publicações de 2008 em diante. Foram identificados 478 registros (471 sem duplicatas), dos quais 43 atenderam aos critérios de inclusão. A bola de neve pelas referências dos incluídos acrescentou 14 estudos, num total de 57: 11 sobre território e EPT (A), 10 sobre evasão na Rede Federal (B), 12 sobre evasão em cursos técnicos EaD (C) e 24 sobre choques de demanda de trabalho e escolarização (D). A triagem foi feita por modelo de linguagem e revisada pelo pesquisador [a confirmar], o que é declarado como limitação.
+A revisão seguiu um protocolo PRISMA (`docs/revisao/`). A busca foi feita na OpenAlex, que indexa SciELO, periódicos com DOI e repositórios de teses e dissertações, com quatro expressões de busca em título e resumo para publicações de 2008 em diante. Foram identificados 478 registros (471 sem duplicatas), dos quais 43 atenderam aos critérios de inclusão. A bola de neve para trás (referências dos incluídos) e para frente (estudos que os citam) acrescentou 50 estudos, num total de 93: 12 sobre território e EPT (A), 21 sobre evasão na Rede Federal (B), 14 sobre evasão em cursos técnicos EaD (C) e 46 sobre choques de demanda de trabalho e escolarização (D). A triagem foi feita por modelo de linguagem e revisada pelo pesquisador [a confirmar], o que é declarado como limitação.
 
 **Território e EPT (A).** Os estudos brasileiros que ligam a evasão ao território ou ao mercado de trabalho são qualitativos ou locais: cursos subsequentes no Rio Grande do Sul e desenvolvimento regional (BROSE; PEREIRA, 2025), leituras críticas de território, trabalho e abandono (SOUZA; LIMA, 2026; SANTOS, 2026), o paradoxo entre demanda e evasão no PROEJA (OLIVEIRA NETO, 2025) e a relação entre mão de obra do setor sucroenergético e oferta de cursos (SILVA, 2023). O estudo mais próximo em método cruza dados acadêmicos do IFCE com RAIS e CBO, mas o desfecho é a inserção no emprego, não a evasão (SILVA et al., 2025). Carvalho, Zotti e Brandt (2025) analisam a relação entre APLs e cursos integrados num campus do IFC.
 
-**Evasão na Rede Federal (B).** Há diagnósticos institucionais (SILVEIRA, 2017), estudos sobre permanência na Rede (DUARTE, 2019), sobre eficiência de cursos técnicos (ALVES, 2019) e sobre a política de permanência e êxito (OLIVEIRA; LIMA, 2026). Castro et al. (2020) comparam de forma descritiva a eficiência acadêmica de cursos subsequentes EaD e presenciais, antecedente direto de H2.
+**Evasão na Rede Federal (B).** Há diagnósticos institucionais (SILVEIRA, 2017), estudos sobre permanência na Rede (DUARTE, 2019), sobre eficiência de cursos técnicos (ALVES, 2019) e sobre a política de permanência e êxito (OLIVEIRA; LIMA, 2026). Estudos de escala nacional ou de rede descrevem a evasão nos institutos federais ao longo do tempo (SCHWERZ et al., 2022), seus motivos (FERNANDES; SILVA, 2024) e a organização dos dados da PNP para analisá-la (OLIVEIRA et al., 2024), sem variável territorial. Castro et al. (2020) comparam de forma descritiva a eficiência acadêmica de cursos subsequentes EaD e presenciais, antecedente direto de H2.
 
 **EaD técnica (C).** Predominam levantamentos de causas da evasão (FAVERET FILHO et al., 2019; COELHO et al., 2020; NEVES; MOURA, 2021; LIMA et al., 2021) e modelos preditivos com dados do ambiente virtual (QUEIROGA et al., 2017; 2018; TAMADA, 2022). O foco é o estudante e a plataforma, não o contexto econômico.
 
-**Choques de demanda e escolarização (D).** A evidência internacional mostra que o custo de oportunidade afeta a decisão de estudar. O *boom* do carvão nos Estados Unidos reduziu a matrícula de jovens (BLACK; MCKINNISH; SANDERS, 2005); booms imobiliários reduziram o ingresso no ensino superior (CHARLES; HURST; NOTOWIDIGDO, 2018) e aumentaram o abandono do ensino médio na Espanha (APARICIO, 2010); a expansão do *fracking* reduziu a escolaridade de homens jovens (CASCIO; NARAYAN, 2022); empregos industriais de exportação elevaram o abandono escolar no México (ATKIN, 2016). Na direção oposta, desemprego juvenil local mantém estudantes na escola (CLARK, 2011), e mercados locais explicam parte da evasão no ensino médio norueguês (VON SIMSON, 2015). No Brasil, Manacorda et al. (2010) relacionam a demanda local por trabalho ao trabalho infantil. Esses estudos sustentam H1b e o desenho *shift-share* (BARTIK, 1991; GOLDSMITH-PINKHAM; SORKIN; SWIFT, 2020; BORUSYAK; HULL; JARAVEL, 2022).
+**Choques de demanda e escolarização (D).** A evidência internacional mostra que o custo de oportunidade afeta a decisão de estudar. O *boom* do carvão nos Estados Unidos reduziu a matrícula de jovens (BLACK; MCKINNISH; SANDERS, 2005); booms imobiliários reduziram o ingresso no ensino superior (CHARLES; HURST; NOTOWIDIGDO, 2018) e aumentaram o abandono do ensino médio na Espanha (APARICIO, 2010); a expansão do *fracking* reduziu a escolaridade de homens jovens (CASCIO; NARAYAN, 2022); empregos industriais de exportação elevaram o abandono escolar no México (ATKIN, 2016). Na direção oposta, desemprego juvenil local mantém estudantes na escola (CLARK, 2011), e mercados locais explicam parte da evasão no ensino médio norueguês (VON SIMSON, 2015). No Brasil, Manacorda et al. (2010) relacionam a demanda local por trabalho ao trabalho infantil. O paralelo mais próximo da aderência estrutural medida aqui é Díaz-Serrano e Nilsson (2018; 2020), que relacionam a evasão escolar na Espanha à estrutura setorial e de qualificação dos mercados de trabalho locais, sem o vínculo entre cada curso e os setores que ele atende. Esses estudos sustentam H1b e o desenho *shift-share* (BARTIK, 1991; GOLDSMITH-PINKHAM; SORKIN; SWIFT, 2020; BORUSYAK; HULL; JARAVEL, 2022).
 
-**Lacuna.** Nenhum estudo encontrado mede a aderência entre curso e estrutura produtiva do território com dados administrativos em escala nacional e a relaciona à evasão. H1b tem base internacional; H1a e H2 não têm teste quantitativo nacional anterior no Brasil.
+**Lacuna.** Nenhum estudo brasileiro encontrado mede a aderência entre curso e estrutura produtiva do território com dados administrativos em escala nacional e a relaciona à evasão. H1b tem base internacional; H1a e H2 não têm teste quantitativo nacional anterior no Brasil.
 
 ### 2.4 Modelos de linguagem como instrumento de medida
 
@@ -207,11 +207,17 @@ CLARK, D. Do recessions keep students in school? The impact of youth unemploymen
 
 COELHO, M. G. S. C. et al. Evasão nos cursos da educação profissional técnica de nível médio na modalidade a distância. *Research, Society and Development*, v. 9, n. 9, 2020. DOI: 10.33448/rsd-v9i9.6306.
 
+DÍAZ-SERRANO, L.; NILSSON, W. *School dropouts and the local labor markets: the role of the skills structure of the employment*. Working paper, 2018.
+
+DÍAZ-SERRANO, L.; NILSSON, W. The regional anatomy of school dropouts in Spain: the role of the industry structure of local labour markets. *SSRN Electronic Journal*, 2020. DOI: 10.2139/ssrn.3596687.
+
 DORE, R.; LÜSCHER, A. Z. Permanência e evasão na educação técnica de nível médio em Minas Gerais. *Cadernos de Pesquisa*, v. 41, n. 144, p. 770-789, 2011.
 
 DUARTE, A. M. S. *A cartografia da permanência estudantil nos cursos de nível médio da Rede Federal de Educação*. 2019.
 
 FAVERET FILHO, P. S. C. et al. Evasão escolar em cursos de educação profissional a distância: um levantamento de suas principais causas. *Brazilian Journal of Development*, 2019. DOI: 10.34117/bjdv5n7-014.
+
+FERNANDES, T.; SILVA, E. M. Desafios ocultos: o que leva estudantes a abandonarem a educação profissional e tecnológica no Brasil? *Revista Educação, Cultura e Sociedade*, v. 14, n. 2, 2024. DOI: 10.30681/ecs.v14i2.12931.
 
 FRIGOTTO, G.; CIAVATTA, M.; RAMOS, M. (org.). *Ensino médio integrado: concepção e contradições*. São Paulo: Cortez, 2005.
 
@@ -229,6 +235,8 @@ MANACORDA, M. et al. Local labor demand and child work. *Research in Labor Econo
 
 NEVES, J. M.; MOURA, D. L. Evasão escolar na educação a distância: evidências de uma instituição federal de ensino. *TICs & EaD em Foco*, v. 7, n. 1, 2021. DOI: 10.18817/ticsead.v7i1.520.
 
+OLIVEIRA, I. S.; ANDRADE, F. G.; et al. Construção de um data warehouse para uma análise multidimensional da evasão escolar: estudo de caso da Plataforma Nilo Peçanha. *Revista Principia*, 2024. DOI: 10.18265/1517-0306a2022id7235.
+
 OLIVEIRA NETO, J. C. *O paradoxo da demanda versus o insucesso e evasão dos cursos de formação – PROEJA no IFPA*. 2025.
 
 OLIVEIRA, W. N.; LIMA, R. S. 10 anos da política de permanência e êxito da Rede Federal: elementos iniciais de avaliação. In: SEMINÁRIO DE INICIAÇÃO CIENTÍFICA E TECNOLÓGICA DO IFG. *Anais* [...]. 2026.
@@ -244,6 +252,8 @@ QUEIROGA, E. M. et al. Modelo de predição da evasão de estudantes em cursos t
 ROVAI, A. P. In search of higher persistence rates in distance education online programs. *The Internet and Higher Education*, v. 6, n. 1, p. 1-16, 2003.
 
 SANTOS, R. P. Educação profissional e empregabilidade: a evasão escolar como expressão das contradições do mercado de trabalho. *Revista Científica Multidisciplinar Núcleo do Conhecimento*, 2026. DOI: 10.5281/zenodo.23028921.
+
+SCHWERZ, D. L. et al. "Este aluno não vem mais, professor!": um estudo sobre evasão escolar na educação profissional tecnológica dos institutos federais – 2014 a 2022. *Enciclopédia Biosfera*, 2022. DOI: 10.18677/encibio_2022d35.
 
 SILVA, J. D. *A necessidade de mão de obra qualificada no setor sucroenergético e os cursos técnicos no interior do estado de São Paulo*. 2023. Dissertação (Mestrado) – Universidade de São Paulo. DOI: 10.11606/d.74.2023.tde-09092024-104814.
 

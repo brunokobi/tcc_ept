@@ -1,6 +1,6 @@
 # Revisão sistemática: busca, triagem e síntese preliminar
 
-> Versão 1.1, 2026-11-28 (v1 em 2026-11-21; bola de neve em 2026-11-28). Triagem por título e resumo feita por LLM (Claude Opus 5.5), nos moldes da ADR-0004. Precisa ser revisada pelo pesquisador e completada com as bases que exigem acesso manual (seção 5). As afirmações sobre cada estudo vêm só do título e do resumo; o texto completo ainda não foi lido.
+> Versão 1.2, 2026-11-28 (v1 em 2026-11-21; bola de neve para trás e para frente em 2026-11-28). Triagem por título e resumo feita por LLM (Claude Opus 5.5), nos moldes da ADR-0004. Precisa ser revisada pelo pesquisador e completada com as bases que exigem acesso manual (seção 5). As afirmações sobre cada estudo vêm só do título e do resumo; o texto completo ainda não foi lido.
 
 ## 1. Busca (reproduzível)
 - **Base:** OpenAlex (indexa SciELO, periódicos com DOI, BDTD/RCAAP/LA Referencia e repositórios). Script em `scripts/search_literature.py`; registros brutos em `docs/revisao/busca/`.
@@ -40,8 +40,13 @@
 | Incluídos pela busca | 43 (A 10, B 7, C 12, D 14) |
 | Bola de neve: candidatos (referências dos incluídos + estudos conhecidos, `scripts/snowball_literature.py`) | 118 |
 | Bola de neve: excluídos pelo título | 104 |
-| Bola de neve: incluídos | 14 (A 1, B 3, D 10) |
-| **Total incluído** | **57** (A 11, B 10, C 12, D 24) |
+| Bola de neve: incluídos | 14 (A 1, B 3, D 10), depois 17 com a revisão de 3 exclusões (abaixo) |
+| Bola de neve para frente: candidatos (estudos que citam os incluídos, `snowball_literature.py --frente`) | 525 |
+| Para frente: lista curta pelos termos dos critérios (os demais excluídos pelo título) | 59 |
+| Para frente: incluídos | 33 (A 1, B 11, C 2, D 19) |
+| **Total incluído** | **93** (A 12, B 21, C 14, D 46) |
+
+Revisão de consistência (2026-11-28): três estudos sobre choques de mercado de trabalho e evasão ou matrícula no ensino superior, excluídos na bola de neve para trás como "só ensino superior", foram incluídos em D, porque a categoria D abrange todos os níveis (como Charles, Hurst e Notowidigdo, 2018). A regra "excluir estudos só do ensino superior" vale para as categorias A a C. Na bola de neve para frente, 466 dos 525 candidatos saíram por um filtro automático de termos dos critérios aplicado ao título; essa etapa precisa de conferência humana.
 
 Detalhe por registro: `docs/revisao/triagem.csv`.
 
@@ -55,7 +60,7 @@ Detalhe por registro: `docs/revisao/triagem.csv`.
 - Hellmann (2016), observatório de indicadores do IFPR para planejar a oferta;
 - (bola de neve) estudo sobre a expansão da Rede Federal e o desenvolvimento regional no Ceará (2025).
 
-O mais próximo, em método, é Silva et al. (2025). Eles cruzam dados acadêmicos do IFCE com RAIS e CBO, mas o desfecho é a inserção no emprego, não a evasão. **Nenhum estudo encontrado mede a aderência curso × estrutura produtiva do território com dados administrativos em escala nacional e a relaciona à evasão.** Essa é a lacuna do TCC.
+O mais próximo, em método, é Silva et al. (2025). Eles cruzam dados acadêmicos do IFCE com RAIS e CBO, mas o desfecho é a inserção no emprego, não a evasão. **Nenhum estudo brasileiro encontrado mede a aderência curso × estrutura produtiva do território com dados administrativos em escala nacional e a relaciona à evasão.** Essa é a lacuna do TCC. O paralelo internacional mais próximo, achado na bola de neve para frente, é Díaz-Serrano e Nilsson (2018; 2020), que relacionam a evasão escolar na Espanha à estrutura setorial e de qualificação dos mercados de trabalho locais, sem o vínculo curso a curso.
 
 **B. Evasão na Rede Federal.**
 - Silveira (2017), IFSP;
@@ -64,6 +69,8 @@ O mais próximo, em método, é Silva et al. (2025). Eles cruzam dados acadêmic
 - Oliveira e Lima (2026), 10 anos da política de permanência e êxito.
 
 A bola de neve acrescentou Dore e Lüscher (2011), evasão no ensino técnico de MG em escala estadual, uma análise da auditoria do TCU sobre evasão na Rede Federal (2025) e uma revisão integrativa sobre evasão no PROEJA (2021).
+
+A bola de neve para frente trouxe estudos de escala nacional ou de rede, todos descritivos e sem variável territorial: evasão na EPT dos institutos federais de 2014 a 2022 (SCHWERZ et al., 2022), motivos de abandono da EPT no Brasil (FERNANDES; SILVA, 2024), um *data warehouse* da evasão com dados da PNP (OLIVEIRA et al., 2024) e revisões sobre evasão na EPT e nos IFs.
 
 Castro et al. (2020) comparam a eficiência acadêmica de cursos subsequentes EaD e presenciais, de forma descritiva. É o antecedente direto de H2.
 
@@ -84,6 +91,8 @@ O foco é o aluno e a plataforma, não o contexto econômico.
 - Chuan e Zhang (2025), com instrumentos shift-share.
 
 A bola de neve acrescentou Charles, Hurst e Notowidigdo (2018), Cascio e Narayan (fracking), Jensen (2012), Oster e Steinberg (2013), Aparicio (boom imobiliário na Espanha), Clark (2011, desemprego juvenil na Inglaterra), Emery, Ferrer e Green (2012, booms de recursos), Shah e Steinberg (2017, choques de chuva), o estudo dos cassinos indígenas (2008) e um estudo de ciclo econômico e conclusão do ensino médio (2014). Black, McKinnish e Sanders (2005) é anterior ao recorte e entra só como referência clássica. Goldsmith-Pinkham et al. (2020) e Borusyak et al. (2022) entram no método, não na revisão.
+
+A bola de neve para frente acrescentou 19 estudos em D, entre eles booms de petróleo e gás e escolaridade nos EUA, condições do mercado de trabalho local e transição para a formação profissional na Alemanha e na Áustria, desemprego local e decisões pós-obrigatórias no Reino Unido e o desemprego da área do curso como preditor de evasão.
 
 Isso fundamenta H1b e o uso de Bartik. Bessey e Backes-Gellner (2008) e LaForest (2022) tratam de evasão e escolha na educação profissional.
 

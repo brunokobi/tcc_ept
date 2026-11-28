@@ -309,7 +309,7 @@ def fig_sentinel(idx: dict) -> dict:
 
 def fig_prisma() -> dict:
     tri = pd.read_csv(ROOT / "docs" / "revisao" / "triagem.csv", dtype=str)
-    snow = tri.busca == "S5_bola_de_neve"
+    snow = tri.busca.str.startswith(("S5", "S6"))
     main_, sb = tri[~snow], tri[snow]
     yes = tri.incluido == "sim"
     inc_main = main_[main_.incluido == "sim"]
