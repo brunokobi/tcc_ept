@@ -14,7 +14,7 @@ Desfecho principal: **evasão** do ciclo. Desfecho secundário: **conclusão**.
 ## 3. Dados
 - **PNP, eficiência acadêmica, edições 2018–2023:** cada ciclo aparece uma vez, na edição seguinte ao fim previsto, com a situação final das matrículas. Ciclos técnicos de 2011 a 2022 somam 22.316 ciclos, 1.855 deles EaD. Em 2018 o código do ciclo foi reconstruído (spec 01).
 - **RAIS, vínculos ativos em 31/12, 2012–2025:** agregados por região imediata do IBGE × subclasse CNAE 2.3 (harmonizada) × ano.
-- **CNCT 4ª ed.**, mapa CNAE → curso pelo classificador T (spec 02). O eixo principal foi avaliado no teste: macro-F1 0,83 [0,75; 0,88] contra a referência LLM. Os pesos multicurso vêm da segunda passada (ADR-0005). O caminho O (CBO) entra como robustez.
+- **CNCT 4ª ed.**, mapa CNAE → curso pelo classificador T (spec 02). O eixo principal foi avaliado no teste: macro-F1 0,83 [0,75; 0,88] contra a referência LLM. Uma anotação cega por um terceiro LLM de 80 subclasses do teste concorda com a referência (alfa 0,86); a validação humana dessa subamostra é reportada quando disponível. Os pesos multicurso vêm da segunda passada (ADR-0005). O caminho O (CBO) entra como robustez.
 - **Inclusão:** ciclo de curso técnico (integrado, concomitante, subsequente e PROEJA) com curso casado ao CNCT (99,99%), Q definido (L > 0; 98% dos ciclos e 96% dos EaD, ADR-0005) e **≥ 5 matrículas** (exclui 1,5%).
 
 ## 4. Conhecimento prévio dos dados

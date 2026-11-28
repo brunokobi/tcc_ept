@@ -76,7 +76,7 @@ Para medir quanto do emprego de um território está ligado a um curso, cada sub
 
 **Caminho O (ocupações).** O peso `w_O(s, c)` é a fração dos vínculos nacionais da subclasse que está nas ocupações CBO associadas ao curso pelo próprio CNCT. Esse caminho não usa texto nem modelo de linguagem e serve para validar o caminho T.
 
-**Avaliação.** Uma amostra de 300 subclasses, estratificada por seção da CNAE e faixa de emprego, foi dividida antes de qualquer ajuste em desenvolvimento (99) e teste (201). Na falta de um segundo avaliador humano, a amostra foi anotada por um modelo de linguagem diferente dos usados no classificador, sem acesso às saídas dele (ADR-0004). As métricas medem, portanto, a concordância com essa referência, não com julgamento humano; a validação humana de uma subamostra de 80 subclasses está em andamento [preencher].
+**Avaliação.** Uma amostra de 300 subclasses, estratificada por seção da CNAE e faixa de emprego, foi dividida antes de qualquer ajuste em desenvolvimento (99) e teste (201). Na falta de um segundo avaliador humano, a amostra foi anotada por um modelo de linguagem diferente dos usados no classificador, sem acesso às saídas dele (ADR-0004). As métricas medem, portanto, a concordância com essa referência, não com julgamento humano. Para verificar se a referência depende do modelo que a gerou, uma subamostra de 80 subclasses do teste foi anotada às cegas por um terceiro modelo de linguagem, de outra versão, sem acesso à referência nem ao classificador: a concordância com a referência foi alta (alfa de Krippendorff de 0,86; 94% aceitando os eixos secundários), com divergências concentradas em eixos vizinhos. A validação humana da mesma subamostra está em andamento [preencher].
 
 ### 4.2 Índices
 

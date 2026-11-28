@@ -1,0 +1,80 @@
+{
+  "anotador": "llm:claude-sonnet-5-5 (independente, cego)",
+  "n": 80,
+  "anotador_x_referencia_llm": {
+    "alfa_krippendorff": 0.8565,
+    "acuracia": 0.875,
+    "acuracia_aceitando_secundarios": 0.9375,
+    "acuracia_confianca_3": 0.9778
+  },
+  "anotador_x_classificador_T": {
+    "acuracia": 0.85,
+    "macro_f1": 0.792,
+    "ic95": [
+      0.6686,
+      0.8959
+    ]
+  },
+  "divergencias": [
+    {
+      "cnae_subclasse": "8030700",
+      "anotador": "Segurança",
+      "referencia_llm": "Não se aplica (nenhum curso técnico)",
+      "classificador_T": "Não se aplica (nenhum curso técnico)"
+    },
+    {
+      "cnae_subclasse": "3314722",
+      "anotador": "Produção Industrial",
+      "referencia_llm": "Controle e Processos Industriais",
+      "classificador_T": "Controle e Processos Industriais"
+    },
+    {
+      "cnae_subclasse": "8012900",
+      "anotador": "Segurança",
+      "referencia_llm": "Não se aplica (nenhum curso técnico)",
+      "classificador_T": "Infraestrutura"
+    },
+    {
+      "cnae_subclasse": "2721000",
+      "anotador": "Produção Industrial",
+      "referencia_llm": "Controle e Processos Industriais",
+      "classificador_T": "Controle e Processos Industriais"
+    },
+    {
+      "cnae_subclasse": "2670101",
+      "anotador": "Produção Industrial",
+      "referencia_llm": "Controle e Processos Industriais",
+      "classificador_T": "Ambiente e Saúde"
+    },
+    {
+      "cnae_subclasse": "8592901",
+      "anotador": "Produção Cultural e Design",
+      "referencia_llm": "Desenvolvimento Educacional e Social",
+      "classificador_T": "Produção Cultural e Design"
+    },
+    {
+      "cnae_subclasse": "8599604",
+      "anotador": "Gestão e Negócios",
+      "referencia_llm": "Desenvolvimento Educacional e Social",
+      "classificador_T": "Gestão e Negócios"
+    },
+    {
+      "cnae_subclasse": "8630502",
+      "anotador": "Não se aplica (nenhum curso técnico)",
+      "referencia_llm": "Ambiente e Saúde",
+      "classificador_T": "Ambiente e Saúde"
+    },
+    {
+      "cnae_subclasse": "8592999",
+      "anotador": "Produção Cultural e Design",
+      "referencia_llm": "Desenvolvimento Educacional e Social",
+      "classificador_T": "Produção Cultural e Design"
+    },
+    {
+      "cnae_subclasse": "2823200",
+      "anotador": "Produção Industrial",
+      "referencia_llm": "Controle e Processos Industriais",
+      "classificador_T": "Controle e Processos Industriais"
+    }
+  ]
+}

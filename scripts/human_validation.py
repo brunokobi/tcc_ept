@@ -10,6 +10,9 @@
    Output: docs/resultados/validacao-humana.json.
 
 Usage: python scripts/human_validation.py sortear | avaliar [--planilha caminho.xlsx]
+       python scripts/human_validation.py avaliar-llm --respostas r.json --anotador llm:<modelo>
+(avaliar-llm: independent LLM annotation of the same sample; NOT a human validation, written to
+docs/resultados/validacao-llm-independente.json)
 """
 
 from __future__ import annotations
@@ -17,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -36,6 +40,7 @@ N = 80
 SHEET = ROOT / "annotation" / "validacao_humana.xlsx"
 IDS = REFERENCE / "validacao_humana_amostra.csv"
 OUT = ROOT / "docs" / "resultados" / "validacao-humana.json"
+OUT_LLM = ROOT / "docs" / "resultados" / "validacao-llm-independente.json"
 
 
 def allocate(counts: pd.Series, n: int, floor: int = 2) -> pd.Series:
@@ -126,6 +131,23 @@ def evaluate(path) -> dict:
     done = human[human.eixo_principal.notna() & (human.eixo_principal.astype(str).str.strip() != "")]
     if len(done) < 0.9 * len(human):
         sys.exit(f"Planilha incompleta: {len(done)} de {len(human)} linhas com eixo_principal.")
+    return compare(done, "humano", OUT)
+
+
+def evaluate_llm(path, label: str) -> dict:
+    """Independent LLM annotation (JSON list with cnae_subclasse, eixo_principal, confianca).
+    NOT a human validation: it measures whether the LLM reference depends on the model that
+    produced it. Output in a separate file."""
+    r = pd.DataFrame(json.loads(Path(path).read_text(encoding="utf-8")))
+    r["cnae_subclasse"] = r.cnae_subclasse.astype(str).str.zfill(7)
+    r = r.rename(columns={"confianca": "confianca_1a3"})
+    ids = pd.read_csv(IDS, dtype=str)
+    if set(r.cnae_subclasse) != set(ids.cnae_subclasse):
+        sys.exit("As respostas não cobrem exatamente a amostra sorteada.")
+    return compare(r, label, OUT_LLM)
+
+
+def compare(done: pd.DataFrame, label: str, out_path) -> dict:
     gold = pd.read_csv(REFERENCE / "gold_v1.csv", dtype=str)
     final = pd.read_parquet(PROCESSED / "map_t_llm_final.parquet")
     m = done[["cnae_subclasse", "eixo_principal", "confianca_1a3"]].rename(
@@ -141,8 +163,9 @@ def evaluate(path) -> dict:
     f1, lo, hi = bootstrap_f1(hum_gold, m[["cnae_subclasse", "eixo_pred"]])
     conf = pd.to_numeric(m.confianca_1a3, errors="coerce")
     out = {
+        "anotador": label,
         "n": len(m),
-        "humano_x_referencia_llm": {
+        "anotador_x_referencia_llm": {
             "alfa_krippendorff": round(krippendorff_nominal(m[["humano", "eixo_principal"]]), 4),
             "acuracia": round(float((m.humano == m.eixo_principal).mean()), 4),
             "acuracia_aceitando_secundarios": round(float(
@@ -150,22 +173,25 @@ def evaluate(path) -> dict:
             "acuracia_confianca_3": round(float((m.humano == m.eixo_principal)[conf == 3].mean()), 4)
             if (conf == 3).any() else None,
         },
-        "humano_x_classificador_T": {
+        "anotador_x_classificador_T": {
             "acuracia": round(float(t_vs_h.loc[t_vs_h.eixo == "micro", "f1"].iat[0]), 4),
             "macro_f1": round(f1, 4), "ic95": [round(lo, 4), round(hi, 4)],
         },
         "divergencias": m.loc[m.humano != m.eixo_principal,
                               ["cnae_subclasse", "humano", "eixo_principal", "eixo_pred"]]
-        .to_dict(orient="records"),
+        .rename(columns={"humano": "anotador", "eixo_principal": "referencia_llm",
+                         "eixo_pred": "classificador_T"}).to_dict(orient="records"),
     }
-    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
     return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("acao", choices=["sortear", "avaliar"])
+    ap.add_argument("acao", choices=["sortear", "avaliar", "avaliar-llm"])
     ap.add_argument("--planilha", default=str(SHEET))
+    ap.add_argument("--respostas", help="avaliar-llm: JSON com as respostas do LLM independente")
+    ap.add_argument("--anotador", default="llm", help="avaliar-llm: rótulo do anotador")
     a = ap.parse_args()
     if a.acao == "sortear":
         if SHEET.exists():
@@ -175,7 +201,7 @@ def main() -> None:
         write_sheet(ids)
         print(f"{len(ids)} subclasses → {SHEET}")
     else:
-        out = evaluate(a.planilha)
+        out = evaluate(a.planilha) if a.acao == "avaliar" else evaluate_llm(a.respostas, a.anotador)
         print(json.dumps({k: v for k, v in out.items() if k != "divergencias"}, indent=2,
                          ensure_ascii=False))
 

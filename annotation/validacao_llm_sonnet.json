@@ -1,0 +1,606 @@
+[
+ {
+  "cnae_subclasse": "6512000",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Técnico em Seguros forma para a atividade seguradora."
+ },
+ {
+  "cnae_subclasse": "9603305",
+  "eixo_principal": "Ambiente e Saúde",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Técnico em Necropsia atua na conservação de cadáveres."
+ },
+ {
+  "cnae_subclasse": "0139399",
+  "eixo_principal": "Recursos Naturais",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Cultivo agrícola de lavoura permanente."
+ },
+ {
+  "cnae_subclasse": "8030700",
+  "eixo_principal": "Segurança",
+  "eixos_secundarios": [],
+  "confianca": 1,
+  "nota": "Investigação privada tem afinidade com segurança, sem curso técnico específico claro."
+ },
+ {
+  "cnae_subclasse": "1092900",
+  "eixo_principal": "Produção Alimentícia",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Fabricação de biscoitos: indústria de alimentos."
+ },
+ {
+  "cnae_subclasse": "1081302",
+  "eixo_principal": "Produção Alimentícia",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Torrefação de café: processamento de alimentos."
+ },
+ {
+  "cnae_subclasse": "8430200",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [
+   "Desenvolvimento Educacional e Social"
+  ],
+  "confianca": 2,
+  "nota": "Administração de seguridade social: serviços públicos e administração."
+ },
+ {
+  "cnae_subclasse": "4637107",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Comércio atacadista: técnico em comércio ou administração."
+ },
+ {
+  "cnae_subclasse": "1051100",
+  "eixo_principal": "Produção Alimentícia",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Beneficiamento de leite: laticínios."
+ },
+ {
+  "cnae_subclasse": "7020400",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Consultoria em gestão: administração."
+ },
+ {
+  "cnae_subclasse": "4615000",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Representação comercial: técnico em vendas e comércio."
+ },
+ {
+  "cnae_subclasse": "5620104",
+  "eixo_principal": "Turismo, Hospitalidade e Lazer",
+  "eixos_secundarios": [
+   "Produção Alimentícia"
+  ],
+  "confianca": 2,
+  "nota": "Preparo de refeições: cozinha e gastronomia."
+ },
+ {
+  "cnae_subclasse": "8640209",
+  "eixo_principal": "Ambiente e Saúde",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Diagnóstico por imagem e métodos ópticos: área da saúde."
+ },
+ {
+  "cnae_subclasse": "3314722",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [
+   "Controle e Processos Industriais"
+  ],
+  "confianca": 2,
+  "nota": "Manutenção de máquinas para plástico: mecânica industrial."
+ },
+ {
+  "cnae_subclasse": "5112999",
+  "eixo_principal": "Infraestrutura",
+  "eixos_secundarios": [
+   "Turismo, Hospitalidade e Lazer"
+  ],
+  "confianca": 2,
+  "nota": "Transporte aéreo: eixo de transporte e aviação."
+ },
+ {
+  "cnae_subclasse": "6399200",
+  "eixo_principal": "Informação e Comunicação",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Serviços de informação e dados."
+ },
+ {
+  "cnae_subclasse": "4789002",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [
+   "Recursos Naturais"
+  ],
+  "confianca": 2,
+  "nota": "Varejo de plantas: comércio."
+ },
+ {
+  "cnae_subclasse": "8413200",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Regulação e fiscalização administrativa pública."
+ },
+ {
+  "cnae_subclasse": "8012900",
+  "eixo_principal": "Segurança",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Transporte de valores: vigilância e segurança."
+ },
+ {
+  "cnae_subclasse": "4222702",
+  "eixo_principal": "Infraestrutura",
+  "eixos_secundarios": [
+   "Recursos Naturais"
+  ],
+  "confianca": 2,
+  "nota": "Obras de irrigação: construção civil e infraestrutura."
+ },
+ {
+  "cnae_subclasse": "0132600",
+  "eixo_principal": "Recursos Naturais",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Viticultura: Técnico em Agricultura/Fruticultura."
+ },
+ {
+  "cnae_subclasse": "4689302",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Comércio atacadista."
+ },
+ {
+  "cnae_subclasse": "7410202",
+  "eixo_principal": "Produção Cultural e Design",
+  "eixos_secundarios": [
+   "Infraestrutura"
+  ],
+  "confianca": 3,
+  "nota": "Design de interiores."
+ },
+ {
+  "cnae_subclasse": "8425600",
+  "eixo_principal": "Segurança",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Bombeiros e defesa civil."
+ },
+ {
+  "cnae_subclasse": "6120502",
+  "eixo_principal": "Informação e Comunicação",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Telecomunicações móveis."
+ },
+ {
+  "cnae_subclasse": "4671100",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Comércio atacadista."
+ },
+ {
+  "cnae_subclasse": "0116403",
+  "eixo_principal": "Recursos Naturais",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Cultivo agrícola."
+ },
+ {
+  "cnae_subclasse": "9609202",
+  "eixo_principal": "Não se aplica (nenhum curso técnico)",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Sem formação técnica correspondente."
+ },
+ {
+  "cnae_subclasse": "6021700",
+  "eixo_principal": "Produção Cultural e Design",
+  "eixos_secundarios": [
+   "Informação e Comunicação"
+  ],
+  "confianca": 2,
+  "nota": "Produção de áudio e vídeo e radiodifusão."
+ },
+ {
+  "cnae_subclasse": "2721000",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [
+   "Controle e Processos Industriais"
+  ],
+  "confianca": 2,
+  "nota": "Fabricação de baterias: indústria química/eletroeletrônica."
+ },
+ {
+  "cnae_subclasse": "8230002",
+  "eixo_principal": "Turismo, Hospitalidade e Lazer",
+  "eixos_secundarios": [
+   "Gestão e Negócios"
+  ],
+  "confianca": 2,
+  "nota": "Eventos: Técnico em Eventos."
+ },
+ {
+  "cnae_subclasse": "8299799",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Serviços administrativos de apoio a empresas."
+ },
+ {
+  "cnae_subclasse": "6912500",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Cartórios: Técnico em Serviços Jurídicos."
+ },
+ {
+  "cnae_subclasse": "4645102",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [
+   "Ambiente e Saúde"
+  ],
+  "confianca": 2,
+  "nota": "Comércio atacadista de produtos de saúde."
+ },
+ {
+  "cnae_subclasse": "8640299",
+  "eixo_principal": "Ambiente e Saúde",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Exames de função pulmonar e terapêuticos: saúde."
+ },
+ {
+  "cnae_subclasse": "1531901",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Calçados: indústria do vestuário e calçados."
+ },
+ {
+  "cnae_subclasse": "0141501",
+  "eixo_principal": "Recursos Naturais",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Produção de sementes: agricultura."
+ },
+ {
+  "cnae_subclasse": "4744006",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Comércio varejista."
+ },
+ {
+  "cnae_subclasse": "3102100",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Fabricação de móveis."
+ },
+ {
+  "cnae_subclasse": "5590602",
+  "eixo_principal": "Turismo, Hospitalidade e Lazer",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Campings: hospitalidade e lazer."
+ },
+ {
+  "cnae_subclasse": "4661300",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Comércio atacadista."
+ },
+ {
+  "cnae_subclasse": "4223500",
+  "eixo_principal": "Infraestrutura",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Construção de dutos: obras de infraestrutura."
+ },
+ {
+  "cnae_subclasse": "8411600",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Administração pública: Técnico em Serviços Públicos."
+ },
+ {
+  "cnae_subclasse": "6022501",
+  "eixo_principal": "Produção Cultural e Design",
+  "eixos_secundarios": [
+   "Informação e Comunicação"
+  ],
+  "confianca": 2,
+  "nota": "Programação de televisão: produção audiovisual."
+ },
+ {
+  "cnae_subclasse": "0810002",
+  "eixo_principal": "Recursos Naturais",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Extração de granito: Técnico em Mineração."
+ },
+ {
+  "cnae_subclasse": "2670101",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [
+   "Controle e Processos Industriais"
+  ],
+  "confianca": 2,
+  "nota": "Fabricação de instrumentos ópticos."
+ },
+ {
+  "cnae_subclasse": "1922599",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Petroquímica e derivados de petróleo."
+ },
+ {
+  "cnae_subclasse": "2790202",
+  "eixo_principal": "Controle e Processos Industriais",
+  "eixos_secundarios": [
+   "Produção Industrial"
+  ],
+  "confianca": 2,
+  "nota": "Equipamentos eletroeletrônicos de sinalização e alarme."
+ },
+ {
+  "cnae_subclasse": "1921700",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Refino de petróleo."
+ },
+ {
+  "cnae_subclasse": "8592901",
+  "eixo_principal": "Produção Cultural e Design",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Técnico em Dança."
+ },
+ {
+  "cnae_subclasse": "7740300",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Gestão de ativos e propriedade intelectual."
+ },
+ {
+  "cnae_subclasse": "4311802",
+  "eixo_principal": "Infraestrutura",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Preparação de canteiro: construção civil."
+ },
+ {
+  "cnae_subclasse": "5239799",
+  "eixo_principal": "Infraestrutura",
+  "eixos_secundarios": [
+   "Turismo, Hospitalidade e Lazer"
+  ],
+  "confianca": 2,
+  "nota": "Atividades auxiliares do transporte aquaviário."
+ },
+ {
+  "cnae_subclasse": "1099699",
+  "eixo_principal": "Produção Alimentícia",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Fabricação de alimentos."
+ },
+ {
+  "cnae_subclasse": "8299701",
+  "eixo_principal": "Controle e Processos Industriais",
+  "eixos_secundarios": [
+   "Infraestrutura"
+  ],
+  "confianca": 1,
+  "nota": "Medição de consumo: eletrotécnica, dúvida de enquadramento."
+ },
+ {
+  "cnae_subclasse": "6499901",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Atividade financeira e investimentos."
+ },
+ {
+  "cnae_subclasse": "3839401",
+  "eixo_principal": "Ambiente e Saúde",
+  "eixos_secundarios": [
+   "Recursos Naturais"
+  ],
+  "confianca": 2,
+  "nota": "Compostagem: gestão ambiental e resíduos."
+ },
+ {
+  "cnae_subclasse": "4754701",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Comércio varejista."
+ },
+ {
+  "cnae_subclasse": "8599604",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [
+   "Desenvolvimento Educacional e Social"
+  ],
+  "confianca": 1,
+  "nota": "Treinamento gerencial; enquadramento incerto."
+ },
+ {
+  "cnae_subclasse": "1354500",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Têxteis: indústria."
+ },
+ {
+  "cnae_subclasse": "9602502",
+  "eixo_principal": "Ambiente e Saúde",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Técnico em Estética."
+ },
+ {
+  "cnae_subclasse": "4633802",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Comércio atacadista."
+ },
+ {
+  "cnae_subclasse": "1733800",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Papel, celulose e embalagens."
+ },
+ {
+  "cnae_subclasse": "0322104",
+  "eixo_principal": "Recursos Naturais",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Aquicultura."
+ },
+ {
+  "cnae_subclasse": "8630502",
+  "eixo_principal": "Não se aplica (nenhum curso técnico)",
+  "eixos_secundarios": [
+   "Ambiente e Saúde"
+  ],
+  "confianca": 2,
+  "nota": "Atividade médica exige nível superior."
+ },
+ {
+  "cnae_subclasse": "2092403",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Fabricação de fósforos: indústria química."
+ },
+ {
+  "cnae_subclasse": "4763605",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Comércio varejista."
+ },
+ {
+  "cnae_subclasse": "4399101",
+  "eixo_principal": "Infraestrutura",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Administração de obras: Edificações."
+ },
+ {
+  "cnae_subclasse": "1623400",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Artefatos de madeira: indústria madeireira."
+ },
+ {
+  "cnae_subclasse": "1311100",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Fiação: indústria têxtil."
+ },
+ {
+  "cnae_subclasse": "1830003",
+  "eixo_principal": "Informação e Comunicação",
+  "eixos_secundarios": [],
+  "confianca": 2,
+  "nota": "Reprodução de software."
+ },
+ {
+  "cnae_subclasse": "8592999",
+  "eixo_principal": "Produção Cultural e Design",
+  "eixos_secundarios": [
+   "Desenvolvimento Educacional e Social"
+  ],
+  "confianca": 2,
+  "nota": "Ensino de artes e cultura."
+ },
+ {
+  "cnae_subclasse": "9900800",
+  "eixo_principal": "Não se aplica (nenhum curso técnico)",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Embaixadas e organismos: sem curso técnico."
+ },
+ {
+  "cnae_subclasse": "8711505",
+  "eixo_principal": "Ambiente e Saúde",
+  "eixos_secundarios": [
+   "Desenvolvimento Educacional e Social"
+  ],
+  "confianca": 2,
+  "nota": "Cuidado de idosos."
+ },
+ {
+  "cnae_subclasse": "6619302",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Serviços financeiros: Técnico em Finanças."
+ },
+ {
+  "cnae_subclasse": "0111302",
+  "eixo_principal": "Recursos Naturais",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Cultivo de milho."
+ },
+ {
+  "cnae_subclasse": "7119701",
+  "eixo_principal": "Infraestrutura",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Topografia, geodésia e cartografia."
+ },
+ {
+  "cnae_subclasse": "2823200",
+  "eixo_principal": "Produção Industrial",
+  "eixos_secundarios": [
+   "Controle e Processos Industriais"
+  ],
+  "confianca": 2,
+  "nota": "Fabricação de máquinas de refrigeração."
+ },
+ {
+  "cnae_subclasse": "4691500",
+  "eixo_principal": "Gestão e Negócios",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Comércio atacadista."
+ },
+ {
+  "cnae_subclasse": "5590603",
+  "eixo_principal": "Turismo, Hospitalidade e Lazer",
+  "eixos_secundarios": [],
+  "confianca": 3,
+  "nota": "Hospedagem: Técnico em Hospedagem."
+ }
+]
