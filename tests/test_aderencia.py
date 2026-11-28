@@ -117,3 +117,13 @@ def test_missing_cell_gives_nan_q(panel, w):
     cyc = pd.DataFrame({"territorio": ["R1"], "curso": ["Saúde"], "t0": [2019], "t1": [2020]})
     out = cycle_indices(cyc, panel, w, "curso").iloc[0]
     assert np.isnan(out.Q) and out.L == 0
+
+
+def test_shift_share_components_sum_to_b(panel, w):
+    cells = pd.DataFrame({"territorio": ["R1", "R2"], "unidade": ["Agro", "Agro"],
+                          "t0": [2019, 2019], "t1": [2020, 2020]})
+    b = shift_share(panel, w, cells).set_index("territorio").B
+    c = shift_share(panel, w, cells, components=True)
+    assert c.groupby("territorio").z.sum().to_numpy() == pytest.approx([1.0, 1.0])
+    agg = (c.z * c.g).groupby(c.territorio).sum()
+    assert agg["R1"] == pytest.approx(b["R1"]) and agg["R2"] == pytest.approx(b["R2"])

@@ -8,6 +8,8 @@
     "R2_caminho_O": 0.8857,
     "R3_eixo": 0.9996,
     "R5_rgint": 0.9954,
+    "R_conf": 0.9813,
+    "R_T1": 0.8891,
     "Q_nan_por_motivo": {
       "ano_base_fora_da_rais": 10,
       "L_zero_no_territorio": 364
@@ -110,6 +112,14 @@
     "Q_x_R5_rgint": {
       "rho": 0.8164,
       "n": 21942
+    },
+    "Q_x_R_conf": {
+      "rho": 0.9733,
+      "n": 21899
+    },
+    "Q_x_R_T1": {
+      "rho": 0.7801,
+      "n": 19831
     }
   },
   "primeiro_estagio_descritivo_S_x_B": {

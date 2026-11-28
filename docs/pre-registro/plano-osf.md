@@ -38,11 +38,15 @@ Ele **não** viu nenhuma relação entre desfecho e Q, S ou B.
 - **H1a e H2:** logit fracionário ponderado por matrículas, `Λ(β₁Q + β₃Q×EaD + γX + δ_campus×t + η_curso×t)`, com t = ano de início. LPM com os mesmos efeitos fixos (linearmodels) como espelho.
 - **H1b:** `Λ(β₂S + β₄S×Subsequente + γX + α_oferta + τ_t)`. Oferta = campus × curso × modalidade. Modelo principal em 2SLS linear com B instrumentando S; reportar F de primeiro estágio (Montiel Olea–Pflueger), pesos de Rotemberg e teste de choques (Borusyak et al.).
 - Oferta com um único ciclo não contribui para H1b (efeito fixo de oferta).
+- Observações isoladas num grupo de efeito fixo (*singletons*) são removidas antes da estimação.
+- Para H1a e H2 reportam-se também os **efeitos marginais médios** de Q (em p.p., ponderados por matrículas) no presencial e na EaD.
+- **Implementação congelada:** `src/tcc_aderencia/models/` e `scripts/run_models.py` (testados com dados simulados, `tests/test_models.py`). O script só roda com os desfechos reais depois que o link do OSF estiver preenchido neste arquivo.
 
 ## 7. Inferência
 - α = 0,05, bicaudal.
 - Holm entre H1a, H1b e H2 no desfecho evasão. A conclusão é reportada como secundária, com Holm separado.
-- **Erros agrupados por região imediata.** Para H2: **bootstrap selvagem por cluster** (Webb, 9.999 réplicas) e p-valor de **inferência por randomização** (permutação da EaD entre ofertas do mesmo campus) (P15).
+- **Erros agrupados por região imediata** (CR1). p-valores de H1a e H1b: estatística t agrupada com G − 1 graus de liberdade (logit fracionário para H1a; 2SLS para H1b).
+- Para H2: **bootstrap selvagem por cluster restrito** (WCR, pesos de Webb, 9.999 réplicas, H₀: β₃ = 0 imposta), aplicado ao **espelho linear (LPM)** com os mesmos efeitos fixos, e p-valor de **inferência por randomização** (1.000 permutações da EaD entre as ofertas do mesmo campus) (P15).
 - Critério para H2: β₃ > 0 com p de Holm < 0,05 pelo bootstrap selvagem. Um resultado nulo é interpretado à luz do MDE.
 
 ## 8. Poder (efeito mínimo detectável a 80%)
@@ -65,10 +69,12 @@ Simulação por injeção de efeito com a estrutura real (relatório de viabilid
 | R-conf | Só subclasses com consenso entre os dois LLMs |
 | R-T1 | w_T da primeira passada (um ou poucos cursos por subclasse) em vez do multicurso |
 
-Placebos (spec 04):
-- território sorteado em outra UF (1.000 sorteios);
-- Q de curso de outro eixo;
-- S do ciclo seguinte (pré-tendência).
+Cada variante reestima o logit fracionário de H1a/H2 com Q da variante, padronizado na amostra da variante. Diagnósticos do Bartik em H1b: F de primeiro estágio por variável endógena e os 10 maiores pesos de Rotemberg.
+
+Placebos (spec 04), estimados no LPM para viabilizar os sorteios:
+- território sorteado em outra UF (1.000 sorteios; p empírico = fração dos placebos com |β| ≥ |β real|);
+- Q de curso de outro eixo, no mesmo território (100 sorteios);
+- S do ciclo seguinte da mesma oferta (pré-tendência), na especificação de H1b.
 
 Seleção da oferta: comparação descritiva de Q entre territórios com e sem oferta, por eixo.
 

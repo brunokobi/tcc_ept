@@ -1,10 +1,13 @@
-"""Índices de aderência por ciclo da PNP (spec 03): Q, S, B e variantes R1, R2, R3, R5.
+"""Índices de aderência por ciclo da PNP (spec 03): Q, S, B e variantes R1, R2, R3, R5,
+R-conf (só subclasses com consenso entre os LLMs) e R-T1 (w_T da primeira passada).
 
 Descritivo: não estima modelo de efeito (permitido antes do pré-registro).
 
 Uso: python scripts/build_indices.py
 Saídas: data/processed/indices.parquet, data/processed/emprego_{rgi,rgint}_subclasse.parquet
-(cache) e docs/resultados/indices.json (cobertura, distribuição e convergência T × O).
+(cache), data/processed/q_tabela.parquet (Q de todo território × curso × ano, para os placebos),
+data/processed/bartik_componentes.parquet (z e g por ciclo × subclasse, para os pesos de
+Rotemberg) e docs/resultados/indices.json (cobertura, distribuição e convergência T × O).
 """
 
 from __future__ import annotations
@@ -16,7 +19,12 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 from tcc_aderencia.config import DATA, PROCESSED, ROOT
-from tcc_aderencia.index.aderencia import cycle_indices, linked_employment, territory_employment
+from tcc_aderencia.index.aderencia import (
+    cycle_indices,
+    linked_employment,
+    shift_share,
+    territory_employment,
+)
 
 YEARS = range(2012, 2026)
 OUT = ROOT / "docs" / "resultados" / "indices.json"
@@ -35,11 +43,31 @@ def weights() -> dict[str, pd.DataFrame]:
     o = m[m.w_O > 0]
     return {
         "T": t.rename(columns={"curso": "unidade", "w_T": "w"}),
+        "T_conf": t[t.confianca_T == 1].rename(columns={"curso": "unidade", "w_T": "w"}),
+        "T1": first_pass_weights().rename(columns={"curso": "unidade", "w_T": "w"}),
         "O": o.rename(columns={"curso": "unidade", "w_O": "w"}),
         "T_eixo": t.groupby(["cnae_subclasse", "eixo"], as_index=False)
         .w_T.sum()
         .rename(columns={"eixo": "unidade", "w_T": "w"}),
     }
+
+
+def first_pass_weights() -> pd.DataFrame:
+    """w_T of the first LLM pass (one or a few courses per subclass), rebuilt from the cached LLM
+    outputs exactly as scripts/evaluate_test.py did before the multi-course pass (R-T1)."""
+    import sys
+
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from evaluate_test import build_map
+
+    from tcc_aderencia.classifier import llm
+
+    final = pd.read_parquet(PROCESSED / "map_t_llm_final.parquet").assign(decisor=llm.PRIMARY)
+    preds = {llm.PRIMARY: pd.read_parquet(PROCESSED / "map_t_llm_baidu.parquet")}
+    cnct = pd.read_csv(DATA / "external" / "cnct4_cursos.csv")
+    w_o = pd.read_parquet(PROCESSED / "map_w_o.parquet")
+    m = build_map(final, preds, cnct, w_o)
+    return m[m.w_T > 0]
 
 
 def cycles() -> pd.DataFrame:
@@ -84,8 +112,19 @@ def main() -> None:
     idx = t.merge(o[keys + ["Q", "S"]].rename(columns={"Q": "R2", "S": "R2_S"}), on=keys)
     idx = idx.merge(ax[keys + ["Q"]].rename(columns={"Q": "R3"}), on=keys)
     idx = idx.merge(r5[keys + ["Q"]].rename(columns={"Q": "R5"}), on=keys)
+    for name, col in (("T_conf", "Q_conf"), ("T1", "Q_T1")):
+        v = cycle_indices(base[keys + ["territorio", "curso", "t0", "t1"]], e_rgi, w[name], "curso")
+        idx = idx.merge(v[keys + ["Q"]].rename(columns={"Q": col}), on=keys)
     idx = idx.rename(columns={"lnP": "R1", "eixo_cnct": "eixo"})
     idx.to_parquet(PROCESSED / "indices.parquet")
+
+    q_all = linked_employment(e_rgi, w["T"]).assign(Q=lambda d: np.log(d.QL))
+    q_all.rename(columns={"unidade": "curso", "ano": "t_base"})[
+        ["territorio", "curso", "t_base", "Q"]
+    ].to_parquet(PROCESSED / "q_tabela.parquet")
+    cells = idx[idx.S.notna() & idx.B.notna()][["territorio", "curso", "t0", "t1"]]
+    shift_share(e_rgi, w["T"], cells.rename(columns={"curso": "unidade"}), components=True) \
+        .rename(columns={"unidade": "curso"}).to_parquet(PROCESSED / "bartik_componentes.parquet")
 
     # Convergence T × O on territory × course cells (one base year) and on cycles
     yr = 2018
@@ -111,6 +150,8 @@ def main() -> None:
             "R2_caminho_O": round(float(idx.R2.notna().mean()), 4),
             "R3_eixo": round(float(idx.R3.notna().mean()), 4),
             "R5_rgint": round(float(idx.R5.notna().mean()), 4),
+            "R_conf": round(float(idx.Q_conf.notna().mean()), 4),
+            "R_T1": round(float(idx.Q_T1.notna().mean()), 4),
             "Q_nan_por_motivo": {
                 "ano_base_fora_da_rais": int((~idx.t_base.isin(YEARS)).sum()),
                 "L_zero_no_territorio": int((idx.L == 0).sum()),
@@ -132,6 +173,8 @@ def main() -> None:
             "Q_x_R1_participacao": spearman(idx.Q, idx.R1),
             "Q_x_R3_eixo": spearman(idx.Q, idx.R3),
             "Q_x_R5_rgint": spearman(idx.Q, idx.R5),
+            "Q_x_R_conf": spearman(idx.Q, idx.Q_conf),
+            "Q_x_R_T1": spearman(idx.Q, idx.Q_T1),
         },
         "primeiro_estagio_descritivo_S_x_B": spearman(idx.S, idx.B),
         "sentinelas": {

@@ -104,13 +104,17 @@ def linked_employment(emp: pd.DataFrame, w: pd.DataFrame) -> pd.DataFrame:
     ).df()
 
 
-def shift_share(emp: pd.DataFrame, w: pd.DataFrame, cells: pd.DataFrame) -> pd.DataFrame:
+def shift_share(emp: pd.DataFrame, w: pd.DataFrame, cells: pd.DataFrame,
+                components: bool = False) -> pd.DataFrame:
     """Bartik predictor of S per (territorio, unidade, t0, t1):
 
     B = Σ_s z(r,c,s) · g₋ᵣ(s, t0→t1), with z = w(s,c)·E(r,s,t0−1) / Σ_s' w(s',c)·E(r,s',t0−1)
     (subclass shares of the course-linked jobs in the base year) and
     g₋ᵣ = ln E₋ᵣ(s,t1) − ln E₋ᵣ(s,t0) (national growth leaving territory r out). Subclasses with
     E₋ᵣ = 0 at t0 or t1 are dropped and z renormalized. See ADR-0005.
+
+    With `components=True`, returns the subclass-level terms (cnae_subclasse, z, g) instead of
+    B = Σ z·g; used for the Rotemberg weights (models.shift_share).
     """
     import duckdb
 
@@ -118,8 +122,7 @@ def shift_share(emp: pd.DataFrame, w: pd.DataFrame, cells: pd.DataFrame) -> pd.D
     con.register("e", emp)
     con.register("w", w[["cnae_subclasse", "unidade", "w"]])
     con.register("cells", cells[["territorio", "unidade", "t0", "t1"]].drop_duplicates())
-    return con.execute(
-        """
+    ctes = """
         with nat as (select ano, cnae_subclasse, sum(vinculos) v from e group by all),
              z as (select c.territorio, c.unidade, c.t0, c.t1, e.cnae_subclasse,
                           w.w * e.vinculos zw
@@ -136,11 +139,21 @@ def shift_share(emp: pd.DataFrame, w: pd.DataFrame, cells: pd.DataFrame) -> pd.D
                         and e0.cnae_subclasse = z.cnae_subclasse and e0.ano = z.t0
                    left join e e1 on e1.territorio = z.territorio
                         and e1.cnae_subclasse = z.cnae_subclasse and e1.ano = z.t1)
+"""
+    if components:
+        final = """
+        select territorio, unidade, t0, t1, cnae_subclasse,
+               zw / sum(zw) over (partition by territorio, unidade, t0, t1) z,
+               ln(m1) - ln(m0) g
+        from g where m0 > 0 and m1 > 0
+        """
+    else:
+        final = """
         select territorio, unidade, t0, t1, sum(zw * (ln(m1) - ln(m0))) / sum(zw) B
         from g where m0 > 0 and m1 > 0
         group by all
         """
-    ).df()
+    return con.execute(ctes + final).df()
 
 
 def cycle_indices(cycles: pd.DataFrame, emp: pd.DataFrame, w: pd.DataFrame, unit: str):

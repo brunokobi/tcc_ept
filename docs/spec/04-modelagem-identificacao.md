@@ -42,4 +42,13 @@ Hipóteses primárias: H1a, H1b, H2 (3 testes, Holm). Heterogeneidade: Benjamini
 Estudo de evento com aberturas/fechamentos de grandes estabelecimentos (CNPJ), estimador Callaway & Sant'Anna; gradient boosting + SHAP (exploratório).
 
 ## Implementação
-`models/fractional.py`, `models/panel.py`, `models/shift_share.py`, `models/placebo.py`, `models/power.py`; extensões `models/event_study.py`, `models/shap_analysis.py`.
+- `models/fe.py`: absorção de efeitos fixos por projeções alternadas ponderadas, remoção de *singletons*, WLS e 2SLS com erro agrupado CR1 e F de primeiro estágio.
+- `models/fractional.py`: logit fracionário por IRLS com os efeitos fixos absorvidos; efeitos marginais médios.
+- `models/inference.py`: Holm, bootstrap selvagem restrito (Webb) e randomização da EaD dentro do campus.
+- `models/panel.py`: amostra analítica, variantes de robustez e as especificações de H1a/H2 e H1b.
+- `models/shift_share.py`: pesos de Rotemberg (componentes em `data/processed/bartik_componentes.parquet`).
+- `models/placebo.py`: placebos de território, de eixo e de pré-tendência.
+- `models/power.py`: simulação de poder.
+- `scripts/run_models.py`: executa tudo; bloqueado sem o link do OSF; `--simulado` usa desfechos simulados.
+- Extensões: `models/event_study.py`, `models/shap_analysis.py` (pós-G4).
+- Falta: teste de choques de Borusyak, Hull e Jaravel (P22).

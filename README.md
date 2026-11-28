@@ -243,6 +243,7 @@ python scripts/evaluate_test.py                        # avaliação única do c
 python scripts/run_course_weights.py                   # 2ª passada do LLM: pesos multicurso
 python scripts/build_indices.py                        # Q, S, B e variantes por ciclo
 python scripts/make_figures.py                         # figuras descritivas + dados da página
+python scripts/run_models.py --simulado               # checa os modelos com desfechos simulados
 TCCEPT_SSH_KEY=<chave> scripts/deploy_pagina.sh        # publica em tccept.brunokobi.tech
 python scripts/search_literature.py                    # busca da revisão sistemática
 ```
@@ -268,7 +269,7 @@ As etapas anteriores ao `evaluate_test.py` (PNP, caminho O, linhas de base e LLM
 | [Resultados](docs/resultados/) | Avaliação do classificador e índices (JSON) |
 | [Figuras](reports/figures/) | Figuras descritivas para o artigo (PNG/SVG) |
 | [Revisão sistemática](docs/revisao/sintese.md) | Busca, triagem PRISMA e síntese preliminar |
-| [Pendências](docs/pendencias.md) | Pontos a verificar (P1–P21) |
+| [Pendências](docs/pendencias.md) | Pontos a verificar (P1–P22) |
 | [Cronograma](docs/cronograma.md) | Etapas, marcos e situação atual |
 
 ## Cronograma e marcos
@@ -311,6 +312,7 @@ Meses relativos ao início do TCC. **Núcleo** antes de **extensões**.
 - [x] Classificador T avaliado no teste (G2) e caminho O
 - [x] Índices Q, S e B por ciclo
 - [x] Simulação de poder com o Q real
+- [x] Código dos modelos pré-registrados, testado com dados simulados (bloqueado até o OSF)
 - [x] Figuras descritivas e site de resultados ([tccept.brunokobi.tech](https://tccept.brunokobi.tech))
 - [ ] Revisão sistemática: v1 feita (OpenAlex); faltam bases manuais, bola de neve e leitura completa
 - [ ] Validação humana de uma subamostra da referência (P12)
