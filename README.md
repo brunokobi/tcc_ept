@@ -239,6 +239,8 @@ A etapa LLM usa a variável de ambiente `OPENROUTER_API_KEY` (só modelos gratui
 ```bash
 python -m tcc_aderencia.ingest.rais 2012 2013 ... 2025   # RAIS: baixa e agrega (horas)
 python scripts/verify_data.py saida.json               # viabilidade (descritivo)
+python scripts/build_cycles.py                         # painel de ciclos da PNP
+python scripts/build_classifier.py                     # TF-IDF, embeddings, caminho O, LLMs (cache)
 python scripts/evaluate_test.py                        # avaliação única do classificador T (G2)
 python scripts/run_course_weights.py                   # 2ª passada do LLM: pesos multicurso
 python scripts/build_indices.py                        # Q, S, B e variantes por ciclo
@@ -248,7 +250,7 @@ TCCEPT_SSH_KEY=<chave> scripts/deploy_pagina.sh        # publica em tccept.bruno
 python scripts/search_literature.py                    # busca da revisão sistemática
 ```
 
-As etapas anteriores ao `evaluate_test.py` (PNP, caminho O, linhas de base e LLM) rodam pelas funções de `tcc_aderencia.ingest` e `tcc_aderencia.classifier`; ver [`scripts/README.md`](scripts/README.md).
+Tudo de uma vez: `scripts/reproduzir.sh` (com `RAIS=1` também baixa e agrega a RAIS). Detalhes de cada etapa em [`scripts/README.md`](scripts/README.md).
 
 ## Documentação
 

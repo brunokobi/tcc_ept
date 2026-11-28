@@ -1,15 +1,16 @@
 # Scripts do pipeline
 
-Ordem do pipeline:
+Ordem do pipeline (tudo de uma vez: `scripts/reproduzir.sh`; com `RAIS=1` também baixa e agrega a RAIS):
 
-1. Ingestão: `python -m tcc_aderencia.ingest.rais <ano>` (2012–2025); PNP, CNCT, CNAE e IBGE pelas funções de `tcc_aderencia.ingest` (ver `data/README.md`).
-2. `verify_data.py` (viabilidade, descritivo).
-3. `sample_reference.py` (amostra de referência) → anotação (ADR-0004).
-4. Classificador T: funções de `tcc_aderencia.classifier` (baseline, embeddings, `llm.classify`) e caminho O (`classifier.occupations`), que gravam os `map_t_*` e `map_w_o` em `data/processed/`.
-5. `evaluate_test.py` → `run_course_weights.py` → `build_indices.py`.
-6. `make_figures.py` (figuras descritivas e dados da página do orientador).
-7. `search_literature.py` (revisão sistemática, independente do resto).
-8. `run_models.py --simulado` (checagem do pipeline com desfechos simulados); **só depois do pré-registro no OSF:** `run_models.py` com os dados reais.
+1. RAIS: `python -m tcc_aderencia.ingest.rais <ano>` (2012–2025).
+2. `build_cycles.py` (painel de ciclos da PNP).
+3. `build_classifier.py` (TF-IDF, embeddings, caminho O e os dois LLMs; os LLMs leem o cache `.cache/llm`).
+4. `evaluate_test.py` → `run_course_weights.py` → `build_indices.py`.
+5. `describe_sample.py` e `make_figures.py` (descritivas, figuras e dados da página); `deploy_pagina.sh` publica o site.
+6. `run_models.py --simulado` (checagem dos modelos com desfechos simulados); **só depois do OSF:** `run_models.py`.
+7. Independentes: `verify_data.py` (viabilidade), `sample_reference.py` (amostra de referência), `human_validation.py` (P12), `search_literature.py` e `snowball_literature.py` (revisão).
+
+Conferido em 2026-11-28: `build_cycles.py` e `build_classifier.py` reproduzem bit a bit os arquivos usados na análise (o `map_w_o` difere só em 1e-16, arredondamento).
 
 ## Disponíveis
 - `verify_data.py`: verificação descritiva de viabilidade com a RAIS agregada (`data/interim/rais/`) e a PNP. Mede qualidade das chaves, totais contra o estoque oficial, ponte CBO, variação e estabilidade de Q (mapa O), cobertura PNP × Q e reescala o MDE. Não estima modelo de efeito. Uso: `python scripts/verify_data.py saida.json`.
@@ -24,3 +25,6 @@ Ordem do pipeline:
 - `human_validation.py`: validação humana da referência LLM (ADR-0004, P12). `sortear` gera a planilha cega `annotation/validacao_humana.xlsx` (80 subclasses do teste, sem rótulos); `avaliar` lê a planilha preenchida e grava em `docs/resultados/validacao-humana.json` a concordância humano × referência LLM e humano × classificador T.
 - `describe_sample.py`: descritivas prometidas no pré-registro, sem desfechos: perfil dos ciclos incluídos × excluídos (Q indefinido, < 5 matrículas) e Q mediano de território × curso com e sem oferta, por eixo. Saída em `docs/resultados/amostra.json`.
 - `snowball_literature.py`: bola de neve da revisão na OpenAlex. Busca as referências dos estudos incluídos em `docs/revisao/triagem.csv`, mantém as de 2008 em diante ainda não triadas que são citadas por pelo menos 2 incluídos ou têm termos do tema no título, e procura os estudos conhecidos da síntese. Saída em `docs/revisao/busca/S5_bola_de_neve.csv`; a triagem vai para `triagem.csv` com `busca = S5_bola_de_neve`.
+- `build_cycles.py`: painel de ciclos técnicos da PNP (edições 2018–2023) com território e curso casado ao CNCT → `data/processed/pnp_ciclos.parquet`.
+- `build_classifier.py`: etapas do classificador T e do caminho O anteriores à avaliação: candidatos e eixos por TF-IDF e por embeddings, `map_w_o` e os dois LLMs (todas as subclasses e só o dev). Escolha etapas com `--etapas`.
+- `reproduzir.sh`: roda o pipeline inteiro na ordem acima.
