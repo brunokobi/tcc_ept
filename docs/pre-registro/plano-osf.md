@@ -23,7 +23,9 @@ Antes do registro, o pesquisador viu:
 - totais da RAIS;
 - distribuição, cobertura e correlações dos índices Q, S e B entre si e entre variantes (`docs/resultados/indices.json`);
 - métricas do classificador;
-- simulação de poder com Q **sorteado** e o desfecho real.
+- simulação de poder com Q **sorteado** e o desfecho real;
+- perfil dos ciclos excluídos e Q de territórios com e sem oferta (sem desfechos);
+- o pipeline dos modelos rodado com desfechos **simulados** (`run_models.py --simulado`), incluindo o F de primeiro estágio de S em B.
 
 Ele **não** viu nenhuma relação entre desfecho e Q, S ou B.
 
@@ -85,7 +87,7 @@ Seleção da oferta: comparação descritiva de Q entre territórios com e sem o
 
 ## 11. Dados faltantes e outliers
 - Ciclos sem Q, sem S ou sem B saem só das análises que usam o índice.
-- Reportar a comparação das características observáveis dos ciclos excluídos.
+- Reportar a comparação das características observáveis dos ciclos excluídos (`scripts/describe_sample.py`, `docs/resultados/amostra.json`). Já visto antes do registro: os 360 ciclos sem Q têm mais EaD (19% contra 8%) e mais Norte (34% contra 11%) que os incluídos.
 - Sem *winsorização* dos desfechos (proporções). S e B são *winsorizados* a 1%/99% como sensibilidade, não no modelo principal.
 
 ## 12. Desvios

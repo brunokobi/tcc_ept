@@ -1,0 +1,209 @@
+{
+  "incluidos": {
+    "ciclos": 21630,
+    "matriculas_mediana": 37.0,
+    "ead": 0.0765,
+    "tipo_oferta": {
+      "Subsequente": 0.4303,
+      "Integrado": 0.3856,
+      "Concomitante": 0.1372,
+      "PROEJA - Integrado": 0.0448,
+      "PROEJA - Concomitante": 0.0019,
+      "PROEJA - Subsequente": 0.0002
+    },
+    "regiao": {
+      "Nordeste": 0.3399,
+      "Sudeste": 0.2839,
+      "Sul": 0.175,
+      "Norte": 0.1073,
+      "Centro-Oeste": 0.094
+    },
+    "eixo_top5": {
+      "Controle e Processos Industriais": 0.1982,
+      "Informação e Comunicação": 0.174,
+      "Gestão e Negócios": 0.1419,
+      "Recursos Naturais": 0.1218,
+      "Infraestrutura": 0.0871
+    },
+    "ano_inicio_mediano": 2017.0
+  },
+  "excluidos_Q_indefinido": {
+    "ciclos": 360,
+    "matriculas_mediana": 37.0,
+    "ead": 0.1889,
+    "tipo_oferta": {
+      "Subsequente": 0.5833,
+      "Integrado": 0.3278,
+      "Concomitante": 0.0694,
+      "PROEJA - Integrado": 0.0194
+    },
+    "regiao": {
+      "Norte": 0.3389,
+      "Nordeste": 0.3139,
+      "Sudeste": 0.2083,
+      "Sul": 0.0972,
+      "Centro-Oeste": 0.0417
+    },
+    "eixo_top5": {
+      "Desenvolvimento Educacional e Social": 0.2278,
+      "Controle e Processos Industriais": 0.1722,
+      "Informação e Comunicação": 0.1639,
+      "Recursos Naturais": 0.1444,
+      "Produção Industrial": 0.0972
+    },
+    "ano_inicio_mediano": 2017.0
+  },
+  "excluidos_menos_de_5_matriculas": {
+    "ciclos": 326,
+    "matriculas_mediana": 2.0,
+    "ead": 0.4049,
+    "tipo_oferta": {
+      "Concomitante": 0.4387,
+      "Subsequente": 0.4387,
+      "PROEJA - Concomitante": 0.0491,
+      "Integrado": 0.046,
+      "PROEJA - Integrado": 0.0276
+    },
+    "regiao": {
+      "Sudeste": 0.5061,
+      "Nordeste": 0.1994,
+      "Sul": 0.1718,
+      "Centro-Oeste": 0.0828,
+      "Norte": 0.0399
+    },
+    "eixo_top5": {
+      "Controle e Processos Industriais": 0.1902,
+      "Gestão e Negócios": 0.1626,
+      "Informação e Comunicação": 0.1135,
+      "Ambiente e Saúde": 0.092,
+      "Desenvolvimento Educacional e Social": 0.089
+    },
+    "ano_inicio_mediano": 2017.0
+  },
+  "selecao_oferta": {
+    "2014": {
+      "Ambiente e Saúde": {
+        "Q_mediano_sem_oferta": -0.597,
+        "Q_mediano_com_oferta": -0.342,
+        "celulas_com_oferta": 170
+      },
+      "Controle e Processos Industriais": {
+        "Q_mediano_sem_oferta": -0.847,
+        "Q_mediano_com_oferta": -0.295,
+        "celulas_com_oferta": 289
+      },
+      "Desenvolvimento Educacional e Social": {
+        "Q_mediano_sem_oferta": -0.863,
+        "Q_mediano_com_oferta": -1.201,
+        "celulas_com_oferta": 137
+      },
+      "Gestão e Negócios": {
+        "Q_mediano_sem_oferta": -0.165,
+        "Q_mediano_com_oferta": -0.005,
+        "celulas_com_oferta": 264
+      },
+      "Informação e Comunicação": {
+        "Q_mediano_sem_oferta": -1.411,
+        "Q_mediano_com_oferta": -1.371,
+        "celulas_com_oferta": 305
+      },
+      "Infraestrutura": {
+        "Q_mediano_sem_oferta": -0.706,
+        "Q_mediano_com_oferta": -0.138,
+        "celulas_com_oferta": 136
+      },
+      "Produção Alimentícia": {
+        "Q_mediano_sem_oferta": -0.48,
+        "Q_mediano_com_oferta": 0.066,
+        "celulas_com_oferta": 88
+      },
+      "Produção Cultural e Design": {
+        "Q_mediano_sem_oferta": -0.658,
+        "Q_mediano_com_oferta": -0.158,
+        "celulas_com_oferta": 36
+      },
+      "Produção Industrial": {
+        "Q_mediano_sem_oferta": -0.973,
+        "Q_mediano_com_oferta": -0.104,
+        "celulas_com_oferta": 96
+      },
+      "Recursos Naturais": {
+        "Q_mediano_sem_oferta": -0.388,
+        "Q_mediano_com_oferta": 0.373,
+        "celulas_com_oferta": 199
+      },
+      "Segurança": {
+        "Q_mediano_sem_oferta": -0.842,
+        "Q_mediano_com_oferta": -0.369,
+        "celulas_com_oferta": 76
+      },
+      "Turismo, Hospitalidade e Lazer": {
+        "Q_mediano_sem_oferta": -0.533,
+        "Q_mediano_com_oferta": 0.023,
+        "celulas_com_oferta": 48
+      }
+    },
+    "2018": {
+      "Ambiente e Saúde": {
+        "Q_mediano_sem_oferta": -0.56,
+        "Q_mediano_com_oferta": -0.221,
+        "celulas_com_oferta": 196
+      },
+      "Controle e Processos Industriais": {
+        "Q_mediano_sem_oferta": -0.803,
+        "Q_mediano_com_oferta": -0.174,
+        "celulas_com_oferta": 360
+      },
+      "Desenvolvimento Educacional e Social": {
+        "Q_mediano_sem_oferta": -1.0,
+        "Q_mediano_com_oferta": -1.044,
+        "celulas_com_oferta": 28
+      },
+      "Gestão e Negócios": {
+        "Q_mediano_sem_oferta": -0.172,
+        "Q_mediano_com_oferta": 0.022,
+        "celulas_com_oferta": 290
+      },
+      "Informação e Comunicação": {
+        "Q_mediano_sem_oferta": -1.187,
+        "Q_mediano_com_oferta": -1.165,
+        "celulas_com_oferta": 384
+      },
+      "Infraestrutura": {
+        "Q_mediano_sem_oferta": -0.642,
+        "Q_mediano_com_oferta": -0.161,
+        "celulas_com_oferta": 169
+      },
+      "Produção Alimentícia": {
+        "Q_mediano_sem_oferta": -0.441,
+        "Q_mediano_com_oferta": -0.011,
+        "celulas_com_oferta": 106
+      },
+      "Produção Cultural e Design": {
+        "Q_mediano_sem_oferta": -0.676,
+        "Q_mediano_com_oferta": -0.176,
+        "celulas_com_oferta": 63
+      },
+      "Produção Industrial": {
+        "Q_mediano_sem_oferta": -0.992,
+        "Q_mediano_com_oferta": -0.103,
+        "celulas_com_oferta": 121
+      },
+      "Recursos Naturais": {
+        "Q_mediano_sem_oferta": -0.398,
+        "Q_mediano_com_oferta": 0.324,
+        "celulas_com_oferta": 282
+      },
+      "Segurança": {
+        "Q_mediano_sem_oferta": -0.863,
+        "Q_mediano_com_oferta": -0.17,
+        "celulas_com_oferta": 62
+      },
+      "Turismo, Hospitalidade e Lazer": {
+        "Q_mediano_sem_oferta": -0.541,
+        "Q_mediano_com_oferta": 0.055,
+        "celulas_com_oferta": 82
+      }
+    }
+  }
+}
