@@ -91,3 +91,26 @@ def fit_h1b(d: pd.DataFrame, outcome: str):
     iv = fe_mod.fit_iv(f, outcome, ["S", "s_sub"], ["B", "b_sub"], CONTROLS, FE_H1B)
     rf = fe_mod.fit_linear(f, outcome, ["B", "b_sub", *CONTROLS], FE_H1B)
     return iv, rf
+
+
+HETEROGENEITY = {"eixo": "eixo", "regiao": "regiao", "tipo_oferta": "tipo_oferta"}
+REGIONS = {"1": "Norte", "2": "Nordeste", "3": "Sudeste", "4": "Sul", "5": "Centro-Oeste"}
+
+
+def fit_heterogeneity(d: pd.DataFrame, outcome: str, dim: str, min_cycles: int = 200):
+    """Exploratory (plano-osf.md §10): slope of q by group, Λ(Σ_g β_g·q·1[g] + β₃·q×EaD + ...).
+
+    Groups with fewer than `min_cycles` cycles are pooled into "outros"."""
+    v, extra = variant(d, "principal")
+    if dim == "regiao":
+        v["regiao"] = v.territorio.astype(str).str[0].map(REGIONS)
+    g = v[dim].astype(str)
+    small = g.map(g.value_counts()) < min_cycles
+    g = g.where(~small, "outros")
+    cols = []
+    for level in sorted(g.unique()):
+        name = f"q|{level}"
+        v[name] = v.q * (g == level)
+        cols.append(name)
+    x = [*cols, "q_ead", *CONTROLS, *extra]
+    return fractional.fit(v, outcome, x, FE_H1A), cols

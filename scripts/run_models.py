@@ -26,7 +26,7 @@ from scipy.special import expit
 
 from tcc_aderencia.config import PROCESSED, ROOT, SEED
 from tcc_aderencia.models import fe, fractional, inference, panel, placebo
-from tcc_aderencia.models.shift_share import rotemberg_weights
+from tcc_aderencia.models.shift_share import rotemberg_weights, shock_diagnostics, shock_level_iv
 
 PLAN = ROOT / "docs" / "pre-registro" / "plano-osf.md"
 OUT = ROOT / "reports" / "modelos"
@@ -97,13 +97,35 @@ def h1b(d: pd.DataFrame, y: str) -> dict:
         f = panel.h1b_frame(d).loc[des.mask].reset_index(drop=True)
         k = len(["S", "s_sub"])
         ctrl = des.X[:, k: k + len(panel.CONTROLS)]
-        s_t = des.X[:, 0] - ctrl @ np.linalg.lstsq(ctrl, des.X[:, 0], rcond=None)[0]
+        sw = np.sqrt(des.w)[:, None]
+
+        def resid(v: np.ndarray) -> np.ndarray:   # weighted partialling-out of the controls
+            return v - ctrl @ np.linalg.lstsq(ctrl * sw, v * sw[:, 0], rcond=None)[0]
+
+        s_t, y_t = resid(des.X[:, 0]), resid(des.y)
+        w = pd.Series(des.w)
         comp = pd.read_parquet(comp_path)
         key = f[["territorio", "curso", "t0", "t1"]].reset_index().rename(columns={"index": "i"})
         comp = comp.merge(key, on=["territorio", "curso", "t0", "t1"])
-        rw = rotemberg_weights(comp, pd.Series(s_t), pd.Series(des.w))
-        out["rotemberg_top10"] = rw.to_dict(orient="records")
+        out["rotemberg_top10"] = rotemberg_weights(comp, pd.Series(s_t), w).to_dict(orient="records")
+        out["bhj_iv_nivel_choque_S_agregado"] = shock_level_iv(comp, pd.Series(y_t), pd.Series(s_t), w)
+        covs = {c: f[c].astype(float) for c in ("Q", "ln_mat", "duracao", "ead", "subsequente")}
+        out["bhj_diagnosticos"] = shock_diagnostics(comp, w, covs)
     return out
+
+
+def heterogeneity(d: pd.DataFrame, y: str) -> dict:
+    """EXPLORATORY: slope of q by axis, region and offer type, BH-adjusted across all groups."""
+    rows, pvals = {}, {}
+    for dim in panel.HETEROGENEITY:
+        res, cols = panel.fit_heterogeneity(d, y, dim)
+        tab = coef_table(res)
+        for c in cols:
+            key = f"{dim}:{c.split('|', 1)[1]}"
+            rows[key] = tab[c]
+            pvals[key] = tab[c]["p"]
+    bh = inference.benjamini_hochberg(pvals)
+    return {"rotulo": "exploratório", "grupos": {k: {**v, "p_bh": bh[k]} for k, v in rows.items()}}
 
 
 def robustness(d: pd.DataFrame, y: str) -> dict:
@@ -186,6 +208,7 @@ def main() -> None:
              "H2": r["H1a_H2"]["h2_bootstrap_lpm"]["p"]}
         r["holm"] = inference.holm(p)
         r["robustez"] = robustness(d, y)
+        r["heterogeneidade_exploratoria"] = heterogeneity(d, y)
         r["placebos"] = placebos(d, y, n_terr, n_axis)
         res["resultados"][y] = r
         print(f"{y}: H1a q={r['H1a_H2']['logit']['q']['coef']:.4f}  "

@@ -1,6 +1,6 @@
 """Inference for the pre-registered tests (plano-osf.md §7).
 
-- `holm`: Holm step-down adjustment.
+- `holm`: Holm step-down adjustment; `benjamini_hochberg`: FDR for exploratory tests.
 - `wild_cluster_bootstrap`: restricted wild cluster bootstrap (WCR) with Webb six-point weights
   for one coefficient of a linear FE model (the LPM mirror), Cameron, Gelbach & Miller (2008),
   Webb (2023). The null β_k = 0 is imposed.
@@ -28,6 +28,18 @@ def holm(pvalues: dict[str, float]) -> dict[str, float]:
         running = max(running, min(1.0, (m - i) * p))
         out[k] = running
     return out
+
+
+def benjamini_hochberg(pvalues: dict[str, float]) -> dict[str, float]:
+    """BH-adjusted p-values (false discovery rate), for the exploratory heterogeneity tests."""
+    items = sorted(pvalues.items(), key=lambda kv: kv[1])
+    m = len(items)
+    adj, running = {}, 1.0
+    for rank in range(m, 0, -1):
+        k, p = items[rank - 1]
+        running = min(running, p * m / rank)
+        adj[k] = running
+    return {k: adj[k] for k in pvalues}
 
 
 def wild_cluster_bootstrap(des: Design, term: str, reps: int = 9999, seed: int = SEED,

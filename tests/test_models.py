@@ -158,3 +158,36 @@ def test_run_models_locked_without_osf_link(tmp_path, monkeypatch):
     assert rm.osf_link() is None
     plan.write_text("Link OSF: https://osf.io/abcd1\n", encoding="utf-8")
     assert rm.osf_link() == "https://osf.io/abcd1"
+
+
+def test_shock_level_iv_matches_bartik_2sls():
+    from tcc_aderencia.models import shift_share
+
+    rng = np.random.default_rng(5)
+    n, k = 600, 30
+    z = rng.dirichlet(np.ones(k) * 0.3, n)                    # complete shares per row
+    g = rng.normal(0, 0.1, k)
+    b = z @ g
+    u = rng.standard_normal(n)
+    x = 2 * b + 0.5 * u + rng.normal(0, 0.1, n)
+    y = 0.7 * x + u
+    w = rng.uniform(1, 3, n)
+
+    def dm(v):
+        return v - np.average(v, weights=w)
+
+    xt, yt, bt = dm(x), dm(y), dm(b)
+    beta_obs = (w * bt * yt).sum() / (w * bt * xt).sum()     # just-identified IV, intercept
+    comp = pd.DataFrame([(i, j, z[i, j], g[j]) for i in range(n) for j in range(k)],
+                        columns=["i", "cnae_subclasse", "z", "g"])
+    res = shift_share.shock_level_iv(comp, pd.Series(yt), pd.Series(xt), pd.Series(w))
+    assert res["beta"] == pytest.approx(beta_obs, rel=1e-8)
+    assert res["se"] > 0 and res["choques"] == k
+    diag = shift_share.shock_diagnostics(comp, pd.Series(w), {"x0": pd.Series(rng.normal(size=n))})
+    assert 1 < diag["numero_efetivo"] <= k
+    assert abs(diag["balanco"]["x0"]["t"]) < 3
+
+
+def test_benjamini_hochberg():
+    adj = inference.benjamini_hochberg({"a": 0.01, "b": 0.04, "c": 0.03, "d": 0.5})
+    assert adj == pytest.approx({"a": 0.04, "b": 0.0533333, "c": 0.0533333, "d": 0.5}, rel=1e-4)

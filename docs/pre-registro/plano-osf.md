@@ -25,7 +25,7 @@ Antes do registro, o pesquisador viu:
 - métricas do classificador;
 - simulação de poder com Q **sorteado** e o desfecho real;
 - perfil dos ciclos excluídos e Q de territórios com e sem oferta (sem desfechos);
-- o pipeline dos modelos rodado com desfechos **simulados** (`run_models.py --simulado`), incluindo o F de primeiro estágio de S em B.
+- o pipeline dos modelos rodado com desfechos **simulados** (`run_models.py --simulado`), incluindo o F de primeiro estágio de S em B (≈ 47) e os diagnósticos de choque, que não usam desfechos: 30.371 choques, número efetivo ≈ 1.418, maior peso 1%; no balanço, os choques se correlacionam com o Q do ano base (t ≈ −3,6) e não com as demais covariáveis (|t| < 2).
 
 Ele **não** viu nenhuma relação entre desfecho e Q, S ou B.
 
@@ -71,7 +71,7 @@ Simulação por injeção de efeito com a estrutura real (relatório de viabilid
 | R-conf | Só subclasses com consenso entre os dois LLMs |
 | R-T1 | w_T da primeira passada (um ou poucos cursos por subclasse) em vez do multicurso |
 
-Cada variante reestima o logit fracionário de H1a/H2 com Q da variante, padronizado na amostra da variante. Diagnósticos do Bartik em H1b: F de primeiro estágio por variável endógena e os 10 maiores pesos de Rotemberg.
+Cada variante reestima o logit fracionário de H1a/H2 com Q da variante, padronizado na amostra da variante. Diagnósticos do Bartik em H1b: F de primeiro estágio por variável endógena; os 10 maiores pesos de Rotemberg; e o enfoque no nível dos choques de Borusyak, Hull e Jaravel (choque = subclasse × período t₀→t₁): número efetivo de choques, maior peso, balanço dos choques contra Q, ln(matrículas), duração, EaD e subsequente, e a estimativa equivalente no nível dos choques com erro-padrão robusto à exposição, reportada ao lado do erro agrupado por região.
 
 Placebos (spec 04), estimados no LPM para viabilizar os sorteios:
 - território sorteado em outra UF (1.000 sorteios; p empírico = fração dos placebos com |β| ≥ |β real|);
@@ -81,7 +81,7 @@ Placebos (spec 04), estimados no LPM para viabilizar os sorteios:
 Seleção da oferta: comparação descritiva de Q entre territórios com e sem oferta, por eixo.
 
 ## 10. Exploratório (rotulado como tal)
-- Heterogeneidade por eixo, região e tipo de oferta (Benjamini–Hochberg).
+- Heterogeneidade por eixo, região e tipo de oferta: inclinação de q por grupo no logit fracionário de H1a (grupos com menos de 200 ciclos agrupados em "outros"), p-valores ajustados por Benjamini–Hochberg entre todos os grupos.
 - Estudo de evento.
 - SHAP.
 

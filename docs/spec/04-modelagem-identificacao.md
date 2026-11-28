@@ -46,9 +46,10 @@ Estudo de evento com aberturas/fechamentos de grandes estabelecimentos (CNPJ), e
 - `models/fractional.py`: logit fracionário por IRLS com os efeitos fixos absorvidos; efeitos marginais médios.
 - `models/inference.py`: Holm, bootstrap selvagem restrito (Webb) e randomização da EaD dentro do campus.
 - `models/panel.py`: amostra analítica, variantes de robustez e as especificações de H1a/H2 e H1b.
-- `models/shift_share.py`: pesos de Rotemberg (componentes em `data/processed/bartik_componentes.parquet`).
+- `models/shift_share.py`: pesos de Rotemberg e diagnósticos de Borusyak, Hull e Jaravel no nível dos choques (subclasse × período): IV equivalente com erro robusto à exposição, número efetivo de choques e balanço (componentes em `data/processed/bartik_componentes.parquet`).
+- `models/inference.py` também traz Benjamini–Hochberg; `panel.fit_heterogeneity` faz a heterogeneidade exploratória.
 - `models/placebo.py`: placebos de território, de eixo e de pré-tendência.
 - `models/power.py`: simulação de poder.
 - `scripts/run_models.py`: executa tudo; bloqueado sem o link do OSF; `--simulado` usa desfechos simulados.
 - Extensões: `models/event_study.py`, `models/shap_analysis.py` (pós-G4).
-- Falta: teste de choques de Borusyak, Hull e Jaravel (P22).
+
