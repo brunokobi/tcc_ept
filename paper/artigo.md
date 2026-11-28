@@ -1,0 +1,264 @@
+# Aderência territorial e evasão nos cursos técnicos da Rede Federal: evidência nacional para presencial e EaD
+
+> **Rascunho v0 (2026-11-28).** Escrito antes do pré-registro: as seções 1 a 5 usam só resultados descritivos já disponíveis em `docs/resultados/`; as seções 6 e 7 são esqueletos que serão preenchidos com `scripts/run_models.py` depois do registro no OSF. Modelo de formatação do IFSul pendente (P7). Números entre colchetes `[ ]` dependem dos modelos.
+
+**Autor:** Bruno Kobi (IFSul). **Orientação:** _(nome)_.
+
+## Resumo
+
+A Lei 11.892/2008 determina que os Institutos Federais orientem sua oferta para os arranjos produtivos locais, mas não há medida sistemática dessa aderência nem evidência nacional sobre sua relação com a evasão. A relação também não tem direção óbvia: um curso ligado à economia local pode dar sentido à formação e reter o estudante, ou um mercado aquecido no setor do curso pode puxá-lo para o emprego antes da conclusão. Este estudo constrói um índice de aderência territorial para os 22.316 ciclos de cursos técnicos da Rede Federal registrados na Plataforma Nilo Peçanha (edições 2018–2023), combinando a RAIS 2012–2025 com um mapeamento entre as 1.332 subclasses da CNAE e os 189 cursos civis do Catálogo Nacional de Cursos Técnicos feito por modelos de linguagem. O classificador atinge macro-F1 de 0,83 [IC 95%: 0,75; 0,88] no conjunto de teste, contra 0,46 de uma linha de base por TF-IDF, e o índice resultante concorda com uma construção independente pelas ocupações da CBO (Spearman 0,65). Com hipóteses e modelos pré-registrados, estima-se a associação da aderência estrutural com a evasão (logit fracionário com efeitos fixos de campus × ano e curso × ano), o efeito de choques de demanda no setor do curso (painel com instrumento *shift-share*) e a diferença entre presencial e EaD. [Resultados: preencher após o OSF.]
+
+**Palavras-chave:** educação profissional e tecnológica; evasão; educação a distância; arranjos produtivos locais; mercado de trabalho local; modelos de linguagem.
+
+## 1. Introdução
+
+A territorialidade faz parte da identidade legal da Rede Federal. A Lei 11.892/2008 (art. 6º, IV) atribui aos Institutos Federais a tarefa de orientar sua oferta "em benefício da consolidação e fortalecimento dos arranjos produtivos, sociais e culturais locais", e as Diretrizes Curriculares Nacionais Gerais da EPT (Resolução CNE/CP 1/2021) reforçam o vínculo entre itinerários formativos e o mundo do trabalho. A expansão da Rede foi defendida como instrumento de desenvolvimento regional (PACHECO, 2011), mas a evidência empírica sobre a aderência da oferta ao território vem de estudos de caso, um campus por vez. Não há medida padronizada dessa aderência nem teste, em escala nacional, de sua relação com os resultados acadêmicos.
+
+A evasão dá urgência à questão. Nos ciclos técnicos analisados aqui, a evasão média é próxima de 40% no presencial e mais alta na educação a distância (relatório de viabilidade do projeto). Os estudos nacionais associam a evasão a características do estudante, do curso e da instituição, mas não à estrutura econômica do lugar onde o curso é ofertado (seção 2).
+
+A pergunta não tem resposta óbvia. Se a aderência aumentar a permanência, a diretriz legal ganha respaldo empírico e a gestão ganha um critério para planejar a oferta. Se mercados fortes no setor do curso puxarem estudantes para o trabalho antes da conclusão, a resposta adequada é outra: certificação intermediária, horários flexíveis, oferta subsequente ou EaD para trabalhadores.
+
+Este artigo faz três contribuições. A primeira é uma medida nacional da aderência territorial da oferta técnica da Rede Federal, calculada para cada ciclo a partir de dados administrativos públicos. A segunda é metodológica: um mapeamento entre atividades econômicas (CNAE 2.3) e cursos técnicos (CNCT) construído com modelos de linguagem, avaliado contra uma amostra de referência e validado por uma construção independente pelas ocupações da CBO, publicado como dado aberto. A terceira é o teste pré-registrado de dois mecanismos com previsões opostas, pertencimento e custo de oportunidade, e da diferença entre presencial e EaD.
+
+As hipóteses, registradas no OSF antes de qualquer estimação, são:
+
+- **H1a (pertencimento):** maior aderência estrutural está associada a menor evasão e maior conclusão.
+- **H1b (custo de oportunidade):** choques positivos de demanda por trabalho no setor do curso, durante o ciclo, estão associados a maior evasão, mais fortes nos cursos subsequentes.
+- **H2 (modalidade):** a associação da aderência estrutural com a evasão é mais fraca na EaD.
+
+H1a e H1b não se excluem: o desenho separa o **nível** da aderência, que é a estrutura do território, da **variação** de curto prazo da demanda, que é o choque, e cada um corresponde a um mecanismo.
+
+## 2. Referencial e revisão da literatura
+
+### 2.1 EPT, território e a crítica ao ajuste ao mercado
+
+A tradição crítica da EPT brasileira recusa a formação subordinada às demandas imediatas do mercado e defende o trabalho como princípio educativo (FRIGOTTO; CIAVATTA; RAMOS, 2005). Este estudo adota uma noção de aderência que não é ajuste da escola ao empregador, mas vínculo do curso com a economia do território onde o estudante vive e trabalha, e trata essa tensão como objeto: se a aderência aumentar a evasão por custo de oportunidade, o resultado reforça a crítica de que o mercado compete com a escola pelo estudante trabalhador.
+
+### 2.2 Evasão e permanência
+
+O modelo de integração de Tinto (1975) explica a evasão pela integração acadêmica e social do estudante à instituição. Para estudantes não tradicionais, mais velhos, que trabalham ou estudam a distância, Bean e Metzner (1985) mostram que fatores externos, entre eles as oportunidades de emprego, pesam mais que a integração social. Kember (1989) e Rovai (2003) estendem esses modelos à educação a distância. No Brasil, Dore e Lüscher (2011) descrevem a evasão na educação técnica de nível médio em Minas Gerais como processo ligado à trajetória escolar e à inserção no trabalho. A aderência territorial entra nesses modelos como variável de ambiente: positiva quando dá sentido ao percurso, negativa quando o emprego no setor compete com a escola.
+
+### 2.3 Revisão sistemática
+
+A revisão seguiu um protocolo PRISMA (`docs/revisao/`). A busca foi feita na OpenAlex, que indexa SciELO, periódicos com DOI e repositórios de teses e dissertações, com quatro expressões de busca em título e resumo para publicações de 2008 em diante. Foram identificados 478 registros (471 sem duplicatas), dos quais 43 atenderam aos critérios de inclusão. A bola de neve pelas referências dos incluídos acrescentou 14 estudos, num total de 57: 11 sobre território e EPT (A), 10 sobre evasão na Rede Federal (B), 12 sobre evasão em cursos técnicos EaD (C) e 24 sobre choques de demanda de trabalho e escolarização (D). A triagem foi feita por modelo de linguagem e revisada pelo pesquisador [a confirmar], o que é declarado como limitação.
+
+**Território e EPT (A).** Os estudos brasileiros que ligam a evasão ao território ou ao mercado de trabalho são qualitativos ou locais: cursos subsequentes no Rio Grande do Sul e desenvolvimento regional (BROSE; PEREIRA, 2025), leituras críticas de território, trabalho e abandono (SOUZA; LIMA, 2026; SANTOS, 2026), o paradoxo entre demanda e evasão no PROEJA (OLIVEIRA NETO, 2025) e a relação entre mão de obra do setor sucroenergético e oferta de cursos (SILVA, 2023). O estudo mais próximo em método cruza dados acadêmicos do IFCE com RAIS e CBO, mas o desfecho é a inserção no emprego, não a evasão (SILVA et al., 2025). Carvalho, Zotti e Brandt (2025) analisam a relação entre APLs e cursos integrados num campus do IFC.
+
+**Evasão na Rede Federal (B).** Há diagnósticos institucionais (SILVEIRA, 2017), estudos sobre permanência na Rede (DUARTE, 2019), sobre eficiência de cursos técnicos (ALVES, 2019) e sobre a política de permanência e êxito (OLIVEIRA; LIMA, 2026). Castro et al. (2020) comparam de forma descritiva a eficiência acadêmica de cursos subsequentes EaD e presenciais, antecedente direto de H2.
+
+**EaD técnica (C).** Predominam levantamentos de causas da evasão (FAVERET FILHO et al., 2019; COELHO et al., 2020; NEVES; MOURA, 2021; LIMA et al., 2021) e modelos preditivos com dados do ambiente virtual (QUEIROGA et al., 2017; 2018; TAMADA, 2022). O foco é o estudante e a plataforma, não o contexto econômico.
+
+**Choques de demanda e escolarização (D).** A evidência internacional mostra que o custo de oportunidade afeta a decisão de estudar. O *boom* do carvão nos Estados Unidos reduziu a matrícula de jovens (BLACK; MCKINNISH; SANDERS, 2005); booms imobiliários reduziram o ingresso no ensino superior (CHARLES; HURST; NOTOWIDIGDO, 2018) e aumentaram o abandono do ensino médio na Espanha (APARICIO, 2010); a expansão do *fracking* reduziu a escolaridade de homens jovens (CASCIO; NARAYAN, 2022); empregos industriais de exportação elevaram o abandono escolar no México (ATKIN, 2016). Na direção oposta, desemprego juvenil local mantém estudantes na escola (CLARK, 2011), e mercados locais explicam parte da evasão no ensino médio norueguês (VON SIMSON, 2015). No Brasil, Manacorda et al. (2010) relacionam a demanda local por trabalho ao trabalho infantil. Esses estudos sustentam H1b e o desenho *shift-share* (BARTIK, 1991; GOLDSMITH-PINKHAM; SORKIN; SWIFT, 2020; BORUSYAK; HULL; JARAVEL, 2022).
+
+**Lacuna.** Nenhum estudo encontrado mede a aderência entre curso e estrutura produtiva do território com dados administrativos em escala nacional e a relaciona à evasão. H1b tem base internacional; H1a e H2 não têm teste quantitativo nacional anterior no Brasil.
+
+### 2.4 Modelos de linguagem como instrumento de medida
+
+Revisões sobre IA na educação apontam o predomínio de aplicações preditivas e o uso raro da IA para construir medidas (ZAWACKI-RICHTER et al., 2019). Modelos de linguagem usados como anotadores alcançam concordância comparável à humana em várias tarefas de classificação de texto (GILARDI; ALIZADEH; KUBLI, 2023; ZIEMS et al., 2024), desde que avaliados contra uma referência e com a concordância medida (KRIPPENDORFF, 2004). Aqui o modelo de linguagem não prediz o desfecho: ele constrói a ponte entre duas classificações oficiais, e essa ponte é validada antes de qualquer análise de efeito.
+
+## 3. Dados
+
+**Ciclos e desfechos.** Os microdados de eficiência acadêmica da Plataforma Nilo Peçanha (PNP), edições 2018 a 2023, registram cada matrícula com sua situação final. Cada ciclo (turma de um curso numa unidade, com início e fim previstos) aparece uma vez, na edição seguinte ao fim previsto. Na edição 2018, que não traz o código do ciclo, ele foi reconstruído a partir das colunas que o identificam. O painel tem 22.316 ciclos de cursos técnicos iniciados entre 2011 e 2022, 1.855 deles na EaD. Os desfechos são a evasão e a conclusão do ciclo, proporções com denominador nas matrículas. O curso de cada ciclo foi casado ao CNCT em 99,99% dos casos. A PNP informa só o município da unidade de ensino; na EaD, o polo do estudante não é identificado (ADR-0002).
+
+**Estrutura produtiva.** Os microdados públicos da RAIS (vínculos ativos em 31 de dezembro, 2012 a 2025) foram agregados por região imediata do IBGE (510 territórios) e subclasse da CNAE 2.3 (1.332 subclasses), com as subclasses antigas (CNAE 2.0 a 2.2, cerca de 1% dos vínculos de 2012 a 2017) harmonizadas para a 2.3. Os totais nacionais coincidem com o estoque oficial em todos os anos, com diferença inferior a 0,03%, exceto em 2019, quando faltam vínculos da administração pública do Distrito Federal e de Sergipe (−1,76% no total). Uma análise de sensibilidade exclui os ciclos afetados.
+
+**Cursos.** O CNCT, 4ª edição, descreve 189 cursos técnicos civis em 13 eixos tecnológicos, com perfil profissional, campo de atuação e ocupações da CBO associadas (164 dos 189 cursos).
+
+**Amostra analítica.** Entram os ciclos com curso casado ao CNCT, índice de aderência definido e pelo menos cinco matrículas: 21.630 ciclos. Os 360 ciclos sem índice definido (nenhum emprego ligado ao curso no território) têm mais EaD (19% contra 8%) e mais ciclos do Norte (34% contra 11%) que os incluídos; os 326 com menos de cinco matrículas concentram-se em cursos concomitantes e subsequentes (`docs/resultados/amostra.json`).
+
+## 4. Método
+
+### 4.1 Mapeamento CNAE → curso
+
+Para medir quanto do emprego de um território está ligado a um curso, cada subclasse da CNAE precisa ser ligada aos cursos que formam para ela. O mapeamento foi construído por dois caminhos independentes.
+
+**Caminho T (texto).** Cada subclasse foi descrita pelo seu nome, pelas notas "compreende" e pelas atividades da CNAE; cada curso, pelo nome, perfil e campo de atuação do CNCT. Dois modelos de linguagem gratuitos, ERNIE 5.5 Flash como principal e Nemotron 3 Ultra como segundo provedor, classificaram todas as 1.332 subclasses no eixo tecnológico principal, com os cursos mais próximos por TF-IDF como sugestão. A regra de decisão foi fixada no conjunto de desenvolvimento antes da avaliação: vale o eixo do modelo principal, e a concordância entre os dois serve como indicador de confiança. Numa segunda passada, o modelo principal listou, para cada subclasse, todos os cursos do CNCT que formam para a atividade, com pesos que somam um (ADR-0005). O resultado é o peso `w_T(s, c)` de cada subclasse *s* em cada curso *c*: em média 4,7 cursos por subclasse, com 188 dos 189 cursos civis cobertos.
+
+**Caminho O (ocupações).** O peso `w_O(s, c)` é a fração dos vínculos nacionais da subclasse que está nas ocupações CBO associadas ao curso pelo próprio CNCT. Esse caminho não usa texto nem modelo de linguagem e serve para validar o caminho T.
+
+**Avaliação.** Uma amostra de 300 subclasses, estratificada por seção da CNAE e faixa de emprego, foi dividida antes de qualquer ajuste em desenvolvimento (99) e teste (201). Na falta de um segundo avaliador humano, a amostra foi anotada por um modelo de linguagem diferente dos usados no classificador, sem acesso às saídas dele (ADR-0004). As métricas medem, portanto, a concordância com essa referência, não com julgamento humano; a validação humana de uma subamostra de 80 subclasses está em andamento [preencher].
+
+### 4.2 Índices
+
+**Aderência estrutural.** O emprego ligado ao curso *c* no território *r* no ano *t* é `L(r,c,t) = Σ_s w(s,c)·E(r,s,t)`, em que *E* são os vínculos da subclasse. O índice é o logaritmo do quociente locacional,
+
+`Q(r,c,t) = ln[ (L(r,c,t) / E(r,t)) / (L(Brasil,c,t) / E(Brasil,t)) ]`,
+
+medido no ano anterior ao início do ciclo. Zero indica a mesma participação do emprego ligado ao curso que a média do país.
+
+**Choque de demanda.** `S = ln L(r,c,t₁) − ln L(r,c,t₀)` é o crescimento do emprego ligado ao curso entre o início e o fim previsto do ciclo.
+
+**Instrumento.** O choque observado pode refletir fatores locais que também afetam a evasão. O instrumento *shift-share* `B = Σ_s z(r,c,s)·g₋ᵣ(s)` combina a participação de cada subclasse no emprego ligado ao curso no território, no ano base (`z`), com o crescimento nacional da subclasse fora do território (`g₋ᵣ`, *leave-one-out*). B é o crescimento que o emprego ligado ao curso teria se cada setor local crescesse como no resto do país (ADR-0005).
+
+### 4.3 Estratégia de identificação
+
+O índice Q é muito estável no tempo dentro de um território, de modo que efeitos fixos de oferta não identificariam H1a. Por isso H1a e H1b usam fontes de variação diferentes.
+
+**H1a e H2.** Logit fracionário ponderado pelas matrículas (PAPKE; WOOLDRIDGE, 1996):
+
+`E[y] = Λ(β₁·q + β₃·q×EaD + γ·X + δ_{campus×t} + η_{curso×t})`,
+
+com q = Q padronizado, t = ano de início e controles X (logaritmo das matrículas e duração prevista). O efeito fixo de campus × ano absorve tudo o que é do campus e do território no ano; o de curso × ano, tudo o que é do curso no país. β₁ compara, portanto, o mesmo curso em campi onde seu setor pesa mais ou menos, relativamente aos outros cursos do mesmo campus. Um modelo de probabilidade linear com os mesmos efeitos fixos é o espelho.
+
+**H1b.** Painel com efeitos fixos de oferta (campus × curso × modalidade) e de ano, em que S e S × subsequente são instrumentados por B e B × subsequente, por mínimos quadrados em dois estágios.
+
+**Inferência.** Erros agrupados por região imediata. Correção de Holm entre H1a, H1b e H2 no desfecho evasão. Como os ciclos EaD se concentram em poucos territórios, H2 é testada por bootstrap selvagem por cluster com a hipótese nula imposta (pesos de Webb, 9.999 réplicas) e por inferência por randomização, permutando a modalidade entre as ofertas do mesmo campus.
+
+**Robustez e placebos.** Q pela participação bruta, pelo caminho O, no nível do eixo, com a região intermediária como território, incluindo os ciclos sem emprego ligado, sem os ciclos afetados pela RAIS 2019, só com subclasses de consenso entre os dois modelos e com os pesos da primeira passada. Placebos: Q de um território sorteado em outra UF (1.000 sorteios), Q de um curso de outro eixo e S do ciclo seguinte da mesma oferta (pré-tendência).
+
+**Poder.** Uma simulação com a estrutura real dos dados e Q sorteado indica efeito mínimo detectável, a 80% de poder, de 1,3 ponto percentual de evasão por desvio-padrão de Q em H1a e de 7,5 pontos na diferença de inclinação da EaD em H2. Por isso H2 foi registrada como hipótese secundária.
+
+**Pré-registro.** Hipóteses, variáveis, modelos, inferência, robustez e regras para dados faltantes foram registrados no OSF [link] antes de qualquer estimação com os desfechos reais. O código dos modelos foi escrito e testado com dados simulados antes do registro, e o script de estimação só roda com os desfechos reais depois que o link do registro é informado.
+
+## 5. Validação do índice
+
+**Classificador.** No conjunto de teste, o classificador T acerta o eixo de 89% das subclasses, com macro-F1 de 0,83 [0,75; 0,88]. As linhas de base ficam abaixo de 0,50 e o intervalo do classificador não se sobrepõe ao delas (Tabela 1, Figura 1). Os dois modelos concordam entre si com alfa de Krippendorff de 0,89; quando concordam (182 de 201 subclasses), a acurácia é 0,91, e quando divergem cai a 0,68, o que faz da concordância um bom indicador de confiança.
+
+**Tabela 1.** Classificação do eixo tecnológico no conjunto de teste (201 subclasses).
+
+| Método | Acurácia | Macro-F1 [IC 95%] |
+|---|---|---|
+| TF-IDF (linha de base) | 0,52 | 0,46 [0,39; 0,53] |
+| Embeddings | 0,52 | 0,47 [0,40; 0,55] |
+| Caminho O (CBO) | 0,59 | 0,45 [0,38; 0,53] |
+| Nemotron (segundo modelo) | 0,85 | 0,76 [0,68; 0,81] |
+| **Classificador T (ERNIE)** | **0,89** | **0,83 [0,75; 0,88]** |
+
+Fonte: `docs/resultados/avaliacao-classificador-t.json`. Referência anotada por modelo de linguagem (ADR-0004).
+
+**Cobertura.** Q está definido em 98% dos ciclos (96% dos EaD). Os demais não têm nenhum emprego ligado ao curso no território e entram só na análise de sensibilidade.
+
+**Convergência T × O.** O Q calculado pelo caminho T e o calculado pelo caminho O, que não compartilham nenhuma informação além da RAIS, têm correlação de Spearman de 0,65 nos ciclos e mediana de 0,59 por curso (Figura 4). Para o choque S, a correlação é 0,53.
+
+**Validade de face.** O Q de Agropecuária cresce com o peso da agropecuária no emprego do território: −1,19 no tercil menos agrícola, 0,46 no intermediário e 1,32 no mais agrícola (Figura 6). O mapa do índice (Figura 3) reproduz padrões conhecidos: Agropecuária acima da média no Centro-Oeste e no interior do Sul, Informática concentrada nas metrópoles.
+
+**Instrumento.** S e B têm correlação de 0,42, e o F de primeiro estágio na especificação de H1b é cerca de 47 (sem desfechos).
+
+**Seleção da oferta.** Na maior parte dos eixos, os territórios com oferta de um curso têm Q mais alto que os territórios sem oferta. Em 2014, por exemplo, o Q mediano de Controle e Processos Industriais é −0,30 onde há oferta e −0,85 onde não há (`docs/resultados/amostra.json`). A oferta acompanha, em parte, a estrutura produtiva, como pede a lei. Isso não compromete H1a, que compara cursos dentro do mesmo campus e ano, mas limita a generalização para territórios sem oferta.
+
+## 6. Resultados [após o OSF]
+
+_Esqueleto. Preencher com `reports/modelos/resultados.json`._
+
+**Tabela 2.** H1a e H2: logit fracionário (coeficientes e efeitos marginais médios em p.p. por 1 dp de Q), LPM espelho, n, clusters.
+
+**Tabela 3.** H1b: 2SLS (S e S × subsequente), forma reduzida, F de primeiro estágio, pesos de Rotemberg.
+
+**Tabela 4.** p-valores de Holm; H2 pelo bootstrap selvagem e pela randomização.
+
+**Tabela 5.** Robustez (R1, R2, R3, R5, R-zero, R-2019, R-conf, R-T1).
+
+**Figura 7.** Distribuição dos placebos de território e de eixo e coeficiente real.
+
+Desvios do plano: `docs/pre-registro/desvios.md`.
+
+## 7. Discussão [após o OSF]
+
+_A escrever com os resultados. Pontos previstos:_ qual mecanismo predomina e em que tipo de oferta; o que significa um efeito nulo à luz do efeito mínimo detectável; implicações para o planejamento da oferta (Lei 11.892/2008) e para a EaD; relação com a crítica ao ajuste da escola ao mercado (seção 2.1).
+
+## 8. Limitações
+
+- **Referência por modelo de linguagem.** As métricas do classificador medem concordância com uma referência anotada por modelo de linguagem; a validação humana de uma subamostra reduz, mas não elimina, esse limite (ADR-0004).
+- **Território da EaD.** A PNP não informa o polo nem o município do estudante; o índice da EaD é medido no território da unidade, o que tende a atenuar a associação (é parte da hipótese H2, mas também um erro de medida).
+- **Emprego formal.** A RAIS cobre só o emprego formal; em territórios com muita informalidade, Q mede a aderência ao setor formal.
+- **Edição do CNCT.** O mapeamento usa a 4ª edição; cursos renomeados ou criados depois dependem do casamento de nomes (P2).
+- **Associação, não causalidade, em H1a.** Os efeitos fixos cruzados controlam o que é do campus e do curso, mas não o que varia por curso dentro do campus e se correlaciona com o setor local.
+- **Triagem da revisão por modelo de linguagem**, com revisão humana [a confirmar].
+
+## Disponibilidade de dados e código
+
+Código, mapeamento CNAE → CNCT e dados derivados agregados: <https://github.com/brunokobi/tcc_ept> [DOI do Zenodo]. Resultados descritivos interativos: <https://tccept.brunokobi.tech>. Pipeline reproduzível por `scripts/reproduzir.sh`.
+
+## Referências
+
+> Referências do pré-projeto (ABNT conferida) e da revisão sistemática (metadados da OpenAlex, a conferir no texto completo antes da submissão).
+
+ALVES, L. B. *Proposição de um procedimento para avaliação da eficiência de cursos técnicos nas escolas federais*. 2019. Dissertação (Mestrado). DOI: 10.22409/ppga.2019.mp.08487802648.
+
+APARICIO, A. High-school dropouts and transitory labor market shocks: the case of the Spanish housing boom. *SSRN Electronic Journal*, 2010. DOI: 10.2139/ssrn.1663179.
+
+ATKIN, D. Endogenous skill acquisition and export manufacturing in Mexico. *American Economic Review*, v. 106, n. 8, p. 2046-2085, 2016.
+
+BARTIK, T. J. *Who benefits from state and local economic development policies?* Kalamazoo: W. E. Upjohn Institute, 1991.
+
+BEAN, J. P.; METZNER, B. S. A conceptual model of nontraditional undergraduate student attrition. *Review of Educational Research*, v. 55, n. 4, p. 485-540, 1985.
+
+BLACK, D. A.; MCKINNISH, T. G.; SANDERS, S. G. Tight labor markets and the demand for education: evidence from the coal boom and bust. *ILR Review*, v. 59, n. 1, p. 3-16, 2005.
+
+BORUSYAK, K.; HULL, P.; JARAVEL, X. Quasi-experimental shift-share research designs. *The Review of Economic Studies*, v. 89, n. 1, p. 181-213, 2022.
+
+BRASIL. Lei nº 11.892, de 29 de dezembro de 2008. *Diário Oficial da União*, Brasília, 30 dez. 2008.
+
+BRASIL. Conselho Nacional de Educação. Resolução CNE/CP nº 1, de 5 de janeiro de 2021. *Diário Oficial da União*, Brasília, 6 jan. 2021.
+
+BRASIL. Ministério da Educação. *Catálogo Nacional de Cursos Técnicos*. 4. ed. Brasília: MEC, 2020 (conteúdo alterado em 29 nov. 2024).
+
+BROSE, M. E.; PEREIRA, J. G. Evasão escolar nos cursos subsequentes de educação profissional e tecnológica. In: SEMINÁRIO INTERNACIONAL SOBRE DESENVOLVIMENTO REGIONAL, 2025. *Anais* [...]. 2025.
+
+CARVALHO, M. T.; ZOTTI, S. A.; BRANDT, A. G. A relação dos arranjos produtivos locais e os cursos técnicos integrados: o caso do Instituto Federal Catarinense – Campus Camboriú. *Revista Brasileira da Educação Profissional e Tecnológica*, v. 1, n. 25, e16800, 2025. DOI: 10.15628/rbept.2025.16800.
+
+CASCIO, E. U.; NARAYAN, A. Who needs a fracking education? The educational response to low-skill-biased technological change. *ILR Review*, v. 75, n. 1, p. 56-89, 2022.
+
+CASTRO, G. N. V. et al. Análise de eficiência acadêmica dos cursos subsequentes, nas modalidades à distância e presencial. *Research, Society and Development*, v. 9, n. 8, 2020. DOI: 10.33448/rsd-v9i8.5262.
+
+CHARLES, K. K.; HURST, E.; NOTOWIDIGDO, M. J. Housing booms and busts, labor market opportunities, and college attendance. *American Economic Review*, 2018. DOI: 10.1257/aer.20151604.
+
+CLARK, D. Do recessions keep students in school? The impact of youth unemployment on enrolment in post-compulsory education in England. *Economica*, 2011. DOI: 10.1111/j.1468-0335.2009.00824.x.
+
+COELHO, M. G. S. C. et al. Evasão nos cursos da educação profissional técnica de nível médio na modalidade a distância. *Research, Society and Development*, v. 9, n. 9, 2020. DOI: 10.33448/rsd-v9i9.6306.
+
+DORE, R.; LÜSCHER, A. Z. Permanência e evasão na educação técnica de nível médio em Minas Gerais. *Cadernos de Pesquisa*, v. 41, n. 144, p. 770-789, 2011.
+
+DUARTE, A. M. S. *A cartografia da permanência estudantil nos cursos de nível médio da Rede Federal de Educação*. 2019.
+
+FAVERET FILHO, P. S. C. et al. Evasão escolar em cursos de educação profissional a distância: um levantamento de suas principais causas. *Brazilian Journal of Development*, 2019. DOI: 10.34117/bjdv5n7-014.
+
+FRIGOTTO, G.; CIAVATTA, M.; RAMOS, M. (org.). *Ensino médio integrado: concepção e contradições*. São Paulo: Cortez, 2005.
+
+GILARDI, F.; ALIZADEH, M.; KUBLI, M. ChatGPT outperforms crowd workers for text-annotation tasks. *Proceedings of the National Academy of Sciences*, v. 120, n. 30, e2305016120, 2023.
+
+GOLDSMITH-PINKHAM, P.; SORKIN, I.; SWIFT, H. Bartik instruments: what, when, why, and how. *American Economic Review*, v. 110, n. 8, p. 2586-2624, 2020.
+
+KEMBER, D. A longitudinal-process model of drop-out from distance education. *The Journal of Higher Education*, v. 60, n. 3, p. 278-301, 1989.
+
+KRIPPENDORFF, K. *Content analysis: an introduction to its methodology*. 2. ed. Thousand Oaks: Sage, 2004.
+
+LIMA, C. T. A. et al. Agentes condicionadores de evasão acadêmica nos cursos técnicos de educação à distância de um Instituto Federal. *Brazilian Journal of Development*, 2021. DOI: 10.34117/bjdv7n8-668.
+
+MANACORDA, M. et al. Local labor demand and child work. *Research in Labor Economics*, v. 31, 2010. DOI: 10.1108/S0147-9121(2010)0000031014.
+
+NEVES, J. M.; MOURA, D. L. Evasão escolar na educação a distância: evidências de uma instituição federal de ensino. *TICs & EaD em Foco*, v. 7, n. 1, 2021. DOI: 10.18817/ticsead.v7i1.520.
+
+OLIVEIRA NETO, J. C. *O paradoxo da demanda versus o insucesso e evasão dos cursos de formação – PROEJA no IFPA*. 2025.
+
+OLIVEIRA, W. N.; LIMA, R. S. 10 anos da política de permanência e êxito da Rede Federal: elementos iniciais de avaliação. In: SEMINÁRIO DE INICIAÇÃO CIENTÍFICA E TECNOLÓGICA DO IFG. *Anais* [...]. 2026.
+
+PACHECO, E. (org.). *Institutos Federais: uma revolução na educação profissional e tecnológica*. Brasília: Fundação Santillana; São Paulo: Moderna, 2011.
+
+PAPKE, L. E.; WOOLDRIDGE, J. M. Econometric methods for fractional response variables with an application to 401(k) plan participation rates. *Journal of Applied Econometrics*, v. 11, n. 6, p. 619-632, 1996.
+
+QUEIROGA, E. M. et al. Predição de estudantes com risco de evasão em cursos técnicos a distância. In: SIMPÓSIO BRASILEIRO DE INFORMÁTICA NA EDUCAÇÃO, 2017. *Anais* [...]. DOI: 10.5753/cbie.sbie.2017.1547.
+
+QUEIROGA, E. M. et al. Modelo de predição da evasão de estudantes em cursos técnicos a distância a partir da contagem de interações. *Revista Thema*, v. 15, 2018. DOI: 10.15536/thema.15.2018.425-438.868.
+
+ROVAI, A. P. In search of higher persistence rates in distance education online programs. *The Internet and Higher Education*, v. 6, n. 1, p. 1-16, 2003.
+
+SANTOS, R. P. Educação profissional e empregabilidade: a evasão escolar como expressão das contradições do mercado de trabalho. *Revista Científica Multidisciplinar Núcleo do Conhecimento*, 2026. DOI: 10.5281/zenodo.23028921.
+
+SILVA, J. D. *A necessidade de mão de obra qualificada no setor sucroenergético e os cursos técnicos no interior do estado de São Paulo*. 2023. Dissertação (Mestrado) – Universidade de São Paulo. DOI: 10.11606/d.74.2023.tde-09092024-104814.
+
+SILVA, M. C. B. et al. Evasão acadêmica e empregabilidade: a influência do tempo de permanência na inserção profissional de egressos. In: ESCOLA REGIONAL DE INFORMÁTICA DO ESPÍRITO SANTO, 2025. DOI: 10.5753/eries.2025.16021.
+
+SILVEIRA, F. R. *A evasão de estudantes no Instituto Federal de Educação, Ciência e Tecnologia de São Paulo*. 2017. Tese (Doutorado) – Unicamp. DOI: 10.47749/t/unicamp.2017.988985.
+
+SOUZA, A. G. R.; LIMA, R. D. Território, trabalho e abandono escolar: uma leitura crítica da evasão nos cursos técnicos subsequentes. Even3, 2026. DOI: 10.29327/5990232.1-7.
+
+TAMADA, M. M. *Predição de evasão de cursos técnicos em EaD através de técnicas de aprendizado de máquina em duas etapas*. 2022. Tese (Doutorado em Informática) – Universidade Federal do Amazonas, Manaus, 2022.
+
+TINTO, V. Dropout from higher education: a theoretical synthesis of recent research. *Review of Educational Research*, v. 45, n. 1, p. 89-125, 1975.
+
+VON SIMSON, K. Explaining upper secondary school dropout: new evidence on the role of local labor markets. *Empirical Economics*, 2015. DOI: 10.1007/s00181-014-0829-3.
+
+ZAWACKI-RICHTER, O. et al. Systematic review of research on artificial intelligence applications in higher education – where are the educators? *International Journal of Educational Technology in Higher Education*, v. 16, art. 39, 2019.
+
+ZIEMS, C. et al. Can large language models transform computational social science? *Computational Linguistics*, v. 50, n. 1, p. 237-291, 2024.

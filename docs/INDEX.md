@@ -12,6 +12,7 @@
 | [resultados/indices.json](resultados/indices.json) | Índices Q, S, B por ciclo: cobertura, distribuição, convergência T × O e robustez |
 | [resultados/avaliacao-classificador-t.json](resultados/avaliacao-classificador-t.json) | Avaliação única do classificador T no teste (marco G2): métricas, alfa inter-LLM, convergência T × O |
 | [preprojeto/preprojeto-v2.md](preprojeto/preprojeto-v2.md) | Pré-projeto v2 (revisão para A1) |
+| [../paper/artigo.md](../paper/artigo.md) | Rascunho v0 do artigo (seções 1–5; resultados após o OSF) |
 | **Specs** | |
 | [spec/00-visao-geral.md](spec/00-visao-geral.md) | Pergunta, hipóteses, objetivos e arquitetura do pipeline |
 | [spec/01-fontes-de-dados.md](spec/01-fontes-de-dados.md) | Fontes, chaves de junção, granularidade e harmonização |

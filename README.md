@@ -270,6 +270,7 @@ Tudo de uma vez: `scripts/reproduzir.sh` (com `RAIS=1` também baixa e agrega a 
 | [Site de resultados](https://tccept.brunokobi.tech) | Página pública e descritiva: classificador, mapa do Q, convergência, poder, revisão ([ADR-0006](docs/adr/0006-pagina-descritiva-antes-do-g4.md)) |
 | [Resultados](docs/resultados/) | Avaliação do classificador e índices (JSON) |
 | [Figuras](reports/figures/) | Figuras descritivas para o artigo (PNG/SVG) |
+| [Artigo (rascunho)](paper/artigo.md) | Introdução, revisão, dados, método e validação do índice; resultados após o OSF |
 | [Revisão sistemática](docs/revisao/sintese.md) | Busca, triagem PRISMA e síntese preliminar |
 | [Pendências](docs/pendencias.md) | Pontos a verificar (P1–P22) |
 | [Cronograma](docs/cronograma.md) | Etapas, marcos e situação atual |
@@ -321,7 +322,7 @@ Meses relativos ao início do TCC. **Núcleo** antes de **extensões**.
 - [ ] Conferir a correspondência CNAE com as tabelas do IBGE (P21)
 - [ ] Aprovação do orientador (ADR-0004, ADR-0005, edição do CNCT) e pré-registro no OSF
 - [ ] Modelos e resultados
-- [ ] Artigo
+- [ ] Artigo: rascunho v0 com seções 1–5 em `paper/artigo.md`; resultados e discussão após o OSF
 
 ## Como citar
 

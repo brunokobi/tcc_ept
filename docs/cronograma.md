@@ -29,6 +29,6 @@ Meses relativos ao início do TCC (M1); ajustar ao calendário oficial. **Núcle
 | 4 | feita (G2) |
 | 5 | MDE pronto; pré-registro em rascunho |
 | 6 | índices prontos (`docs/resultados/indices.json`); código dos modelos pronto e testado com dados simulados (`scripts/run_models.py --simulado`); estimação real bloqueada até o OSF |
-| 7 | figuras descritivas prontas (`reports/figures/`); redação não iniciada |
+| 7 | figuras prontas (`reports/figures/`); rascunho v0 do artigo em `paper/artigo.md` (seções 1–5); resultados e discussão após o OSF |
 | 8 | antecipada só a página descritiva em https://tccept.brunokobi.tech (ADR-0006); painel com desfechos, MCP e chat seguem pós-G4 |
 | 9 | — |
