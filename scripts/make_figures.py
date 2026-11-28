@@ -349,6 +349,16 @@ def fig_prisma() -> dict:
     return n
 
 
+def independent_validation() -> dict | None:
+    """Blind annotation of the validation subsample by another LLM (ADR-0004, item 6)."""
+    path = RES / "validacao-llm-independente.json"
+    if not path.exists():
+        return None
+    v = json.loads(path.read_text(encoding="utf-8"))
+    return {"anotador": v["anotador"], "n": v["n"], "referencia": v["anotador_x_referencia_llm"],
+            "classificador": v["anotador_x_classificador_T"], "divergencias": len(v["divergencias"])}
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     ev = json.loads((RES / "avaliacao-classificador-t.json").read_text())
@@ -365,6 +375,7 @@ def main() -> None:
         "sentinela": fig_sentinel(idx),
         "prisma": fig_prisma(),
         "mde": {"H1a": {"evasao": 1.3, "conclusao": 1.6}, "H2": {"evasao": 7.5, "conclusao": 6.9}, "f": 0.38},
+        "validacao_independente": independent_validation(),
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     (OUT / "pagina_dados.json").write_text(payload, encoding="utf-8")
