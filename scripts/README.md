@@ -28,3 +28,4 @@ Conferido em 2026-11-28: `build_cycles.py` e `build_classifier.py` reproduzem bi
 - `build_cycles.py`: painel de ciclos técnicos da PNP (edições 2018–2023) com território e curso casado ao CNCT → `data/processed/pnp_ciclos.parquet`.
 - `build_classifier.py`: etapas do classificador T e do caminho O anteriores à avaliação: candidatos e eixos por TF-IDF e por embeddings, `map_w_o` e os dois LLMs (todas as subclasses e só o dev). Escolha etapas com `--etapas`.
 - `reproduzir.sh`: roda o pipeline inteiro na ordem acima.
+- `search_literature_br.py`: busca da revisão na BDTD (API do VuFind) e no EduCAPES (busca simples pública), com as strings em português; marca duplicatas da triagem. A BDTD limita requisições e pode responder 403: nesse caso, rodar depois com `--bases bdtd` ou exportar pela interface web.

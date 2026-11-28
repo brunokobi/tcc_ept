@@ -1,6 +1,6 @@
 # Revisão sistemática: busca, triagem e síntese preliminar
 
-> Versão 1.2, 2026-11-28 (v1 em 2026-11-21; bola de neve para trás e para frente em 2026-11-28). Triagem por título e resumo feita por LLM (Claude Opus 5.5), nos moldes da ADR-0004. Precisa ser revisada pelo pesquisador e completada com as bases que exigem acesso manual (seção 5). As afirmações sobre cada estudo vêm só do título e do resumo; o texto completo ainda não foi lido.
+> Versão 1.3, 2026-11-28 (v1 em 2026-11-21; em 2026-11-28: bola de neve para trás e para frente, revisão dos excluídos pela leitura dos resumos, EduCAPES e BDTD). Triagem por título e resumo feita por LLM (Claude Opus 5.5), nos moldes da ADR-0004. Precisa ser revisada pelo pesquisador e completada com as bases que exigem acesso manual (seção 5). As afirmações sobre cada estudo vêm só do título e do resumo; o texto completo ainda não foi lido.
 
 ## 1. Busca (reproduzível)
 - **Base:** OpenAlex (indexa SciELO, periódicos com DOI, BDTD/RCAAP/LA Referencia e repositórios). Script em `scripts/search_literature.py`; registros brutos em `docs/revisao/busca/`.
@@ -44,9 +44,17 @@
 | Bola de neve para frente: candidatos (estudos que citam os incluídos, `snowball_literature.py --frente`) | 525 |
 | Para frente: lista curta pelos termos dos critérios (os demais excluídos pelo título) | 59 |
 | Para frente: incluídos | 33 (A 1, B 11, C 2, D 19) |
-| **Total incluído** | **93** (A 12, B 21, C 14, D 46) |
+| Subtotal após a bola de neve | 93 (A 12, B 21, C 14, D 46) |
+| Revisão por resumo: excluídos pelo título com resumo na OpenAlex | 852 de 998 |
+| Revisão por resumo: lista curta (resumo com termos dos critérios), lidos um a um | 362 |
+| Revisão por resumo: incluídos | 39 (A 7, B 6, C 12, D 14) |
+| EduCAPES (`search_literature_br.py`): recuperados / novos únicos / incluídos | 400 / 298 / 10 (A 3, B 6, C 1) |
+| BDTD: incluídos | 1 (A), achado no teste da API; a busca completa foi bloqueada (HTTP 403) |
+| **Total incluído** | **143** (A 23, B 33, C 25, D 62) |
 
-Revisão de consistência (2026-11-28): três estudos sobre choques de mercado de trabalho e evasão ou matrícula no ensino superior, excluídos na bola de neve para trás como "só ensino superior", foram incluídos em D, porque a categoria D abrange todos os níveis (como Charles, Hurst e Notowidigdo, 2018). A regra "excluir estudos só do ensino superior" vale para as categorias A a C. Na bola de neve para frente, 466 dos 525 candidatos saíram por um filtro automático de termos dos critérios aplicado ao título; essa etapa precisa de conferência humana.
+Revisão de consistência (2026-11-28): três estudos sobre choques de mercado de trabalho e evasão ou matrícula no ensino superior, excluídos na bola de neve para trás como "só ensino superior", foram incluídos em D, porque a categoria D abrange todos os níveis (como Charles, Hurst e Notowidigdo, 2018). A regra "excluir estudos só do ensino superior" vale para as categorias A a C. Na bola de neve para frente, 466 dos 525 candidatos saíram por um filtro automático de termos dos critérios aplicado ao título.
+
+Revisão pela leitura dos resumos (2026-11-28): todos os 998 registros excluídos só pelo título tiveram o resumo buscado na OpenAlex (852 têm resumo). Os 362 cujo título ou resumo contém termos dos critérios foram lidos um a um; os demais ficaram excluídos (os sem resumo mantêm a decisão pelo título). A triagem continua feita por LLM e precisa de conferência humana numa amostra.
 
 Detalhe por registro: `docs/revisao/triagem.csv`.
 
@@ -70,6 +78,8 @@ O mais próximo, em método, é Silva et al. (2025). Eles cruzam dados acadêmic
 
 A bola de neve acrescentou Dore e Lüscher (2011), evasão no ensino técnico de MG em escala estadual, uma análise da auditoria do TCU sobre evasão na Rede Federal (2025) e uma revisão integrativa sobre evasão no PROEJA (2021).
 
+A BDTD trouxe Mantoanelli (2016), dissertação sobre desenvolvimento regional e evasão no Instituto Federal Catarinense, o estudo brasileiro mais próximo do tema em escala multicampi. A revisão por resumo trouxe um estudo sobre evasão no técnico subsequente em Mineração do IFMG num contexto de demanda regional favorável, o mecanismo de H1b num caso brasileiro, e o EduCAPES, um estudo sobre a relação entre oferta e procura nos cursos do IFAP e a evasão e outro sobre os indicadores de evasão da Rede Federal de 2003 a 2015.
+
 A bola de neve para frente trouxe estudos de escala nacional ou de rede, todos descritivos e sem variável territorial: evasão na EPT dos institutos federais de 2014 a 2022 (SCHWERZ et al., 2022), motivos de abandono da EPT no Brasil (FERNANDES; SILVA, 2024), um *data warehouse* da evasão com dados da PNP (OLIVEIRA et al., 2024) e revisões sobre evasão na EPT e nos IFs.
 
 Castro et al. (2020) comparam a eficiência acadêmica de cursos subsequentes EaD e presenciais, de forma descritiva. É o antecedente direto de H2.
@@ -92,7 +102,7 @@ O foco é o aluno e a plataforma, não o contexto econômico.
 
 A bola de neve acrescentou Charles, Hurst e Notowidigdo (2018), Cascio e Narayan (fracking), Jensen (2012), Oster e Steinberg (2013), Aparicio (boom imobiliário na Espanha), Clark (2011, desemprego juvenil na Inglaterra), Emery, Ferrer e Green (2012, booms de recursos), Shah e Steinberg (2017, choques de chuva), o estudo dos cassinos indígenas (2008) e um estudo de ciclo econômico e conclusão do ensino médio (2014). Black, McKinnish e Sanders (2005) é anterior ao recorte e entra só como referência clássica. Goldsmith-Pinkham et al. (2020) e Borusyak et al. (2022) entram no método, não na revisão.
 
-A bola de neve para frente acrescentou 19 estudos em D, entre eles booms de petróleo e gás e escolaridade nos EUA, condições do mercado de trabalho local e transição para a formação profissional na Alemanha e na Áustria, desemprego local e decisões pós-obrigatórias no Reino Unido e o desemprego da área do curso como preditor de evasão.
+A bola de neve para frente acrescentou 19 estudos em D, entre eles booms de petróleo e gás e escolaridade nos EUA, condições do mercado de trabalho local e transição para a formação profissional na Alemanha e na Áustria, desemprego local e decisões pós-obrigatórias no Reino Unido e o desemprego da área do curso como preditor de evasão. A revisão por resumo acrescentou, entre outros, a abertura comercial brasileira (instrumento *shift-share*) e a evasão no ensino superior, a demanda por trabalho na piscicultura de salmão e a conclusão do ensino médio na Noruega, booms de petróleo no Texas e de mineração no Chile e o mercado de trabalho local e o abandono escolar na França.
 
 Isso fundamenta H1b e o uso de Bartik. Bessey e Backes-Gellner (2008) e LaForest (2022) tratam de evasão e escolha na educação profissional.
 
@@ -102,7 +112,7 @@ Isso fundamenta H1b e o uso de Bartik. Bessey e Backes-Gellner (2008) e LaForest
 - a contribuição é o índice de aderência com mapeamento validado e o desenho pré-registrado.
 
 ## 5. Pendências da revisão
-1. **Bases com acesso manual:** Portal de Periódicos CAPES (login institucional), BDTD (a API respondeu 503), Observatório ProfEPT/EduCAPES e Google Scholar. Rodar as mesmas strings e acrescentar os registros novos em `triagem.csv`, com base = nome da base.
+1. **Bases com acesso manual:** Portal de Periódicos CAPES (login institucional), BDTD (a API bloqueou a busca automática com HTTP 403; exportar pela interface web) e Google Scholar (sem acesso automatizado). Rodar as mesmas strings e acrescentar os registros novos em `triagem.csv`, com base = nome da base. O EduCAPES já foi buscado.
 2. **Bola de neve (feita em 2026-11-28 na OpenAlex, referências diretas dos incluídos; falta a bola de neve para frente e o Acórdão 506/2013 do TCU, que não está indexado):** itens originalmente listados: itens conhecidos do pesquisador ou citados nos incluídos que as strings não captaram:
    - Black, McKinnish e Sanders (2005, *ILR Review*), boom do carvão e evasão;
    - Charles, Hurst e Notowidigdo (2018, *AER*), booms imobiliários e ensino superior;

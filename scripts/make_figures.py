@@ -310,26 +310,25 @@ def fig_sentinel(idx: dict) -> dict:
 def fig_prisma() -> dict:
     tri = pd.read_csv(ROOT / "docs" / "revisao" / "triagem.csv", dtype=str)
     snow = tri.busca.str.startswith(("S5", "S6"))
-    main_, sb = tri[~snow], tri[snow]
     yes = tri.incluido == "sim"
-    inc_main = main_[main_.incluido == "sim"]
-    abstract = main_[main_.etapa != "título"]
+    title_out = tri.etapa == "título"
     cats = tri[yes].categoria.value_counts().sort_index().to_dict()
-    n = {"identificados": 478, "sem_duplicatas": len(main_),
-         "excluidos_titulo": len(main_) - len(abstract), "resumos": len(abstract),
-         "excluidos_resumo": len(abstract) - len(inc_main), "incluidos_busca": len(inc_main),
-         "bola_de_neve_candidatos": len(sb), "bola_de_neve_excluidos": int((sb.incluido != "sim").sum()),
-         "bola_de_neve_incluidos": int((sb.incluido == "sim").sum()),
-         "incluidos": int(yes.sum()), "categorias": cats}
+    n = {"openalex": 478, "bola_de_neve": int(snow.sum()),
+         "educapes": int((tri.base == "EduCAPES").sum()), "educapes_recuperados": 400,
+         "bdtd": int((tri.base == "BDTD").sum()), "sem_duplicatas": len(tri),
+         "excluidos_titulo": int(title_out.sum()), "avaliados_resumo": int((~title_out).sum()),
+         "excluidos_resumo": int((tri.etapa == "resumo").sum()),
+         "revisados_por_resumo": int(tri.motivo.str.contains("revisado pelo resumo", na=False).sum()),
+         "incluidos": int(yes.sum()), "categorias": cats,
+         "por_base": tri[yes].base.value_counts().to_dict()}
     steps = [
-        (f"Identificados na OpenAlex (4 strings)\nn = {n['identificados']}", None),
-        (f"Após remover duplicatas\nn = {n['sem_duplicatas']}", f"Excluídos pelo título\nn = {n['excluidos_titulo']}"),
-        (f"Resumos avaliados\nn = {n['resumos']}", f"Excluídos pelo resumo\nn = {n['excluidos_resumo']}"),
-        (f"Incluídos pela busca\nn = {n['incluidos_busca']}",
-         f"Bola de neve: {n['bola_de_neve_candidatos']} candidatos\n{n['bola_de_neve_incluidos']} incluídos"),
+        ((f"Identificados\nOpenAlex {n['openalex']} · bola de neve {n['bola_de_neve']}\n"
+          f"EduCAPES {n['educapes_recuperados']} · BDTD {n['bdtd']}"), None),
+        (f"Registros únicos triados\nn = {n['sem_duplicatas']}", f"Excluídos pelo título\nn = {n['excluidos_titulo']}"),
+        (f"Avaliados pelo resumo\nn = {n['avaliados_resumo']}", f"Excluídos pelo resumo\nn = {n['excluidos_resumo']}"),
         ("Total incluído\nn = {}  ({})".format(n["incluidos"], ", ".join(f"{k} {v}" for k, v in cats.items())), None),
     ]
-    fig, ax = plt.subplots(figsize=(6.2, 5.2))
+    fig, ax = plt.subplots(figsize=(6.4, 4.4))
     ax.axis("off")
     ax.set_xlim(0, 10)
     ax.set_ylim(0, len(steps) * 2.2)
