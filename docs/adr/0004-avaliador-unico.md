@@ -12,7 +12,7 @@ Uma primeira versão desta ADR propunha anotação humana por avaliador único; 
 1. As 300 subclasses são anotadas por um **LLM em contexto** (Claude Opus 5.5, na sessão do Claude Code de 2026-11-20), a partir só de descrição, notas "compreende" e atividades da CNAE e da lista de eixos do CNCT, **sem acesso às saídas dos classificadores** baseline/embeddings para essas subclasses. O anotador é registrado na coluna `anotador` (`llm:claude-opus-5-5`).
 2. Esse conjunto é chamado de **referência LLM**, não de gabarito humano, no texto do TCC e do pré-registro.
 3. A etapa LLM do classificador T (spec 02, passo 3) **não pode usar o mesmo modelo** que gerou a referência; usa outros provedores, para não comparar o método com ele mesmo.
-4. Validação humana mínima continua desejável: se o pesquisador ou um segundo avaliador revisar uma subamostra do teste (~60–100 subclasses, sorteio com seed fixa), reporta-se a concordância humano × referência LLM (alfa de Krippendorff). Isso fica como pendência (P12).
+4. Validação humana mínima continua desejável: se o pesquisador ou um segundo avaliador revisar uma subamostra do teste (~60–100 subclasses, sorteio com seed fixa), reporta-se a concordância humano × referência LLM (alfa de Krippendorff). Isso fica como pendência (P12). Kit pronto: `scripts/human_validation.py` (planilha cega de 80 subclasses em `annotation/validacao_humana.xlsx` e cálculo da concordância).
 5. A natureza da referência é declarada como **limitação** no pré-registro e no artigo.
 
 ## Alternativas consideradas

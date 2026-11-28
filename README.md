@@ -315,7 +315,7 @@ Meses relativos ao início do TCC. **Núcleo** antes de **extensões**.
 - [x] Código dos modelos pré-registrados, testado com dados simulados (bloqueado até o OSF)
 - [x] Figuras descritivas e site de resultados ([tccept.brunokobi.tech](https://tccept.brunokobi.tech))
 - [ ] Revisão sistemática: v1 feita (OpenAlex); faltam bases manuais, bola de neve e leitura completa
-- [ ] Validação humana de uma subamostra da referência (P12)
+- [ ] Validação humana de uma subamostra da referência (P12): planilha cega pronta em `annotation/validacao_humana.xlsx`, falta anotar
 - [ ] Conferir a correspondência CNAE com as tabelas do IBGE (P21)
 - [ ] Aprovação do orientador (ADR-0004, ADR-0005, edição do CNCT) e pré-registro no OSF
 - [ ] Modelos e resultados
