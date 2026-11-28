@@ -309,19 +309,27 @@ def fig_sentinel(idx: dict) -> dict:
 
 def fig_prisma() -> dict:
     tri = pd.read_csv(ROOT / "docs" / "revisao" / "triagem.csv", dtype=str)
-    inc = tri[tri.incluido.str.lower().isin(["sim", "true", "1", "s"])]
-    cats = inc.categoria.value_counts().sort_index().to_dict()
-    abstract = tri[tri.etapa != "título"]
-    n = {"identificados": 478, "sem_duplicatas": len(tri), "excluidos_titulo": len(tri) - len(abstract),
-         "resumos": len(abstract), "excluidos_resumo": len(abstract) - len(inc), "incluidos": len(inc),
-         "categorias": cats}
+    snow = tri.busca == "S5_bola_de_neve"
+    main_, sb = tri[~snow], tri[snow]
+    yes = tri.incluido == "sim"
+    inc_main = main_[main_.incluido == "sim"]
+    abstract = main_[main_.etapa != "título"]
+    cats = tri[yes].categoria.value_counts().sort_index().to_dict()
+    n = {"identificados": 478, "sem_duplicatas": len(main_),
+         "excluidos_titulo": len(main_) - len(abstract), "resumos": len(abstract),
+         "excluidos_resumo": len(abstract) - len(inc_main), "incluidos_busca": len(inc_main),
+         "bola_de_neve_candidatos": len(sb), "bola_de_neve_excluidos": int((sb.incluido != "sim").sum()),
+         "bola_de_neve_incluidos": int((sb.incluido == "sim").sum()),
+         "incluidos": int(yes.sum()), "categorias": cats}
     steps = [
         (f"Identificados na OpenAlex (4 strings)\nn = {n['identificados']}", None),
         (f"Após remover duplicatas\nn = {n['sem_duplicatas']}", f"Excluídos pelo título\nn = {n['excluidos_titulo']}"),
         (f"Resumos avaliados\nn = {n['resumos']}", f"Excluídos pelo resumo\nn = {n['excluidos_resumo']}"),
-        ("Incluídos\nn = {}  ({})".format(n["incluidos"], ", ".join(f"{k} {v}" for k, v in cats.items())), None),
+        (f"Incluídos pela busca\nn = {n['incluidos_busca']}",
+         f"Bola de neve: {n['bola_de_neve_candidatos']} candidatos\n{n['bola_de_neve_incluidos']} incluídos"),
+        ("Total incluído\nn = {}  ({})".format(n["incluidos"], ", ".join(f"{k} {v}" for k, v in cats.items())), None),
     ]
-    fig, ax = plt.subplots(figsize=(6.2, 4.2))
+    fig, ax = plt.subplots(figsize=(6.2, 5.2))
     ax.axis("off")
     ax.set_xlim(0, 10)
     ax.set_ylim(0, len(steps) * 2.2)
@@ -334,8 +342,10 @@ def fig_prisma() -> dict:
         if side:
             ax.add_patch(plt.Rectangle((6.3, y + 0.15), 3.5, 1.2, fc="#f5f4f1", ec=MUTED, lw=0.8))
             ax.text(8.05, y + 0.75, side, ha="center", va="center", fontsize=8)
-            ax.annotate("", xy=(6.3, y + 0.75), xytext=(5.4, y + 0.75),
-                        arrowprops={"arrowstyle": "-|>", "color": MUTED})
+            inward = side.startswith("Bola de neve")
+            ax.annotate("", xy=(5.4, y + 0.75) if inward else (6.3, y + 0.75),
+                        xytext=(6.3, y + 0.75) if inward else (5.4, y + 0.75),
+                        arrowprops={"arrowstyle": "-|>", "color": BLUE if inward else MUTED})
     save(fig, "fig7_prisma")
     return n
 

@@ -181,7 +181,7 @@ Alfa de Krippendorff entre os dois LLMs: 0,89. Segunda passada multicurso: 4,7 c
 
 **Poder (efeito mínimo detectável a 80%, por 1 dp de `Q`):** H1a 1,3 p.p. de evasão; H2 7,5 p.p. (por isso H2 é secundária).
 
-**Revisão sistemática (v1).** OpenAlex, 471 registros, 43 incluídos. Nenhum estudo encontrado mede a aderência curso × território com dados administrativos nacionais e a relaciona à evasão ([síntese](docs/revisao/sintese.md)).
+**Revisão sistemática (v1.1).** OpenAlex, 471 registros e bola de neve pelas referências, 57 incluídos. Nenhum estudo encontrado mede a aderência curso × território com dados administrativos nacionais e a relaciona à evasão ([síntese](docs/revisao/sintese.md)).
 
 ## Estrutura do repositório
 
@@ -314,7 +314,7 @@ Meses relativos ao início do TCC. **Núcleo** antes de **extensões**.
 - [x] Simulação de poder com o Q real
 - [x] Código dos modelos pré-registrados, testado com dados simulados (bloqueado até o OSF)
 - [x] Figuras descritivas e site de resultados ([tccept.brunokobi.tech](https://tccept.brunokobi.tech))
-- [ ] Revisão sistemática: v1 feita (OpenAlex); faltam bases manuais, bola de neve e leitura completa
+- [ ] Revisão sistemática: v1.1 feita (OpenAlex + bola de neve, 57 incluídos); faltam bases manuais e leitura completa
 - [ ] Validação humana de uma subamostra da referência (P12): planilha cega pronta em `annotation/validacao_humana.xlsx`, falta anotar
 - [ ] Conferir a correspondência CNAE com as tabelas do IBGE (P21)
 - [ ] Aprovação do orientador (ADR-0004, ADR-0005, edição do CNCT) e pré-registro no OSF

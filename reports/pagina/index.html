@@ -199,13 +199,13 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
 
   <section id="s-rev">
     <div class="sec-head">
-      <span class="num">6 · Revisão sistemática (versão 1)</span>
+      <span class="num">6 · Revisão sistemática (versão 1.1)</span>
       <h2>Nenhum estudo nacional liga aderência curso × território à evasão</h2>
       <p class="muted">Os estudos brasileiros que relacionam evasão ao território são qualitativos ou de um campus. A evidência internacional sobre choques de demanda e escolarização sustenta H1b e o uso de Bartik.</p>
     </div>
     <figure>
       <div class="prisma" id="prisma"></div>
-      <div class="src">Busca reproduzível na OpenAlex (4 strings, título + resumo, 2008+). Triagem por LLM, a revisar. Categorias: A território × EPT, B evasão na Rede Federal, C EaD técnica, D choques de demanda.</div>
+      <div class="src">Busca reproduzível na OpenAlex (4 strings, título + resumo, 2008+) e bola de neve pelas referências dos incluídos. Triagem por LLM, a revisar. Categorias: A território × EPT, B evasão na Rede Federal, C EaD técnica, D choques de demanda.</div>
     </figure>
   </section>
 
@@ -470,9 +470,10 @@ function prisma(P) {
     [`Identificados (4 strings)`, P.identificados, null],
     [`Após remover duplicatas`, P.sem_duplicatas, [`Excluídos pelo título`, P.excluidos_titulo]],
     [`Resumos avaliados`, P.resumos, [`Excluídos pelo resumo`, P.excluidos_resumo]],
-    [`Incluídos · ${cats}`, P.incluidos, null],
+    [`Incluídos pela busca`, P.incluidos_busca, [`Bola de neve: ${int(P.bola_de_neve_candidatos)} candidatos → incluídos`, P.bola_de_neve_incluidos, true]],
+    [`Total incluído · ${cats}`, P.incluidos, null],
   ];
   document.getElementById("prisma").innerHTML = rows.map(([a, n, ex]) =>
-    `<div class="prow"><div class="pbox">${a}<br><b>n = ${int(n)}</b></div>${ex ? `<div class="pbox ex">${ex[0]}<br><b>n = ${int(ex[1])}</b></div>` : "<div></div>"}</div>`).join("");
+    `<div class="prow"><div class="pbox">${a}<br><b>n = ${int(n)}</b></div>${ex ? `<div class="pbox ${ex[2] ? "" : "ex"}">${ex[0]}<br><b>n = ${int(ex[1])}</b></div>` : "<div></div>"}</div>`).join("");
 }
 </script>

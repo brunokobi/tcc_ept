@@ -1,6 +1,6 @@
 # Revisão sistemática: busca, triagem e síntese preliminar
 
-> Versão 1, 2026-11-21. Triagem por título e resumo feita por LLM (Claude Opus 5.5), nos moldes da ADR-0004. Precisa ser revisada pelo pesquisador e completada com as bases que exigem acesso manual (seção 5). As afirmações sobre cada estudo vêm só do título e do resumo; o texto completo ainda não foi lido.
+> Versão 1.1, 2026-11-28 (v1 em 2026-11-21; bola de neve em 2026-11-28). Triagem por título e resumo feita por LLM (Claude Opus 5.5), nos moldes da ADR-0004. Precisa ser revisada pelo pesquisador e completada com as bases que exigem acesso manual (seção 5). As afirmações sobre cada estudo vêm só do título e do resumo; o texto completo ainda não foi lido.
 
 ## 1. Busca (reproduzível)
 - **Base:** OpenAlex (indexa SciELO, periódicos com DOI, BDTD/RCAAP/LA Referencia e repositórios). Script em `scripts/search_literature.py`; registros brutos em `docs/revisao/busca/`.
@@ -37,7 +37,11 @@
 | Excluídos pelo título | 405 |
 | Resumos avaliados | 66 |
 | Excluídos pelo resumo | 23 |
-| **Incluídos** | **43** (A 10, B 7, C 12, D 14) |
+| Incluídos pela busca | 43 (A 10, B 7, C 12, D 14) |
+| Bola de neve: candidatos (referências dos incluídos + estudos conhecidos, `scripts/snowball_literature.py`) | 118 |
+| Bola de neve: excluídos pelo título | 104 |
+| Bola de neve: incluídos | 14 (A 1, B 3, D 10) |
+| **Total incluído** | **57** (A 11, B 10, C 12, D 24) |
 
 Detalhe por registro: `docs/revisao/triagem.csv`.
 
@@ -48,7 +52,8 @@ Detalhe por registro: `docs/revisao/triagem.csv`.
 - Santos (2026), evasão como expressão das contradições do mercado de trabalho;
 - Oliveira Neto (2025), paradoxo entre demanda e evasão no PROEJA Agropecuária;
 - Silva (2023), mão de obra no setor sucroenergético e oferta de cursos;
-- Hellmann (2016), observatório de indicadores do IFPR para planejar a oferta.
+- Hellmann (2016), observatório de indicadores do IFPR para planejar a oferta;
+- (bola de neve) estudo sobre a expansão da Rede Federal e o desenvolvimento regional no Ceará (2025).
 
 O mais próximo, em método, é Silva et al. (2025). Eles cruzam dados acadêmicos do IFCE com RAIS e CBO, mas o desfecho é a inserção no emprego, não a evasão. **Nenhum estudo encontrado mede a aderência curso × estrutura produtiva do território com dados administrativos em escala nacional e a relaciona à evasão.** Essa é a lacuna do TCC.
 
@@ -57,6 +62,8 @@ O mais próximo, em método, é Silva et al. (2025). Eles cruzam dados acadêmic
 - Duarte (2019), permanência na Rede;
 - Alves (2019), eficiência de cursos técnicos;
 - Oliveira e Lima (2026), 10 anos da política de permanência e êxito.
+
+A bola de neve acrescentou Dore e Lüscher (2011), evasão no ensino técnico de MG em escala estadual, uma análise da auditoria do TCU sobre evasão na Rede Federal (2025) e uma revisão integrativa sobre evasão no PROEJA (2021).
 
 Castro et al. (2020) comparam a eficiência acadêmica de cursos subsequentes EaD e presenciais, de forma descritiva. É o antecedente direto de H2.
 
@@ -76,6 +83,8 @@ O foco é o aluno e a plataforma, não o contexto econômico.
 - Demirci e Poyraz (2024);
 - Chuan e Zhang (2025), com instrumentos shift-share.
 
+A bola de neve acrescentou Charles, Hurst e Notowidigdo (2018), Cascio e Narayan (fracking), Jensen (2012), Oster e Steinberg (2013), Aparicio (boom imobiliário na Espanha), Clark (2011, desemprego juvenil na Inglaterra), Emery, Ferrer e Green (2012, booms de recursos), Shah e Steinberg (2017, choques de chuva), o estudo dos cassinos indígenas (2008) e um estudo de ciclo econômico e conclusão do ensino médio (2014). Black, McKinnish e Sanders (2005) é anterior ao recorte e entra só como referência clássica. Goldsmith-Pinkham et al. (2020) e Borusyak et al. (2022) entram no método, não na revisão.
+
 Isso fundamenta H1b e o uso de Bartik. Bessey e Backes-Gellner (2008) e LaForest (2022) tratam de evasão e escolha na educação profissional.
 
 **Implicação para o TCC:**
@@ -85,7 +94,7 @@ Isso fundamenta H1b e o uso de Bartik. Bessey e Backes-Gellner (2008) e LaForest
 
 ## 5. Pendências da revisão
 1. **Bases com acesso manual:** Portal de Periódicos CAPES (login institucional), BDTD (a API respondeu 503), Observatório ProfEPT/EduCAPES e Google Scholar. Rodar as mesmas strings e acrescentar os registros novos em `triagem.csv`, com base = nome da base.
-2. **Bola de neve (a conferir no texto completo):** itens conhecidos do pesquisador ou citados nos incluídos que as strings não captaram:
+2. **Bola de neve (feita em 2026-11-28 na OpenAlex, referências diretas dos incluídos; falta a bola de neve para frente e o Acórdão 506/2013 do TCU, que não está indexado):** itens originalmente listados: itens conhecidos do pesquisador ou citados nos incluídos que as strings não captaram:
    - Black, McKinnish e Sanders (2005, *ILR Review*), boom do carvão e evasão;
    - Charles, Hurst e Notowidigdo (2018, *AER*), booms imobiliários e ensino superior;
    - Cascio e Narayan (2022, *ILR Review*), fraturamento hidráulico e escolaridade;

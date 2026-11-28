@@ -23,7 +23,7 @@ Meses relativos ao início do TCC (M1); ajustar ao calendário oficial. **Núcle
 ## Situação das etapas (2026-11-22)
 | # | Situação |
 |---|---|
-| 1 | v1 feita (OpenAlex, 43 incluídos); faltam bases manuais, bola de neve e leitura completa (P9) |
+| 1 | v1.1 feita (OpenAlex + bola de neve, 57 incluídos); faltam bases manuais e leitura completa (P9) |
 | 2 | feita (RAIS 2012–2025, PNP 2018–2023); falta conferir a correspondência CNAE com o IBGE (P21) |
 | 3 | feita por LLM (ADR-0004); validação humana de subamostra pendente (P12) |
 | 4 | feita (G2) |
