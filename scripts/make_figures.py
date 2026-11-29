@@ -359,6 +359,36 @@ def independent_validation() -> dict | None:
             "classificador": v["anotador_x_classificador_T"], "divergencias": len(v["divergencias"])}
 
 
+def fig_offer_selection() -> dict | None:
+    """Does the offer follow the territory? Median Q of territory x course cells with and without
+    an offer, by axis (scripts/describe_sample.py; no outcomes)."""
+    path = RES / "amostra.json"
+    if not path.exists():
+        return None
+    sel = json.loads(path.read_text(encoding="utf-8"))["selecao_oferta"]
+    year = max(sel, key=int)
+    rows = sorted(sel[year].items(),
+                  key=lambda kv: kv[1]["Q_mediano_com_oferta"] - kv[1]["Q_mediano_sem_oferta"])
+    fig, ax = plt.subplots(figsize=(6.4, 3.9))
+    for i, (_, v) in enumerate(rows):
+        a, b = v["Q_mediano_sem_oferta"], v["Q_mediano_com_oferta"]
+        ax.plot([a, b], [i, i], color="#c9c8c3", lw=2, zorder=1)
+        ax.scatter([a], [i], color=MUTED, s=28, zorder=2)
+        ax.scatter([b], [i], color=BLUE, s=34, zorder=3)
+    ax.set_yticks(range(len(rows)), [k for k, _ in rows])
+    ax.axvline(0, color=MUTED, lw=0.8)
+    ax.set_xlabel(f"Q mediano (ln QL), ano base {year}")
+    ax.grid(axis="y", visible=False)
+    ax.scatter([], [], color=MUTED, s=28, label="territórios sem oferta do curso")
+    ax.scatter([], [], color=BLUE, s=34, label="territórios com oferta")
+    ax.legend(frameon=False, fontsize=8, loc="lower right")
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.1f}".replace(".", ",")))
+    save(fig, "fig8_selecao_oferta")
+    return {"ano": int(year),
+            "eixos": [{"eixo": k, "sem": v["Q_mediano_sem_oferta"], "com": v["Q_mediano_com_oferta"],
+                       "celulas": v["celulas_com_oferta"]} for k, v in rows]}
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     ev = json.loads((RES / "avaliacao-classificador-t.json").read_text())
@@ -376,6 +406,7 @@ def main() -> None:
         "prisma": fig_prisma(),
         "mde": {"H1a": {"evasao": 1.3, "conclusao": 1.6}, "H2": {"evasao": 7.5, "conclusao": 6.9}, "f": 0.38},
         "validacao_independente": independent_validation(),
+        "selecao_oferta": fig_offer_selection(),
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     (OUT / "pagina_dados.json").write_text(payload, encoding="utf-8")

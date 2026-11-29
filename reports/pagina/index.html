@@ -205,9 +205,22 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
     </figure>
   </section>
 
+  <section id="s-oferta">
+    <div class="sec-head">
+      <span class="num">5 · A oferta segue o território?</span>
+      <h2>Na maioria dos eixos, os cursos estão onde o emprego ligado é maior</h2>
+      <p class="muted">Para cada eixo, o Q mediano de todos os pares território × curso, separando os territórios que têm o curso dos que não têm. Se a oferta seguisse o território, o ponto azul ficaria à direita do cinza. É uma descritiva sem desfechos, prevista no pré-registro como checagem de seleção da oferta.</p>
+    </div>
+    <figure>
+      <svg id="ch-oferta" viewBox="0 0 640 400" role="img" aria-label="Q mediano por eixo em territórios com e sem oferta do curso"></svg>
+      <div class="legend"><span><i class="sw" style="background:var(--ink-3)"></i>territórios sem oferta do curso</span><span><i class="sw" style="background:var(--s1)"></i>territórios com oferta</span></div>
+      <div class="src" id="src-oferta"></div>
+    </figure>
+  </section>
+
   <section id="s-power">
     <div class="sec-head">
-      <span class="num">5 · Poder estatístico</span>
+      <span class="num">6 · Poder estatístico</span>
       <h2>H1a detecta efeitos pequenos; H2 só efeitos grandes</h2>
       <p class="muted">Efeito mínimo detectável a 80% de poder, por 1 desvio-padrão de Q, simulado com a estrutura real dos dados e efeitos fixos de campus × ano e curso × ano. Por isso H2 (diferença EaD × presencial) está registrada como secundária.</p>
     </div>
@@ -219,7 +232,7 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
 
   <section id="s-rev">
     <div class="sec-head">
-      <span class="num">6 · Revisão sistemática (versão 1.3)</span>
+      <span class="num">7 · Revisão sistemática (versão 1.3)</span>
       <h2>Nenhum estudo brasileiro liga aderência curso × território à evasão</h2>
       <p class="muted">Os estudos brasileiros que relacionam evasão ao território são qualitativos ou locais. Os mais próximos são uma dissertação sobre desenvolvimento regional e evasão no Instituto Federal Catarinense e um estudo sobre evasão no técnico em Mineração do IFMG num contexto de demanda regional favorável. Fora do Brasil, o paralelo mais próximo relaciona a evasão na Espanha à estrutura setorial dos mercados de trabalho locais, e há ampla evidência de que booms de emprego local reduzem a permanência escolar, o que sustenta H1b e o uso do instrumento Bartik.</p>
     </div>
@@ -231,7 +244,7 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
 
   <section>
     <div class="sec-head">
-      <span class="num">7 · Para decidir com o orientador</span>
+      <span class="num">8 · Para decidir com o orientador</span>
       <h2>O que falta para registrar no OSF</h2>
     </div>
     <ul class="todo">
@@ -293,7 +306,7 @@ function seg(container, items, current, onPick) {
 
 fetch("dados.json").then(r => r.json()).then(D => {
   tiles(D); classifier(D.classificador); independent(D.validacao_independente); map(D.mapa); convergence(D.convergencia); sentinel(D.sentinela);
-  distributions(D.distribuicoes, D.cobertura); power(D.mde); prisma(D.prisma);
+  distributions(D.distribuicoes, D.cobertura); if (D.selecao_oferta) offer(D.selecao_oferta); power(D.mde); prisma(D.prisma);
 }).catch(() => {
   document.getElementById("map-box").innerHTML = '<p class="loading">Não foi possível carregar os dados da página. Recarregue para tentar de novo.</p>';
 });
@@ -435,6 +448,31 @@ function convergence(C) {
   svg.addEventListener("pointerleave", () => { ring.setAttribute("visibility", "hidden"); hideTip(); });
   document.getElementById("src-conv").textContent =
     `Spearman entre Q_T e Q_O: ${fmt(C.rho)} em ${int(C.n)} ciclos; para S, ${fmt(C.rho_S)}; mediana por curso, ${fmt(C.rho_mediana_curso)}. O caminho O entra no pré-registro como robustez (R2).`;
+}
+
+function offer(O) {
+  const svg = document.getElementById("ch-oferta");
+  const rows = [...O.eixos].reverse(), L = 236, R = 620, T = 10, step = 29, B = T + step * rows.length;
+  const xs = rows.flatMap(r => [r.sem, r.com]);
+  const lo = Math.floor(Math.min(...xs) * 5) / 5 - 0.1, hi = Math.ceil(Math.max(...xs) * 5) / 5 + 0.1;
+  const sx = v => L + (v - lo) / (hi - lo) * (R - L);
+  for (let t = Math.ceil(lo * 5) / 5; t <= hi + 1e-9; t += 0.2) {
+    el("line", { x1: sx(t), x2: sx(t), y1: T, y2: B, class: Math.abs(t) < 1e-9 ? "axis" : "grid" }, svg);
+    if (Math.round(t * 5) % 2 === 0) txt(svg, sx(t), B + 16, fmt(Math.abs(t) < 1e-9 ? 0 : t, 1), { class: "tick", "text-anchor": "middle" });
+  }
+  txt(svg, (L + R) / 2, B + 36, `Q mediano (ln QL), ano base ${O.ano}`, { "text-anchor": "middle" });
+  rows.forEach((r, i) => {
+    const y = T + step * (i + 0.5);
+    txt(svg, L - 10, y + 4, r.eixo, { "text-anchor": "end" });
+    el("line", { x1: sx(r.sem), x2: sx(r.com), y1: y, y2: y, stroke: "var(--line)", "stroke-width": 3 }, svg);
+    const a = el("circle", { cx: sx(r.sem), cy: y, r: 5, fill: "var(--ink-3)" }, svg);
+    const b = el("circle", { cx: sx(r.com), cy: y, r: 6, fill: "var(--s1)" }, svg);
+    const tip = `<b>${r.eixo}</b><br>sem oferta: ${fmt(r.sem)}<br>com oferta: ${fmt(r.com)}<br>diferença: ${(r.com - r.sem > 0 ? "+" : "") + fmt(r.com - r.sem)}<br>${int(r.celulas)} pares com oferta`;
+    hover(a, tip); hover(b, tip);
+  });
+  const up = O.eixos.filter(r => r.com - r.sem > 0.1).length;
+  document.getElementById("src-oferta").textContent =
+    `Em ${up} de ${O.eixos.length} eixos o Q mediano é maior onde há oferta. As exceções são Informação e Comunicação e Desenvolvimento Educacional e Social, sem diferença. A diferença não é causal: mostra que a oferta já está, em parte, onde há emprego ligado, e por isso H1a compara cursos e campi com efeitos fixos. Fonte: RAIS e PNP, pares território × curso do ano base ${O.ano}.`;
 }
 
 function sentinel(S) {
