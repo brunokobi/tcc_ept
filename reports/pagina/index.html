@@ -47,6 +47,11 @@ header { display: grid; gap: 14px }
 .pill { font: 500 12px/1 var(--f-data); padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink-2); background: var(--surface) }
 .pill.ok { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, var(--line)) }
 .pill.wait { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)) }
+a { color: var(--accent); text-underline-offset: 2px }
+.links { display: flex; flex-wrap: wrap; gap: 8px }
+.btn { font: 500 13px var(--f-body); color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); padding: 7px 12px; border-radius: 6px; text-decoration: none }
+.btn:hover { background: color-mix(in srgb, var(--accent-soft) 70%, var(--accent) 12%) }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 .lock { border: 1px solid var(--line); border-left: 3px solid var(--warn); background: var(--surface); padding: 12px 16px; border-radius: 6px; font-size: 14px; color: var(--ink-2) }
 
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden }
@@ -109,7 +114,11 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
   <header>
     <span class="eyebrow">TCC · Especialização EaD na EPT · IFSul</span>
     <h1>Aderência territorial e evasão na Rede Federal</h1>
-    <p class="muted">Estado do projeto antes do pré-registro: dados, classificador CNAE → curso, índices de aderência, poder estatístico e revisão sistemática. Bruno Kobi, novembro de 2026.</p>
+    <p class="muted">Estado do projeto antes do pré-registro: dados, classificador CNAE → curso, índices de aderência, poder estatístico e revisão sistemática. <a href="https://brunokobi.tech">Bruno Kobi</a>, novembro de 2026.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/brunokobi/tcc_ept">Código no GitHub</a>
+      <a class="btn" href="https://brunokobi.tech">Portfólio do autor</a>
+    </div>
     <div class="status">
       <span class="pill ok">G1 painel de ciclos ✓</span>
       <span class="pill ok">G2 classificador ✓</span>
@@ -233,7 +242,8 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
 
   <footer>
     <span>Fontes: PNP (eficiência acadêmica, edições 2018–2023), RAIS 2012–2025, CNCT 4ª ed., CNAE 2.3, malha de regiões imediatas do IBGE. Apenas dados públicos e agregados.</span>
-    <span>Código e dados derivados: github.com/brunokobi/tcc_ept · figuras geradas por <code>scripts/make_figures.py</code>.</span>
+    <span>Código, dados derivados e documentação: <a href="https://github.com/brunokobi/tcc_ept">github.com/brunokobi/tcc_ept</a> · figuras geradas por <code>scripts/make_figures.py</code>.</span>
+    <span>Autor: Bruno Kobi · <a href="https://brunokobi.tech">brunokobi.tech</a></span>
   </footer>
 </div>
 <div id="tip" hidden></div>
