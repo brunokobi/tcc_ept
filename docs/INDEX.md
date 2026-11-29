@@ -32,7 +32,9 @@
 | [adr/0006-pagina-descritiva-antes-do-g4.md](adr/0006-pagina-descritiva-antes-do-g4.md) | Página pública só descritiva (tccept.brunokobi.tech) antes do G4 — *aceita* |
 | **Pré-registro e revisão** | |
 | [pre-registro/plano-osf.md](pre-registro/plano-osf.md) | Rascunho do pré-registro |
+| [pre-registro/osf-formulario.md](pre-registro/osf-formulario.md) | Texto do formulário do OSF campo a campo, pronto para colar |
 | [pre-registro/desvios.md](pre-registro/desvios.md) | Registro de desvios do plano |
+| [declaracao-uso-ia.md](declaracao-uso-ia.md) | Declaração de uso de IA (rascunho): o que foi feito por modelo e o que foi decidido pelo autor |
 | [revisao/protocolo-revisao.md](revisao/protocolo-revisao.md) | Protocolo da revisão sistemática |
 | [revisao/sintese.md](revisao/sintese.md) | Busca (OpenAlex), triagem PRISMA e síntese preliminar da revisão |
 | [revisao/referencias.md](revisao/referencias.md) | Referências iniciais (ABNT, a conferir) |

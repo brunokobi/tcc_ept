@@ -2,7 +2,8 @@
 
 RAIS 2012–2017 (and a few later files) still carry 24 subclasses that were split or moved in
 CNAE 2.1–2.3. Each old code maps to its 2.3 successors by meaning (`SUCCESSORS`, curated from the
-subclass names; to be checked against IBGE's correspondence tables, liv101721 §4.2). Jobs are
+subclass names and checked against IBGE's official tables by `scripts/check_cnae_correspondence.py`;
+4 codes differ only in partial successors, kept as is, see P21). Jobs are
 split across successors in proportion to their national employment in `WEIGHT_YEAR`, the first
 year fully coded in 2.3. Codes 9999997/9999999 ("ignorado") have no successor and are dropped.
 """

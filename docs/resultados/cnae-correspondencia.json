@@ -1,0 +1,384 @@
+{
+  "resumo": {
+    "igual": 11,
+    "sem tabela oficial": 6,
+    "difere": 4,
+    "código inexistente nas edições 2.0–2.3": 1
+  },
+  "codigos": [
+    {
+      "cnae_origem": "1091100",
+      "edicoes": [
+        "2.0"
+      ],
+      "sucessores_projeto": [
+        "1091101",
+        "1091102"
+      ],
+      "sucessores_oficiais": [],
+      "alvos_validos_23": true,
+      "status": "sem tabela oficial",
+      "regra": "divisão 2.2"
+    },
+    {
+      "cnae_origem": "1610201",
+      "edicoes": [
+        "2.0",
+        "2.1",
+        "2.2"
+      ],
+      "sucessores_projeto": [
+        "1610203"
+      ],
+      "sucessores_oficiais": [
+        "1610203",
+        "1610205"
+      ],
+      "alvos_validos_23": true,
+      "status": "difere",
+      "regra": "renumeração 2.2"
+    },
+    {
+      "cnae_origem": "1610202",
+      "edicoes": [
+        "2.0",
+        "2.1",
+        "2.2"
+      ],
+      "sucessores_projeto": [
+        "1610204"
+      ],
+      "sucessores_oficiais": [
+        "1610204",
+        "1610205"
+      ],
+      "alvos_validos_23": true,
+      "status": "difere",
+      "regra": "renumeração 2.2"
+    },
+    {
+      "cnae_origem": "1822900",
+      "edicoes": [
+        "2.0",
+        "2.1",
+        "2.2"
+      ],
+      "sucessores_projeto": [
+        "1822901",
+        "1822999"
+      ],
+      "sucessores_oficiais": [],
+      "alvos_validos_23": true,
+      "status": "sem tabela oficial",
+      "regra": "divisão 2.2"
+    },
+    {
+      "cnae_origem": "2013400",
+      "edicoes": [
+        "2.0",
+        "2.1"
+      ],
+      "sucessores_projeto": [
+        "2013401",
+        "2013402"
+      ],
+      "sucessores_oficiais": [
+        "2013401",
+        "2013402"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.2"
+    },
+    {
+      "cnae_origem": "2539000",
+      "edicoes": [
+        "2.0"
+      ],
+      "sucessores_projeto": [
+        "2539001",
+        "2539002"
+      ],
+      "sucessores_oficiais": [],
+      "alvos_validos_23": true,
+      "status": "sem tabela oficial",
+      "regra": "divisão 2.2"
+    },
+    {
+      "cnae_origem": "3511500",
+      "edicoes": [
+        "2.0"
+      ],
+      "sucessores_projeto": [
+        "3511501",
+        "3511502"
+      ],
+      "sucessores_oficiais": [],
+      "alvos_validos_23": true,
+      "status": "sem tabela oficial",
+      "regra": "divisão 2.2"
+    },
+    {
+      "cnae_origem": "4541205",
+      "edicoes": [
+        "2.0",
+        "2.1",
+        "2.2"
+      ],
+      "sucessores_projeto": [
+        "4541206",
+        "4541207"
+      ],
+      "sucessores_oficiais": [
+        "4541206",
+        "4541207"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.2 (peças novas × usadas)"
+    },
+    {
+      "cnae_origem": "4713001",
+      "edicoes": [
+        "2.0",
+        "2.1",
+        "2.2"
+      ],
+      "sucessores_projeto": [
+        "4713004"
+      ],
+      "sucessores_oficiais": [
+        "4713004",
+        "4713005"
+      ],
+      "alvos_validos_23": true,
+      "status": "difere",
+      "regra": "renumeração 2.1 (lojas de departamentos)"
+    },
+    {
+      "cnae_origem": "4713003",
+      "edicoes": [
+        "2.0",
+        "2.1",
+        "2.2"
+      ],
+      "sucessores_projeto": [
+        "4713005"
+      ],
+      "sucessores_oficiais": [
+        "4713005"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "renumeração 2.1 (duty free)"
+    },
+    {
+      "cnae_origem": "4721101",
+      "edicoes": [
+        "2.0"
+      ],
+      "sucessores_projeto": [
+        "1091102"
+      ],
+      "sucessores_oficiais": [],
+      "alvos_validos_23": true,
+      "status": "sem tabela oficial",
+      "regra": "padaria com produção própria vai para a indústria (2.2)"
+    },
+    {
+      "cnae_origem": "4751200",
+      "edicoes": [
+        "2.0"
+      ],
+      "sucessores_projeto": [
+        "4751201",
+        "4751202"
+      ],
+      "sucessores_oficiais": [],
+      "alvos_validos_23": true,
+      "status": "sem tabela oficial",
+      "regra": "divisão 2.1"
+    },
+    {
+      "cnae_origem": "5239700",
+      "edicoes": [
+        "2.0",
+        "2.1"
+      ],
+      "sucessores_projeto": [
+        "5239701",
+        "5239799"
+      ],
+      "sucessores_oficiais": [
+        "5239701",
+        "5239799"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.2"
+    },
+    {
+      "cnae_origem": "5611202",
+      "edicoes": [
+        "2.0",
+        "2.1",
+        "2.2"
+      ],
+      "sucessores_projeto": [
+        "5611204",
+        "5611205"
+      ],
+      "sucessores_oficiais": [
+        "5611204",
+        "5611205"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.2 (bares com × sem entretenimento)"
+    },
+    {
+      "cnae_origem": "5812300",
+      "edicoes": [
+        "2.0",
+        "2.1"
+      ],
+      "sucessores_projeto": [
+        "5812301",
+        "5812302"
+      ],
+      "sucessores_oficiais": [
+        "5812301",
+        "5812302"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.2"
+    },
+    {
+      "cnae_origem": "5822100",
+      "edicoes": [
+        "2.0",
+        "2.1"
+      ],
+      "sucessores_projeto": [
+        "5822101",
+        "5822102"
+      ],
+      "sucessores_oficiais": [
+        "5822101",
+        "5822102"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.2"
+    },
+    {
+      "cnae_origem": "6201500",
+      "edicoes": [
+        "2.0",
+        "2.1"
+      ],
+      "sucessores_projeto": [
+        "6201501",
+        "6201502"
+      ],
+      "sucessores_oficiais": [
+        "6201501",
+        "6201502"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.1"
+    },
+    {
+      "cnae_origem": "7410201",
+      "edicoes": [
+        "2.0",
+        "2.1"
+      ],
+      "sucessores_projeto": [
+        "7410202",
+        "7410203",
+        "7410299"
+      ],
+      "sucessores_oficiais": [
+        "7410203",
+        "7410299"
+      ],
+      "alvos_validos_23": true,
+      "status": "difere",
+      "regra": "divisão 2.1 (design)"
+    },
+    {
+      "cnae_origem": "8020000",
+      "edicoes": [
+        "2.0",
+        "2.1"
+      ],
+      "sucessores_projeto": [
+        "8020001",
+        "8020002"
+      ],
+      "sucessores_oficiais": [
+        "8020001",
+        "8020002"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.1"
+    },
+    {
+      "cnae_origem": "8630505",
+      "edicoes": [],
+      "sucessores_projeto": [
+        "8630501",
+        "8630502",
+        "8630503",
+        "8630504",
+        "8630506",
+        "8630507",
+        "8630599"
+      ],
+      "sucessores_oficiais": [],
+      "alvos_validos_23": true,
+      "status": "código inexistente nas edições 2.0–2.3",
+      "regra": "a conferir: repartido pela classe 86305 inteira"
+    },
+    {
+      "cnae_origem": "9412000",
+      "edicoes": [
+        "2.0",
+        "2.1"
+      ],
+      "sucessores_projeto": [
+        "9412001",
+        "9412099"
+      ],
+      "sucessores_oficiais": [
+        "9412001",
+        "9412099"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.1"
+    },
+    {
+      "cnae_origem": "9609203",
+      "edicoes": [
+        "2.0",
+        "2.1"
+      ],
+      "sucessores_projeto": [
+        "9609207",
+        "9609208"
+      ],
+      "sucessores_oficiais": [
+        "9609207",
+        "9609208"
+      ],
+      "alvos_validos_23": true,
+      "status": "igual",
+      "regra": "divisão 2.2 (alojamento × higiene de animais)"
+    }
+  ]
+}

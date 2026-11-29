@@ -13,7 +13,7 @@ Desfecho principal: **evasão** do ciclo. Desfecho secundário: **conclusão**.
 
 ## 3. Dados
 - **PNP, eficiência acadêmica, edições 2018–2023:** cada ciclo aparece uma vez, na edição seguinte ao fim previsto, com a situação final das matrículas. Ciclos técnicos de 2011 a 2022 somam 22.316 ciclos, 1.855 deles EaD. Em 2018 o código do ciclo foi reconstruído (spec 01).
-- **RAIS, vínculos ativos em 31/12, 2012–2025:** agregados por região imediata do IBGE × subclasse CNAE 2.3 (harmonizada) × ano.
+- **RAIS, vínculos ativos em 31/12, 2012–2025:** agregados por região imediata do IBGE × subclasse CNAE 2.3 (harmonizada) × ano. A harmonização de 24 códigos antigos foi conferida com as tabelas oficiais do IBGE: 4 diferem em sucessores parciais, somando 0,37% dos vínculos de 2012–2017, e foram mantidos (P21).
 - **CNCT 4ª ed.**, mapa CNAE → curso pelo classificador T (spec 02). O eixo principal foi avaliado no teste: macro-F1 0,83 [0,75; 0,88] contra a referência LLM. Uma anotação cega por um terceiro LLM de 80 subclasses do teste concorda com a referência (alfa 0,86); a validação humana dessa subamostra é reportada quando disponível. Os pesos multicurso vêm da segunda passada (ADR-0005). O caminho O (CBO) entra como robustez.
 - **Inclusão:** ciclo de curso técnico (integrado, concomitante, subsequente e PROEJA) com curso casado ao CNCT (99,99%), Q definido (L > 0; 98% dos ciclos e 96% dos EaD, ADR-0005) e **≥ 5 matrículas** (exclui 1,5%).
 
@@ -88,9 +88,10 @@ Seleção da oferta: comparação descritiva de Q entre territórios com e sem o
 ## 11. Dados faltantes e outliers
 - Ciclos sem Q, sem S ou sem B saem só das análises que usam o índice.
 - Reportar a comparação das características observáveis dos ciclos excluídos (`scripts/describe_sample.py`, `docs/resultados/amostra.json`). Já visto antes do registro: os 360 ciclos sem Q têm mais EaD (19% contra 8%) e mais Norte (34% contra 11%) que os incluídos.
+- Se o logit fracionário não convergir, o LPM com os mesmos efeitos fixos passa a ser o modelo principal da hipótese (registrado como desvio). Se o F de primeiro estágio de H1b ficar abaixo de 10, H1b é reportada pela forma reduzida e o 2SLS fica como secundário. _(Regras incluídas em 2026-11-29, a confirmar com o orientador.)_
 - Sem *winsorização* dos desfechos (proporções). S e B são *winsorizados* a 1%/99% como sensibilidade, não no modelo principal.
 
 ## 12. Desvios
-Registrar em `docs/pre-registro/desvios.md`.
+Registrar em `docs/pre-registro/desvios.md`. Texto pronto para o formulário do OSF, campo a campo: `docs/pre-registro/osf-formulario.md`.
 
 Link OSF: _(após registro)_

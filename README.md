@@ -267,6 +267,8 @@ Tudo de uma vez: `scripts/reproduzir.sh` (com `RAIS=1` também baixa e agrega a 
 | [Spec 06](docs/spec/06-ciencia-aberta-etica.md) | Ciência aberta, ética e limitações |
 | [ADRs](docs/adr/) | Edição do CNCT, unidade territorial, stack, referência por LLM (0004), definição de Q, S e B (0005), página pública antes do G4 (0006) |
 | [Pré-registro](docs/pre-registro/plano-osf.md) | Rascunho v2 para o OSF: hipóteses, modelos, inferência, MDE, robustez |
+| [Formulário do OSF](docs/pre-registro/osf-formulario.md) | O mesmo plano no formato do formulário do OSF, campo a campo |
+| [Uso de IA](docs/declaracao-uso-ia.md) | Declaração de uso de IA (rascunho) |
 | [Site de resultados](https://tccept.brunokobi.tech) | Página pública e descritiva: classificador, mapa do Q, convergência, poder, revisão ([ADR-0006](docs/adr/0006-pagina-descritiva-antes-do-g4.md)) |
 | [Resultados](docs/resultados/) | Avaliação do classificador e índices (JSON) |
 | [Figuras](reports/figures/) | Figuras descritivas para o artigo (PNG/SVG) |
