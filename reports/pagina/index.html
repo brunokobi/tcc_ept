@@ -48,6 +48,9 @@ header { display: grid; gap: 14px }
 .pill.ok { color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, var(--line)) }
 .pill.wait { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)) }
 a { color: var(--accent); text-underline-offset: 2px }
+.brand { display: flex; align-items: center; gap: 12px }
+.brand img { width: 44px; height: 44px; flex: none }
+.brand small { font-size: 12px; color: var(--ink-3); max-width: 46ch; line-height: 1.4 }
 .links { display: flex; flex-wrap: wrap; gap: 8px }
 .btn { font: 500 13px var(--f-body); color: var(--accent); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); padding: 7px 12px; border-radius: 6px; text-decoration: none }
 .btn:hover { background: color-mix(in srgb, var(--accent-soft) 70%, var(--accent) 12%) }
@@ -112,6 +115,7 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
 
 <div class="wrap">
   <header>
+    <!--logo-->
     <span class="eyebrow">TCC · Especialização EaD na EPT · IFSul</span>
     <h1>Aderência territorial e evasão na Rede Federal</h1>
     <p class="muted">Estado do projeto antes do pré-registro: dados, classificador CNAE → curso, índices de aderência, poder estatístico e revisão sistemática. <a href="https://brunokobi.tech">Bruno Kobi</a>, novembro de 2026.</p>

@@ -19,14 +19,18 @@ trap 'rm -rf "$BUILD"' EXIT
   printf '<meta charset="utf-8">\n'
   printf '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
   printf '<meta name="description" content="Aderência territorial dos cursos técnicos da Rede Federal: classificador CNAE → curso, índice Q, convergência T × O, poder e revisão sistemática (TCC, IFSul).">\n'
-  printf '%s\n' '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%273%27 fill=%27%231c5cab%27/%3E%3Cpath d=%27M3 12V8M6.5 12V5M10 12V7M13 12V3%27 stroke=%27white%27 stroke-width=%271.6%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">'
+  printf '%s\n' '<link rel="icon" type="image/png" href="assets/favicon.png">'
+  printf '%s\n' '<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">'
   printf '<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%%}[hidden]{display:none!important}</style>\n'
   printf '</head>\n<body>\n'
-  grep -v '^<meta charset' "$ROOT/reports/pagina/index.html"
+  # Site only (not the Claude artifact): logo with an explicit "not official" note.
+  grep -v '^<meta charset' "$ROOT/reports/pagina/index.html" | sed 's|<!--logo-->|<div class="brand"><img src="assets/logo.png" alt="Símbolo dos Institutos Federais"><small>Página pessoal de pesquisa de TCC, não oficial do IFSul nem da Rede Federal.</small></div>|'
   printf '\n</body>\n</html>\n'
 } > "$BUILD/index.html"
 cp "$ROOT/reports/figures/pagina_dados.json" "$BUILD/dados.json"
 
 scp -q "${SSH_OPTS[@]}" "$BUILD/index.html" "$BUILD/dados.json" "$HOST:/var/www/tccept/web/"
+ssh "${SSH_OPTS[@]}" "$HOST" "mkdir -p /var/www/tccept/web/assets"
+scp -q "${SSH_OPTS[@]}" "$ROOT"/reports/pagina/assets/*.png "$HOST:/var/www/tccept/web/assets/"
 code=$(curl -s -o /dev/null -w '%{http_code}' https://tccept.brunokobi.tech/)
 echo "https://tccept.brunokobi.tech -> HTTP $code"
