@@ -16,7 +16,7 @@
 Aderência territorial dos cursos técnicos da Rede Federal e evasão: presencial × EaD
 
 **Autores**
-Bruno Kobi (IFSul). Orientação: a designar (o curso está no início; o plano foi fechado pelo autor e será apresentado ao orientador quando houver designação, com eventuais mudanças registradas como desvio ou em novo registro antes da análise dos desfechos).
+Bruno Kobi (IFSul; ORCID [0009-0009-1957-8690](https://orcid.org/0009-0009-1957-8690)). Orientação: a designar (o curso está no início; o plano foi fechado pelo autor e será apresentado ao orientador quando houver designação, com eventuais mudanças registradas como desvio ou em novo registro antes da análise dos desfechos).
 
 **Perguntas de pesquisa**
 1. Cursos técnicos ofertados em territórios onde o emprego ligado ao curso é relativamente concentrado têm menos evasão e mais conclusão?

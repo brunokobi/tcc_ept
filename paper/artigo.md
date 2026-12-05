@@ -2,7 +2,7 @@
 
 > **Rascunho v0 (2026-11-28).** Escrito antes do pré-registro: as seções 1 a 5 usam só resultados descritivos já disponíveis em `docs/resultados/`; as seções 6 e 7 são esqueletos que serão preenchidos com `scripts/run_models.py` depois do registro no OSF. Modelo de formatação do IFSul pendente (P7). Números entre colchetes `[ ]` dependem dos modelos.
 
-**Autor:** Bruno Kobi (IFSul). **Orientação:** _(nome)_.
+**Autor:** Bruno Kobi (IFSul; ORCID [0009-0009-1957-8690](https://orcid.org/0009-0009-1957-8690)). **Orientação:** a designar.
 
 ## Resumo
 

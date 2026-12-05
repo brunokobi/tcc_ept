@@ -3,7 +3,7 @@
 > Modelo: OSF Preregistration, dados secundários. Versão para registro (v3, 2026-12-05). O orientador ainda não foi designado: o plano foi fechado pelo pesquisador e será apresentado ao orientador quando houver designação; qualquer mudança depois do registro vai para `desvios.md` ou para um novo registro, antes de ver os desfechos. Decisões fechadas: ADR-0001 (CNCT 4ª edição), ADR-0004 (referência LLM) e ADR-0005 (índices). Nenhum efeito foi estimado.
 
 ## 1. Título e autores
-*Aderência territorial dos cursos técnicos da Rede Federal e evasão: presencial × EaD*. Bruno Kobi (IFSul). Orientação: a designar.
+*Aderência territorial dos cursos técnicos da Rede Federal e evasão: presencial × EaD*. Bruno Kobi (IFSul; ORCID [0009-0009-1957-8690](https://orcid.org/0009-0009-1957-8690)). Orientação: a designar.
 
 ## 2. Hipóteses (spec 00)
 Desfecho principal: **evasão** do ciclo. Desfecho secundário: **conclusão**.
