@@ -175,7 +175,7 @@ footer { border-top-color: var(--line) }
     <div class="brand"><span class="logo-ring"><img src="assets/logo.png" alt="Símbolo dos Institutos Federais"></span><small>Página pessoal de pesquisa de TCC, não oficial do IFSul nem da Rede Federal.</small></div>
     <span class="eyebrow">TCC · Especialização EaD na EPT · IFSul</span>
     <h1>Aderência territorial e evasão na Rede Federal</h1>
-    <p class="muted">Estado do projeto no pré-registro: dados, classificador CNAE → curso, índices de aderência, poder estatístico e revisão sistemática. <a href="https://brunokobi.tech">Bruno Kobi</a>, novembro de 2026.</p>
+    <p class="muted">Resultados pré-registrados, dados, classificador CNAE → curso, índices de aderência, poder estatístico e revisão sistemática. <a href="https://brunokobi.tech">Bruno Kobi</a>, novembro de 2026.</p>
     <div class="links">
       <a class="btn" href="https://github.com/brunokobi/tcc_ept">Código no GitHub</a>
       <a class="btn" href="https://brunokobi.tech">Portfólio do autor</a>
@@ -185,13 +185,33 @@ footer { border-top-color: var(--line) }
       <span class="pill ok">G2 classificador ✓</span>
       <span class="pill ok">G3 pré-registro OSF ✓</span>
       <span class="pill ok">Código dos modelos pronto ✓</span>
-      <span class="pill wait">G4 resultados · em processamento</span>
+      <span class="pill ok">G4 resultados ✓</span>
     </div>
   </header>
 
-  <div class="lock"><b>Plano pré-registrado no OSF em 05/12/2026</b> (<a href="https://osf.io/q4fdk">osf.io/q4fdk</a>, em embargo até 05/12/2027). Tudo nesta página ainda é descritivo: nenhum gráfico relaciona evasão ou conclusão aos índices Q, S ou B. Os resultados dos modelos entram aqui quando a rodada pré-registrada terminar.</div>
+  <div class="lock"><b>Plano pré-registrado no OSF em 05/12/2026</b> (<a href="https://osf.io/q4fdk">osf.io/q4fdk</a>, em embargo até 05/12/2027). Os modelos foram rodados uma única vez sobre os dados reais, depois do registro, com o código congelado. Um desvio do plano (remoção de grupos com evasão constante no logit) está documentado em <a href="https://github.com/brunokobi/tcc_ept/blob/main/docs/pre-registro/desvios.md">desvios.md</a>.</div>
 
   <div class="tiles" id="tiles"></div>
+
+  <section id="s-res">
+    <div class="sec-head">
+      <span class="num">Resultados pré-registrados</span>
+      <h2>A aderência do território não muda a evasão; o mercado aquecido puxa o aluno do subsequente</h2>
+      <p class="muted">Efeito de 1 desvio-padrão de cada índice, em pontos percentuais, com intervalo de 95%. Q é a aderência estrutural (H1a no presencial, H2 na EaD); S é o crescimento do emprego no setor do curso durante o ciclo, instrumentado pelo Bartik (H1b). Ponto cheio: o intervalo exclui zero. A evasão média por ciclo é de 44%.</p>
+    </div>
+    <figure class="reveal">
+      <div class="controls"><div class="seg" id="seg-res" role="group" aria-label="Desfecho"><button aria-pressed="true" data-k="evasao">Evasão</button><button aria-pressed="false" data-k="conclusao">Conclusão</button></div></div>
+      <svg id="ch-res" viewBox="0 0 640 250" role="img" aria-label="Efeitos pré-registrados por hipótese, com intervalos de confiança"></svg>
+      <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Q · aderência estrutural</span><span><i class="sw" style="background:var(--s2)"></i>S · choque de demanda</span></div>
+      <div class="src" id="src-res"></div>
+    </figure>
+    <div class="two">
+      <div class="valbox"><h3>H1a · não confirmada</h3><p class="small muted">No presencial, 1 dp de Q muda a evasão em −0,16 p.p. O intervalo (−0,70 a +0,38) exclui o efeito mínimo detectável de 1,3 p.p.: se existe efeito, é pequeno. Oito variantes de robustez e três placebos confirmam.</p></div>
+      <div class="valbox"><h3>H1b · só nos subsequentes</h3><p class="small muted">Nos subsequentes, 1 dp a mais de crescimento do emprego no setor eleva a evasão em 9,8 p.p. e reduz a conclusão em 8,6 p.p. Nos demais tipos não há efeito na evasão, e a conclusão sobe, ao contrário do previsto.</p></div>
+      <div class="valbox"><h3>H2 · sem diferença detectável</h3><p class="small muted">A inclinação de Q na EaD não difere da do presencial (bootstrap selvagem p = 0,72). O estudo só tinha poder para diferenças grandes, então a pergunta segue aberta.</p></div>
+      <div class="valbox"><h3>Cautela na magnitude</h3><p class="small muted">O instrumento é forte (F = 47), mas um quarto da identificação vem da construção de edifícios, e a estimativa no nível dos choques é menor. O sinal e a diferença entre tipos de curso são mais robustos que o tamanho.</p></div>
+    </div>
+  </section>
 
   <section id="s-class">
     <div class="sec-head">
@@ -381,7 +401,7 @@ function seg(container, items, current, onPick) {
 }
 
 fetch("dados.json").then(r => r.json()).then(D => {
-  tiles(D); classifier(D.classificador); independent(D.validacao_independente); map(D.mapa); convergence(D.convergencia); sentinel(D.sentinela);
+  tiles(D); if (D.resultados) results(D.resultados); else document.getElementById("s-res").hidden = true; classifier(D.classificador); independent(D.validacao_independente); map(D.mapa); convergence(D.convergencia); sentinel(D.sentinela);
   distributions(D.distribuicoes, D.cobertura); if (D.selecao_oferta) offer(D.selecao_oferta); power(D.mde); prisma(D.prisma);
   observeReveal();
 }).catch(() => {
@@ -549,6 +569,43 @@ function convergence(C) {
   svg.addEventListener("pointerleave", () => { ring.setAttribute("visibility", "hidden"); hideTip(); });
   document.getElementById("src-conv").textContent =
     `Spearman entre Q_T e Q_O: ${fmt(C.rho)} em ${int(C.n)} ciclos; para S, ${fmt(C.rho_S)}; mediana por curso, ${fmt(C.rho_mediana_curso)}. O caminho O entra no pré-registro como robustez (R2).`;
+}
+
+function results(R) {
+  const svg = document.getElementById("ch-res");
+  const draw = k => {
+    svg.innerHTML = ""; svg.__i = 0;
+    const D = R.desfechos[k], rows = D.linhas;
+    const L = 250, Rr = 620, T = 14, step = 52, B = T + step * rows.length;
+    const ends = rows.flatMap(r => [r.pp - 1.96 * r.se, r.pp + 1.96 * r.se]);
+    const lo = Math.min(-2, Math.floor(Math.min(...ends) / 2.5) * 2.5), hi = Math.max(2, Math.ceil(Math.max(...ends) / 2.5) * 2.5);
+    const sx = v => L + (v - lo) / (hi - lo) * (Rr - L);
+    for (let t = lo; t <= hi + 1e-9; t += 2.5) {
+      el("line", { x1: sx(t), x2: sx(t), y1: T, y2: B, class: Math.abs(t) < 1e-9 ? "axis" : "grid" }, svg);
+      if (Math.round(t / 2.5) % 2 === 0) txt(svg, sx(t), B + 16, fmt(t, 0), { class: "tick", "text-anchor": "middle" });
+    }
+    txt(svg, (L + Rr) / 2, B + 36, "p.p. por 1 desvio-padrão (IC 95%)", { "text-anchor": "middle" });
+    rows.forEach((r, i) => {
+      const y = T + step * (i + 0.5), a = r.pp - 1.96 * r.se, b = r.pp + 1.96 * r.se;
+      const c = r.hip === "H1b" ? "var(--s2)" : "var(--s1)", sig = a > 0 || b < 0;
+      txt(svg, L - 12, y - 2, r.nome, { "text-anchor": "end" });
+      txt(svg, L - 12, y + 13, r.hip, { class: "tick", "text-anchor": "end" });
+      el("line", { x1: sx(a), x2: sx(b), y1: y, y2: y, stroke: c, "stroke-width": 2.5, "stroke-linecap": "round" }, svg);
+      const dot = el("circle", { cx: sx(r.pp), cy: y, r: 7, fill: sig ? c : "var(--surface)", stroke: c, "stroke-width": 2.5 }, svg);
+      txt(svg, sx(r.pp), y - 13, (r.pp > 0 ? "+" : "") + fmt(r.pp, 1), { class: "tick", "text-anchor": "middle" });
+      const hit = el("rect", { x: 0, y: y - step / 2, width: 640, height: step, fill: "transparent" }, svg);
+      hover(hit, `<b>${r.nome}</b> (${r.hip})<br>${(r.pp > 0 ? "+" : "") + fmt(r.pp, 2)} p.p. por 1 dp<br>IC 95%: ${fmt(a, 2)} a ${fmt(b, 2)}<br>${sig ? "intervalo exclui zero" : "intervalo inclui zero"}`);
+    });
+    const h = D.holm, f = v => v < 0.001 ? "< 0,001" : fmt(v, 2);
+    document.getElementById("src-res").textContent =
+      `${int(D.n)} ciclos, ${D.clusters} regiões imediatas (erros agrupados). p de Holm: H1a ${f(h.H1a)}, H1b ${f(h.H1b)}, H2 ${f(h.H2)}; H2 também por bootstrap selvagem (p = ${fmt(D.h2_boot_p, 2)}) e randomização (p = ${fmt(D.h2_ri_p, 2)}). A linha "S · subsequente" soma β2 + β4; a interação com subsequente era parte de H1b, mas não da família de Holm. Fonte: reports/modelos/resultados.json, pré-registro ${R.osf}.`;
+  };
+  const seg = document.getElementById("seg-res");
+  seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    draw(b.dataset.k);
+  }));
+  draw("evasao");
 }
 
 function offer(O) {

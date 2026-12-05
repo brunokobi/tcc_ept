@@ -1,12 +1,12 @@
 # Aderência territorial e evasão nos cursos técnicos da Rede Federal: evidência nacional para presencial e EaD
 
-> **Rascunho v0 (2026-11-28).** Escrito antes do pré-registro: as seções 1 a 5 usam só resultados descritivos já disponíveis em `docs/resultados/`; as seções 6 e 7 são esqueletos que serão preenchidos com `scripts/run_models.py` depois do registro no OSF. Modelo de formatação do IFSul pendente (P7). Números entre colchetes `[ ]` dependem dos modelos.
+> **Rascunho v1 (2026-12-05).** Seções 1 a 5 escritas antes do pré-registro, com resultados descritivos. Seções 6 e 7 com os modelos pré-registrados no OSF (<https://osf.io/q4fdk>, 05/12/2026), rodados uma vez sobre os dados reais (`reports/modelos/resultados.json`). Modelo de formatação do IFSul pendente (P7).
 
 **Autor:** Bruno Kobi (IFSul; ORCID [0009-0009-1957-8690](https://orcid.org/0009-0009-1957-8690)). **Orientação:** a designar.
 
 ## Resumo
 
-A Lei 11.892/2008 determina que os Institutos Federais orientem sua oferta para os arranjos produtivos locais, mas não há medida sistemática dessa aderência nem evidência nacional sobre sua relação com a evasão. A relação também não tem direção óbvia: um curso ligado à economia local pode dar sentido à formação e reter o estudante, ou um mercado aquecido no setor do curso pode puxá-lo para o emprego antes da conclusão. Este estudo constrói um índice de aderência territorial para os 22.316 ciclos de cursos técnicos da Rede Federal registrados na Plataforma Nilo Peçanha (edições 2018–2023), combinando a RAIS 2012–2025 com um mapeamento entre as 1.332 subclasses da CNAE e os 189 cursos civis do Catálogo Nacional de Cursos Técnicos feito por modelos de linguagem. O classificador atinge macro-F1 de 0,83 [IC 95%: 0,75; 0,88] no conjunto de teste, contra 0,46 de uma linha de base por TF-IDF, e o índice resultante concorda com uma construção independente pelas ocupações da CBO (Spearman 0,65). Com hipóteses e modelos pré-registrados, estima-se a associação da aderência estrutural com a evasão (logit fracionário com efeitos fixos de campus × ano e curso × ano), o efeito de choques de demanda no setor do curso (painel com instrumento *shift-share*) e a diferença entre presencial e EaD. [Resultados: preencher após o OSF.]
+A Lei 11.892/2008 determina que os Institutos Federais orientem sua oferta para os arranjos produtivos locais, mas não há medida sistemática dessa aderência nem evidência nacional sobre sua relação com a evasão. A relação também não tem direção óbvia: um curso ligado à economia local pode dar sentido à formação e reter o estudante, ou um mercado aquecido no setor do curso pode puxá-lo para o emprego antes da conclusão. Este estudo constrói um índice de aderência territorial para os 22.316 ciclos de cursos técnicos da Rede Federal registrados na Plataforma Nilo Peçanha (edições 2018–2023), combinando a RAIS 2012–2025 com um mapeamento entre as 1.332 subclasses da CNAE e os 189 cursos civis do Catálogo Nacional de Cursos Técnicos feito por modelos de linguagem. O classificador atinge macro-F1 de 0,83 [IC 95%: 0,75; 0,88] no conjunto de teste, contra 0,46 de uma linha de base por TF-IDF, e o índice resultante concorda com uma construção independente pelas ocupações da CBO (Spearman 0,65). Com hipóteses e modelos pré-registrados, estima-se a associação da aderência estrutural com a evasão (logit fracionário com efeitos fixos de campus × ano e curso × ano), o efeito de choques de demanda no setor do curso (painel com instrumento *shift-share*) e a diferença entre presencial e EaD. A aderência estrutural não se associa à evasão: um desvio-padrão a mais do índice muda a evasão em −0,16 ponto percentual [IC 95%: −0,70; 0,38], intervalo que exclui o efeito mínimo detectável de 1,3 ponto, e não há diferença entre presencial e EaD. Choques de demanda no setor do curso não alteram a evasão nos cursos integrados e concomitantes, mas nos subsequentes um desvio-padrão a mais de crescimento do emprego eleva a evasão em 9,8 pontos [5,1; 14,4] e reduz a conclusão em 8,6 pontos, coerente com o custo de oportunidade de quem já concluiu o ensino médio. O vínculo com o território, medido pela estrutura do emprego, não explica a evasão; o ciclo do mercado de trabalho, sim, para o público que pode trocar a escola pelo emprego.
 
 **Palavras-chave:** educação profissional e tecnológica; evasão; educação a distância; arranjos produtivos locais; mercado de trabalho local; modelos de linguagem.
 
@@ -127,7 +127,7 @@ com q = Q padronizado, t = ano de início e controles X (logaritmo das matrícul
 
 **Poder.** Uma simulação com a estrutura real dos dados e Q sorteado indica efeito mínimo detectável, a 80% de poder, de 1,3 ponto percentual de evasão por desvio-padrão de Q em H1a e de 7,5 pontos na diferença de inclinação da EaD em H2. Por isso H2 foi registrada como hipótese secundária.
 
-**Pré-registro.** Hipóteses, variáveis, modelos, inferência, robustez e regras para dados faltantes foram registrados no OSF [link] antes de qualquer estimação com os desfechos reais. O código dos modelos foi escrito e testado com dados simulados antes do registro, e o script de estimação só roda com os desfechos reais depois que o link do registro é informado.
+**Pré-registro.** Hipóteses, variáveis, modelos, inferência, robustez e regras para dados faltantes foram registrados no OSF (<https://osf.io/q4fdk>, 05/12/2026) antes de qualquer estimação com os desfechos reais. O código dos modelos foi escrito e testado com dados simulados antes do registro, e o script de estimação só roda com os desfechos reais depois que o link do registro é informado.
 
 ## 5. Validação do índice
 
@@ -157,25 +157,77 @@ Fonte: `docs/resultados/avaliacao-classificador-t.json`. Referência anotada por
 
 **Figura 8.** Q mediano por eixo, em territórios com e sem oferta do curso (ano base 2018). Fonte: RAIS e PNP; `reports/figures/fig8_selecao_oferta.png`.
 
-## 6. Resultados [após o OSF]
+## 6. Resultados
 
-_Esqueleto. Preencher com `reports/modelos/resultados.json`._
+Os modelos foram estimados uma única vez sobre os desfechos reais, depois do registro, com o código congelado na tag `osf-v1`. Houve um desvio: o logit fracionário não convergia porque cerca de 40 ciclos estão em grupos de efeito fixo com evasão toda 0 ou toda 1; esses grupos foram removidos, como fazem `fixest` e `ppmlhdfe`, e o desvio está documentado com data e motivo em `docs/pre-registro/desvios.md`. A evasão média por ciclo é de 44% e a conclusão, de 43%, o que dá a escala dos efeitos abaixo.
 
-**Tabela 2.** H1a e H2: logit fracionário (coeficientes e efeitos marginais médios em p.p. por 1 dp de Q), LPM espelho, n, clusters.
+### 6.1 Aderência estrutural (H1a) e modalidade (H2)
 
-**Tabela 3.** H1b: 2SLS (S e S × subsequente), forma reduzida, F de primeiro estágio, pesos de Rotemberg.
+A Tabela 2 resume H1a e H2. No presencial, um desvio-padrão a mais de Q muda a evasão em −0,16 ponto percentual (erro-padrão 0,28; IC 95%: −0,70 a 0,38) e a conclusão em +0,35 ponto (−0,27 a 0,97). Os sinais são os previstos, mas os efeitos são próximos de zero e não significativos. Como o intervalo da evasão exclui o efeito mínimo detectável de 1,3 ponto, o resultado nulo é informativo: se a aderência estrutural reduz a evasão, o efeito é pequeno. O modelo de probabilidade linear dá o mesmo resultado.
 
-**Tabela 4.** p-valores de Holm; H2 pelo bootstrap selvagem e pela randomização.
+Na EaD, o efeito de Q é de +0,50 ponto na evasão (erro-padrão 1,42) e −0,33 na conclusão (1,21). A diferença de inclinação entre EaD e presencial (H2) não é significativa: p = 0,72 no bootstrap selvagem e p = 0,39 na inferência por randomização, na evasão; 0,57 e 0,19 na conclusão. Como previsto no registro, o poder para H2 é limitado (efeito mínimo detectável de 7,5 pontos), e o resultado não permite afirmar nem negar uma diferença moderada.
 
-**Tabela 5.** Robustez (R1, R2, R3, R5, R-zero, R-2019, R-conf, R-T1).
+**Tabela 2.** Efeito de 1 dp de Q, em pontos percentuais (efeito marginal médio do logit fracionário; erro-padrão agrupado por região imediata).
 
-**Figura 7.** Distribuição dos placebos de território e de eixo e coeficiente real.
+| | Evasão | Conclusão |
+|---|---|---|
+| Presencial | −0,16 (0,28) | +0,35 (0,32) |
+| EaD | +0,50 (1,42) | −0,33 (1,21) |
+| H2: diferença de inclinação, p bootstrap selvagem | 0,72 | 0,57 |
+| H2: p randomização | 0,39 | 0,19 |
+| Ciclos / clusters | 20.942 / 370 | 20.914 / 370 |
 
-Desvios do plano: `docs/pre-registro/desvios.md`.
+Fonte: `reports/modelos/resultados.json`.
 
-## 7. Discussão [após o OSF]
+**Robustez e placebos.** As oito variantes pré-registradas mantêm o coeficiente de Q próximo de zero e não significativo nos dois desfechos (Tabela 5). A mais próxima de significância é o mapa no nível do eixo (R3), com p = 0,06, na mesma direção. O placebo de território sorteado em outra UF dá p empírico de 0,65 na evasão e 0,36 na conclusão; o de curso de outro eixo tem média próxima de zero; e o S do ciclo seguinte não antecipa a evasão (p = 0,20), sem sinal de pré-tendência.
 
-_A escrever com os resultados. Pontos previstos:_ qual mecanismo predomina e em que tipo de oferta; o que significa um efeito nulo à luz do efeito mínimo detectável; implicações para o planejamento da oferta (Lei 11.892/2008) e para a EaD; relação com a crítica ao ajuste da escola ao mercado (seção 2.1).
+**Tabela 5.** Coeficiente de q no logit fracionário por variante (erro-padrão).
+
+| Variante | Evasão | Conclusão |
+|---|---|---|
+| Principal | −0,007 (0,013) | +0,016 (0,015) |
+| R1 participação bruta | −0,010 (0,021) | +0,023 (0,025) |
+| R2 caminho O (CBO) | −0,006 (0,013) | +0,007 (0,013) |
+| R3 nível do eixo | −0,023 (0,012) | +0,028 (0,014) |
+| R5 região intermediária | −0,009 (0,013) | +0,011 (0,014) |
+| R-zero ciclos com L = 0 | −0,008 (0,013) | +0,016 (0,015) |
+| R-2019 sem DF e SE | −0,008 (0,013) | +0,016 (0,015) |
+| R-conf subclasses de consenso | −0,008 (0,013) | +0,017 (0,015) |
+| R-T1 primeira passada | −0,004 (0,014) | +0,013 (0,014) |
+
+### 6.2 Choques de demanda (H1b)
+
+O instrumento é forte: F de primeiro estágio de 47 para S e de 62 para S × subsequente. A Tabela 3 traz os efeitos em pontos percentuais por desvio-padrão de S (0,35, isto é, cerca de 35% de variação do emprego ligado ao curso durante o ciclo).
+
+Nos cursos integrados, concomitantes e PROEJA, o choque não altera a evasão: +0,2 ponto (erro-padrão 1,0; p = 0,82). Esse é o coeficiente que entrou na correção de Holm, e por ele H1b não se confirma (p de Holm = 1). Nos **subsequentes**, porém, o efeito é grande e na direção prevista: um desvio-padrão a mais de crescimento do emprego no setor do curso eleva a evasão em **9,8 pontos** (IC 95%: 5,1 a 14,4) e reduz a conclusão em **8,6 pontos** (−12,3 a −4,9). A interação com subsequente fazia parte da hipótese registrada ("mais forte em cursos subsequentes", β₄ > 0), mas não da família de Holm; seu p-valor (< 0,0001) sobreviveria a qualquer correção. A forma reduzida, com B no lugar de S, tem os mesmos sinais e significância.
+
+No desfecho conclusão há um resultado na direção **oposta** à hipótese: nos cursos não subsequentes, o crescimento do emprego no setor **aumenta** a conclusão, em 6,5 pontos por desvio-padrão (4,3 a 8,8), significativo após Holm (p = 1,1 × 10⁻⁷). A hipótese previa sinal negativo, simétrico ao da evasão.
+
+**Tabela 3.** Efeito de 1 dp de S, em pontos percentuais (2SLS com instrumento Bartik; erro-padrão agrupado).
+
+| | Evasão | Conclusão |
+|---|---|---|
+| Integrado, concomitante e PROEJA (β₂) | +0,2 (1,0) | +6,5 (1,2) |
+| Subsequente (β₂ + β₄) | +9,8 (2,4) | −8,6 (1,9) |
+| F de primeiro estágio (S; S × subsequente) | 47; 62 | 47; 62 |
+| p de Holm de β₂ | 1,00 | 1,1 × 10⁻⁷ |
+| Ciclos / clusters | 20.853 / 370 | 20.853 / 370 |
+
+**Figura 9.** Efeitos pré-registrados, em pontos percentuais por 1 dp de Q ou de S, com IC 95%; ponto cheio quando o intervalo exclui zero. Fonte: `reports/figures/fig9_resultados.png`.
+
+**Diagnósticos do Bartik.** O instrumento combina 30.371 choques (subclasse × período), com número efetivo de cerca de 1.418 e maior peso de 0,8%, o que afasta a dependência de poucos choques. Pelos pesos de Rotemberg, porém, a construção de edifícios (CNAE 4120-4/00) responde por 25% da identificação, seguida por telecomunicações (7%). A estimativa equivalente no nível dos choques (BORUSYAK; HULL; JARAVEL, 2022), que agrega S sem separar os subsequentes, é de 0,05 (erro-padrão 0,03) na evasão e 0,08 (0,04) na conclusão. No balanço, os choques se correlacionam com o Q do ano base (t ≈ −3,6), o que já estava declarado no registro; não se correlacionam com matrículas, duração, EaD nem tipo de oferta.
+
+## 7. Discussão
+
+**O território estrutural não explica a evasão.** O resultado central é um nulo bem medido. Comparando o mesmo curso em campi onde seu setor pesa mais ou menos, a evasão praticamente não muda, e o intervalo de confiança exclui efeitos acima de 0,7 ponto, pequenos diante de uma evasão média de 44%. O mecanismo de pertencimento, em que o curso ligado à economia local dá sentido à formação e retém o estudante, não aparece nos dados com essa medida. Duas leituras são compatíveis com isso. A primeira é substantiva: a decisão de evadir depende mais de fatores individuais, institucionais e pedagógicos, que a literatura de permanência destaca (seção 2.2), do que da estrutura produtiva do lugar. A segunda é de medida: Q captura o emprego formal no setor, não a percepção do estudante sobre suas chances, nem o emprego informal. O nulo vale para a aderência como a lei a descreve, isto é, a estrutura produtiva do território, e não exclui que vínculos mais diretos (estágios, parcerias com empresas) importem.
+
+**O mercado de trabalho puxa o estudante subsequente.** O efeito dos choques aparece só onde a teoria do custo de oportunidade prevê. O aluno do subsequente já concluiu o ensino médio, costuma ser mais velho e tem acesso direto ao emprego; quando o setor do curso contrata, sair da escola para trabalhar fica mais vantajoso, e a evasão sobe. No integrado e no concomitante, em que o estudante ainda está no ensino médio, o mesmo choque não aumenta a evasão e **aumenta** a conclusão. Uma interpretação possível, que este estudo não testa, é que o mercado aquecido valoriza o diploma técnico para quem ainda não pode trabalhar em tempo integral, aumentando o retorno esperado de concluir. O sinal contrário à hipótese na conclusão deve ser lido com cautela até ser replicado.
+
+**Magnitude e cautela.** Os efeitos nos subsequentes são grandes e vêm de um instrumento forte, mas há três razões para não tomá-los pelo valor exato. Um quarto da identificação vem da construção de edifícios, um setor de ciclo marcado; a estimativa no nível dos choques, que não separa os subsequentes, é menor e só marginalmente significativa; e os choques se correlacionam com o Q de partida. O sinal e a heterogeneidade por tipo de oferta são mais robustos que a magnitude.
+
+**EaD.** Não há evidência de que a aderência funcione de outro modo na EaD, mas o estudo não tem poder para diferenças moderadas, e o território da EaD é medido na unidade, não no polo nem no domicílio do estudante. A pergunta continua aberta e depende de dados que a PNP não traz.
+
+**Implicações.** Para o planejamento da oferta (Lei 11.892/2008), o resultado sugere que alinhar os cursos à estrutura produtiva local, por si, não reduz a evasão, embora possa ter outros méritos (empregabilidade, desenvolvimento regional) que este estudo não mede. Para a permanência, o recado é mais específico: nos cursos subsequentes, períodos de aquecimento do setor são momentos de risco, e políticas de permanência (horários compatíveis com o trabalho, auxílio, reconhecimento de experiência) podem ser direcionadas a eles. Isso dialoga com a crítica ao ajuste da escola ao mercado (seção 2.1): o mercado afeta a trajetória escolar não pela composição da oferta, mas pela conjuntura que disputa o tempo do estudante.
 
 ## 8. Limitações
 
@@ -184,6 +236,8 @@ _A escrever com os resultados. Pontos previstos:_ qual mecanismo predomina e em 
 - **Emprego formal.** A RAIS cobre só o emprego formal; em territórios com muita informalidade, Q mede a aderência ao setor formal.
 - **Edição do CNCT.** O mapeamento usa a 4ª edição; cursos renomeados ou criados depois dependem do casamento de nomes (P2).
 - **Associação, não causalidade, em H1a.** Os efeitos fixos cruzados controlam o que é do campus e do curso, mas não o que varia por curso dentro do campus e se correlaciona com o setor local.
+- **Concentração do instrumento.** Um quarto da identificação de H1b vem de uma subclasse (construção de edifícios); a magnitude dos efeitos nos subsequentes depende desse setor.
+- **Desvio do plano.** O logit fracionário remove grupos de efeito fixo com desfecho constante (separação), regra não prevista no registro; afeta cerca de 0,2% dos ciclos e só esse modelo.
 - **Triagem da revisão por modelo de linguagem**, ainda sem conferência humana; a conferência de uma amostra e a leitura do texto completo dos incluídos estão previstas.
 
 ## Disponibilidade de dados e código

@@ -225,6 +225,14 @@
               "t": -1.9320816223267538
             }
           }
+        },
+        "subsequente_total": {
+          "coef": 0.27745179681769483,
+          "se": 0.06755816307338475,
+          "p": 4.9400709921623706e-05,
+          "dp_S": 0.35155909168390226,
+          "pp_por_dp": 9.75407016752954,
+          "pp_por_dp_se": 2.375068644591209
         }
       },
       "holm": {
@@ -717,6 +725,14 @@
               "t": -1.9320816223267538
             }
           }
+        },
+        "subsequente_total": {
+          "coef": -0.2447428933440241,
+          "se": 0.05376761790656908,
+          "p": 7.223859162698298e-06,
+          "dp_S": 0.35155909168390226,
+          "pp_por_dp": -8.604158928011529,
+          "pp_por_dp_se": 1.8902494913240544
         }
       },
       "holm": {
@@ -1038,5 +1054,6 @@
       "com_oferta": 0.04423008769667253
     }
   },
-  "segundos": 3829.8
+  "segundos": 3829.8,
+  "nota_subsequente_total": "Adicionado após a rodada com scripts/run_models.subsequent_total (mesmo ajuste 2SLS; só combina β2 + β4)."
 }

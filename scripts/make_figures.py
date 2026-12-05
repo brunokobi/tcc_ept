@@ -389,6 +389,48 @@ def fig_offer_selection() -> dict | None:
                        "celulas": v["celulas_com_oferta"]} for k, v in rows]}
 
 
+def fig_results() -> dict | None:
+    """Pre-registered effects in p.p. per 1 sd (reports/modelos/resultados.json, real run only)."""
+    path = ROOT / "reports" / "modelos" / "resultados.json"
+    if not path.exists():
+        return None
+    r = json.loads(path.read_text(encoding="utf-8"))
+    if r.get("modo") != "real":
+        return None
+    out = {"osf": r["osf"], "desfechos": {}}
+    for y, v in r["resultados"].items():
+        h, b = v["H1a_H2"], v["H1b"]
+        sd = b["subsequente_total"]["dp_S"]
+        rows = [
+            ("H1a", "Q · presencial", 100 * h["ame_q_presencial"]["ame"], 100 * h["ame_q_presencial"]["se"]),
+            ("H2", "Q · EaD", 100 * h["ame_q_ead"]["ame"], 100 * h["ame_q_ead"]["se"]),
+            ("H1b", "S · integrado, concomitante e PROEJA", 100 * sd * b["iv"]["S"]["coef"], 100 * sd * b["iv"]["S"]["se"]),
+            ("H1b", "S · subsequente", b["subsequente_total"]["pp_por_dp"], b["subsequente_total"]["pp_por_dp_se"]),
+        ]
+        out["desfechos"][y] = {
+            "linhas": [{"hip": a, "nome": n, "pp": e, "se": se} for a, n, e, se in rows],
+            "holm": v["holm"], "h2_boot_p": h["h2_bootstrap_lpm"]["p"], "h2_ri_p": h["h2_randomizacao_lpm"]["p"],
+            "n": h["n"], "clusters": h["clusters"], "F": b["F_primeiro_estagio"],
+        }
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), sharey=True)
+    for ax, (y, v) in zip(axes, out["desfechos"].items(), strict=True):
+        rows = v["linhas"][::-1]
+        for i, row in enumerate(rows):
+            c = BLUE if row["hip"] != "H1b" else ORANGE
+            lo, hi = row["pp"] - 1.96 * row["se"], row["pp"] + 1.96 * row["se"]
+            ax.plot([lo, hi], [i, i], color=c, lw=2)
+            filled = lo > 0 or hi < 0
+            ax.scatter([row["pp"]], [i], s=36, color=c if filled else "white", edgecolor=c, zorder=3)
+        ax.axvline(0, color=MUTED, lw=0.8)
+        ax.set_yticks(range(len(rows)), [r_["nome"] for r_ in rows])
+        ax.set_title("Evasão" if y == "evasao" else "Conclusão", fontsize=10)
+        ax.set_xlabel("p.p. por 1 dp (IC 95%)")
+        ax.grid(axis="y", visible=False)
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f"{x:.0f}"))
+    save(fig, "fig9_resultados")
+    return out
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     ev = json.loads((RES / "avaliacao-classificador-t.json").read_text())
@@ -407,6 +449,7 @@ def main() -> None:
         "mde": {"H1a": {"evasao": 1.3, "conclusao": 1.6}, "H2": {"evasao": 7.5, "conclusao": 6.9}, "f": 0.38},
         "validacao_independente": independent_validation(),
         "selecao_oferta": fig_offer_selection(),
+        "resultados": fig_results(),
     }
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     (OUT / "pagina_dados.json").write_text(payload, encoding="utf-8")

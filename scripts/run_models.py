@@ -22,6 +22,7 @@ import time
 
 import numpy as np
 import pandas as pd
+from scipy import stats
 from scipy.special import expit
 
 from tcc_aderencia.config import PROCESSED, ROOT, SEED
@@ -88,10 +89,22 @@ def h1a_h2(d: pd.DataFrame, y: str, reps: int, draws: int) -> dict:
     }
 
 
+def subsequent_total(iv, sd_s: float) -> dict:
+    """Effect of S in subsequent courses (β2 + β4), with its cluster-robust SE, and per 1 sd of S
+    in percentage points. Part of H1b ("stronger in subsequent courses")."""
+    v = iv.vcov
+    b = float(iv.params["S"] + iv.params["s_sub"])
+    se = float(np.sqrt(v.loc["S", "S"] + v.loc["s_sub", "s_sub"] + 2 * v.loc["S", "s_sub"]))
+    p = float(2 * stats.t.sf(abs(b / se), iv.nclusters - 1))
+    return {"coef": b, "se": se, "p": p, "dp_S": float(sd_s), "pp_por_dp": 100 * b * sd_s,
+            "pp_por_dp_se": 100 * se * sd_s}
+
+
 def h1b(d: pd.DataFrame, y: str) -> dict:
     iv, rf = panel.fit_h1b(d, y)
     out = {"n": iv.nobs, "clusters": iv.nclusters, "iv": coef_table(iv), "forma_reduzida":
-           coef_table(rf), "F_primeiro_estagio": iv.extra["first_stage_F"]}
+           coef_table(rf), "F_primeiro_estagio": iv.extra["first_stage_F"],
+           "subsequente_total": subsequent_total(iv, panel.h1b_frame(d).S.std())}
     comp_path = PROCESSED / "bartik_componentes.parquet"
     if comp_path.exists():
         des = iv.extra["design"]
