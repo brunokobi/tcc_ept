@@ -94,4 +94,4 @@ Seleção da oferta: comparação descritiva de Q entre territórios com e sem o
 ## 12. Desvios
 Registrar em `docs/pre-registro/desvios.md`. Texto pronto para o formulário do OSF, campo a campo: `docs/pre-registro/osf-formulario.md`.
 
-Link OSF: _(após registro)_
+Link OSF: https://osf.io/q4fdk (Secondary Data Preregistration, registrado em 05/12/2026 às 12:55, embargo até 05/12/2027)

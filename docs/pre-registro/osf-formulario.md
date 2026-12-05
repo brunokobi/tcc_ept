@@ -4,7 +4,7 @@
 >
 > **Modelo recomendado:** *Preregistration Template for Secondary Data Analysis* (van den Akker et al., 2021, *Meta-Psychology* 5). É feito para dados que já existem e tem a seção de conhecimento prévio dos dados, que é o ponto sensível deste estudo. Os títulos abaixo seguem os blocos e as perguntas desse modelo. A numeração e o texto exato das perguntas podem variar um pouco na tela do OSF: copie pelo assunto. Se o OSF só oferecer o modelo padrão (*OSF Preregistration*), a tabela no fim faz o de/para.
 >
-> **Antes de registrar:** a tag `osf-v1` (https://github.com/brunokobi/tcc_ept/tree/osf-v1) já existe e o link já está no campo de identificadores. Depois do registro, colar o link do OSF em `Link OSF:` no `plano-osf.md`; isso libera o `run_models.py`.
+> **Registrado:** https://osf.io/q4fdk em 05/12/2026 (modelo *Secondary Data Preregistration*, embargo até 05/12/2027). O texto enviado segue este arquivo, com pequenos acréscimos de redação feitos na tela do OSF (definição curta de Q e S nas hipóteses, limitações da RAIS na coleta, poder em um parágrafo); o conteúdo do plano não mudou.
 >
 > Idioma: o texto está em português. O OSF aceita, mas uma versão em inglês aumenta o alcance e pode ser gerada a partir desta.
 

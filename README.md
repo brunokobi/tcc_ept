@@ -19,7 +19,7 @@ TCC · Especialização em EaD na Educação Profissional e Tecnológica · IFSu
 [![sentence-transformers](https://img.shields.io/badge/sentence--transformers-embeddings-FF6F00)](https://www.sbert.net/)
 [![Tests](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)](tests/)
 [![Ruff](https://img.shields.io/badge/lint-ruff-D7FF64?logo=ruff&logoColor=black)](https://docs.astral.sh/ruff/)
-[![Pré-registro](https://img.shields.io/badge/pr%C3%A9--registro-OSF%20(pendente)-lightgrey?logo=osf)](docs/pre-registro/plano-osf.md)
+[![Pré-registro](https://img.shields.io/badge/pr%C3%A9--registro-OSF%20q4fdk-blue?logo=osf)](https://osf.io/q4fdk)
 [![Dados abertos](https://img.shields.io/badge/dados-p%C3%BAblicos%20e%20agregados-2ea44f)](#fontes-de-dados)
 [![Ética](https://img.shields.io/badge/CEP%2FConep-dispensa%20(CNS%20510%2F2016)-informational)](docs/spec/06-ciencia-aberta-etica.md)
 [![Código: MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-green)](LICENSE)
@@ -157,7 +157,7 @@ Relatório completo: [`docs/prospeccao/relatorio-viabilidade.md`](docs/prospecca
 
 Página interativa com estes resultados (mapa do Q por curso, classificador, convergência, poder e revisão): **[tccept.brunokobi.tech](https://tccept.brunokobi.tech)**
 
-Nenhum efeito foi estimado: os modelos esperam o pré-registro no OSF. O que já está pronto:
+O plano foi pré-registrado no OSF em 05/12/2026 (https://osf.io/q4fdk, embargo até 05/12/2027). Nenhum efeito foi estimado antes do registro. O que já está pronto:
 
 **Dados.** RAIS 2012–2025 agregada por região imediata × subclasse CNAE 2.3 (totais iguais aos oficiais, exceto 2019 no DF e em SE, [P16](docs/pendencias.md)). PNP: 22.316 ciclos técnicos iniciados em 2011–2022, 1.855 deles EaD. Verificação completa em [`verificacao-dados-completos.md`](docs/prospeccao/verificacao-dados-completos.md).
 
@@ -266,7 +266,7 @@ Tudo de uma vez: `scripts/reproduzir.sh` (com `RAIS=1` também baixa e agrega a 
 | [Spec 05](docs/spec/05-produto-tecnico.md) | Painel, servidor MCP e chat (extensão) |
 | [Spec 06](docs/spec/06-ciencia-aberta-etica.md) | Ciência aberta, ética e limitações |
 | [ADRs](docs/adr/) | Edição do CNCT, unidade territorial, stack, referência por LLM (0004), definição de Q, S e B (0005), página pública antes do G4 (0006) |
-| [Pré-registro](docs/pre-registro/plano-osf.md) | Versão v3 para registro no OSF (fechada pelo autor, sem orientador designado): hipóteses, modelos, inferência, MDE, robustez |
+| [Pré-registro](docs/pre-registro/plano-osf.md) | Versão v3, registrada no OSF em 05/12/2026 ([osf.io/q4fdk](https://osf.io/q4fdk), embargo até 05/12/2027): hipóteses, modelos, inferência, MDE, robustez |
 | [Formulário do OSF](docs/pre-registro/osf-formulario.md) | O mesmo plano no formato do formulário do OSF, campo a campo |
 | [Uso de IA](docs/declaracao-uso-ia.md) | Declaração de uso de IA (rascunho) |
 | [Site de resultados](https://tccept.brunokobi.tech) | Página pública e descritiva: classificador, mapa do Q, convergência, poder, revisão ([ADR-0006](docs/adr/0006-pagina-descritiva-antes-do-g4.md)) |
