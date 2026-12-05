@@ -3,7 +3,8 @@
 Quasi-likelihood of Papke & Wooldridge (1996): E[y | X] = Λ(Xβ + FE), y ∈ [0, 1], weights =
 enrollments. Estimated by IRLS where each weighted least-squares step absorbs the fixed effects
 by alternating projections (same idea as ppmlhdfe). Standard errors are cluster-robust sandwich
-(CR1) built from the partialled-out regressors of the last IRLS step.
+(CR1) built from the partialled-out regressors of the last IRLS step. Singletons and observations
+in fixed-effect groups with the outcome all 0 or all 1 are dropped first (separation).
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import numpy as np
 import pandas as pd
 from scipy.special import expit
 
-from tcc_aderencia.models.fe import FEResult, compact, cr1_vcov, demean, fe_codes, singleton_mask
+from tcc_aderencia.models.fe import FEResult, compact, cr1_vcov, demean, fe_codes, separation_mask
 
 EPS = 1e-8
 
@@ -25,7 +26,8 @@ def fit(df: pd.DataFrame, y: str, x: list[str], fe: list[tuple[str, ...]],
         ok &= df[list(spec)].notna().all(axis=1).to_numpy()
     d = df.loc[ok]
     codes = fe_codes(d, fe)
-    keep = singleton_mask(codes)
+    keep = separation_mask(codes, d[y].to_numpy(float))
+    n_separated = int((~keep).sum())
     d = d.loc[keep]
     codes = compact(codes, keep)
     yv = d[y].to_numpy(float)
@@ -62,7 +64,7 @@ def fit(df: pd.DataFrame, y: str, x: list[str], fe: list[tuple[str, ...]],
     res = FEResult(
         pd.Series(beta, x), pd.Series(np.sqrt(np.diag(vc)), x), pd.DataFrame(vc, x, x),
         len(yv), int(clusters.max() + 1),
-        {"mu": mu, "weights": m, "iterations": it + 1, "converged": converged,
+        {"mu": mu, "weights": m, "iterations": it + 1, "converged": converged, "dropped": n_separated,
          "frame": d.reset_index(drop=True)},
     )
     return res

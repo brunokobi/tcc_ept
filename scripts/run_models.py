@@ -78,6 +78,7 @@ def h1a_h2(d: pd.DataFrame, y: str, reps: int, draws: int) -> dict:
     ri = inference.randomization_ead(v, des, "q_ead", draws=draws)
     return {
         "n": logit.nobs, "clusters": logit.nclusters, "converged": logit.extra["converged"],
+        "iteracoes": logit.extra["iterations"], "removidos_separacao": logit.extra["dropped"],
         "logit": coef_table(logit),
         "ame_q_presencial": fractional.average_marginal_effect(logit, "q", "q_ead", "ead", 0),
         "ame_q_ead": fractional.average_marginal_effect(logit, "q", "q_ead", "ead", 1),

@@ -42,6 +42,32 @@ def singleton_mask(codes: list[np.ndarray]) -> np.ndarray:
     return keep
 
 
+def separation_mask(codes: list[np.ndarray], y: np.ndarray) -> np.ndarray:
+    """Iteratively drop singletons and observations in a fixed-effect group whose outcome is all
+    0 or all 1. For a logit-type model these groups have an infinite fixed effect and carry no
+    information on the slopes (same rule as fixest and ppmlhdfe); keeping them prevents IRLS
+    from converging."""
+    keep = np.ones(len(y), dtype=bool)
+    changed = True
+    while changed and codes:
+        changed = False
+        idx = np.flatnonzero(keep)
+        sub = singleton_mask([c[keep] for c in codes])
+        if not sub.all():
+            keep[idx[~sub]] = False
+            changed = True
+        for c in codes:
+            ck, yk = c[keep], y[keep]
+            n = np.bincount(ck, minlength=c.max() + 1)
+            lo = np.bincount(ck, (yk <= 0).astype(float), minlength=c.max() + 1)
+            hi = np.bincount(ck, (yk >= 1).astype(float), minlength=c.max() + 1)
+            bad = keep & ((lo[c] == n[c]) | (hi[c] == n[c]))
+            if bad.any():
+                keep &= ~bad
+                changed = True
+    return keep
+
+
 def compact(codes: list[np.ndarray], mask: np.ndarray) -> list[np.ndarray]:
     return [pd.factorize(c[mask])[0].astype(np.int64) for c in codes]
 

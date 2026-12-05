@@ -48,6 +48,25 @@ def test_singletons_dropped_iteratively():
     assert keep.tolist() == [False, False, False, True, True]
 
 
+def test_separation_dropped_iteratively():
+    codes = [np.array([0, 0, 1, 1, 2, 2, 2]), np.array([0, 1, 0, 1, 1, 0, 1])]
+    y = np.array([0.0, 0.0, 0.3, 0.5, 0.2, 0.4, 0.6])
+    keep = fe.separation_mask(codes, y)
+    assert keep.tolist() == [False, False, True, True, True, True, True]
+    y1 = np.array([1.0, 1.0, 1.0, 1.0, 0.2, 0.4, 0.6])     # FE-0 groups 0 and 1 all at 1
+    # dropping them leaves obs 5 alone in its FE-1 group, so it goes as a singleton
+    assert fe.separation_mask(codes, y1).tolist() == [False] * 4 + [True, False, True]
+
+
+def test_fractional_logit_converges_with_separated_group():
+    d = sim_panel(n=6000, b_q=-0.3, b_qe=0.2, seed=1)
+    grp = d.campus.eq(d.campus.iloc[0]) & d.t.eq(d.t.iloc[0])
+    d.loc[grp, "y"] = 0.0
+    res = fractional.fit(d, "y", ["q", "q_ead"], [("campus", "t"), ("curso", "t")])
+    assert res.extra["converged"] and res.extra["dropped"] >= grp.sum()
+    assert res.params["q"] == pytest.approx(-0.3, abs=0.05)
+
+
 def test_fit_linear_matches_linearmodels():
     d = sim_panel()
     res = fe.fit_linear(d, "y", ["q", "q_ead"], [("campus", "t"), ("curso", "t")],
