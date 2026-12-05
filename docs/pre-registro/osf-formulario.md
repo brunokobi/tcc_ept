@@ -4,7 +4,7 @@
 >
 > **Modelo recomendado:** *Preregistration Template for Secondary Data Analysis* (van den Akker et al., 2021, *Meta-Psychology* 5). É feito para dados que já existem e tem a seção de conhecimento prévio dos dados, que é o ponto sensível deste estudo. Os títulos abaixo seguem os blocos e as perguntas desse modelo. A numeração e o texto exato das perguntas podem variar um pouco na tela do OSF: copie pelo assunto. Se o OSF só oferecer o modelo padrão (*OSF Preregistration*), a tabela no fim faz o de/para.
 >
-> **Antes de registrar:** conferir que a tag `osf-v1` existe no GitHub e colar o link dela no campo de identificadores. Depois do registro, colar o link do OSF em `Link OSF:` no `plano-osf.md`; isso libera o `run_models.py`.
+> **Antes de registrar:** a tag `osf-v1` (https://github.com/brunokobi/tcc_ept/tree/osf-v1) já existe e o link já está no campo de identificadores. Depois do registro, colar o link do OSF em `Link OSF:` no `plano-osf.md`; isso libera o `run_models.py`.
 >
 > Idioma: o texto está em português. O OSF aceita, mas uma versão em inglês aumenta o alcance e pode ser gerada a partir desta.
 
@@ -45,7 +45,7 @@ Todas as hipóteses são direcionais; os testes são bicaudais com α = 0,05 e c
 Todos os dados são públicos e agregados, sem dados pessoais. PNP: https://dadosabertos.mec.gov.br/pnp (licença ODbL). RAIS: microdados públicos do PDET/MTE. CNCT, CNAE e malhas: sites oficiais do MEC e do IBGE. Não há termo de uso restrito.
 
 **Identificadores**
-Repositório do projeto (código, dados derivados e mapa CNAE → curso): https://github.com/brunokobi/tcc_ept, *snapshot* `osf-v1` _(criar a tag no dia do registro e colar aqui o link do commit)_.
+Repositório do projeto (código, dados derivados e mapa CNAE → curso): https://github.com/brunokobi/tcc_ept. Retrato do projeto no registro: tag `osf-v1`, https://github.com/brunokobi/tcc_ept/tree/osf-v1.
 
 **Data de acesso**
 PNP baixada em 18/11/2026. RAIS 2012–2025 baixada em 18 e 19/11/2026. CNCT 4ª edição (alteração de 29/11/2024).

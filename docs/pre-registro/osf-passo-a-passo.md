@@ -4,7 +4,7 @@
 
 ## Antes de começar
 - Abra `docs/pre-registro/osf-formulario.md` no GitHub (https://github.com/brunokobi/tcc_ept/blob/main/docs/pre-registro/osf-formulario.md) para copiar os blocos.
-- Confira que a tag `osf-v1` existe: https://github.com/brunokobi/tcc_ept/releases/tag/osf-v1 (ou em *Tags* no repositório). É o retrato do projeto no dia do registro.
+- Confira que a tag `osf-v1` existe: https://github.com/brunokobi/tcc_ept/tree/osf-v1. É o retrato do projeto no dia do registro.
 - **Não rode nenhuma análise com os desfechos antes de enviar.** O valor do registro é a data anterior à análise.
 
 ## 1. Criar a conta
