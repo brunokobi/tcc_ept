@@ -3,31 +3,20 @@
 <title>Aderência territorial na EPT</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: one reading column (~880px) of numbered findings; each finding = claim, chart, source line. */
-:root {
-  --bg: #fbfcfd; --surface: #ffffff; --ink: #0f1720; --ink-2: #4a5562; --ink-3: #7d8794;
-  --line: #e3e7ec; --accent: #1c5cab; --accent-soft: #e8f0fb;
-  --s1: #2a78d6; --s2: #eb6834;
-  --d0: #c23b3a; --d1: #e37b7a; --d2: #f2b9b8; --d3: #eceae5; --d4: #b7d3f6; --d5: #5598e7; --d6: #1c5cab;
-  --nodata: #9a9993; --good: #0c7a0c; --warn: #9a6400;
-  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+:root, :root[data-theme="dark"], :root[data-theme="light"] {
+  /* Identidade visual do portfólio brunokobi.tech: preto espacial, verde neon #42C920, Poppins, pílulas. */
+  --bg: #000000; --surface: #0b0d0b; --surface-2: #111611; --ink: #f2f5f2; --ink-2: rgb(255 255 255 / .64); --ink-3: #8a938a;
+  --line: #1f2a1f; --accent: #42c920; --accent-soft: rgb(66 201 32 / .1); --mint: #ccffdd; --glow: rgb(0 255 65 / .25);
+  --s1: #2f9a17; --s2: #f2665a;
+  --d0: #f2665a; --d1: #a8443d; --d2: #5e2e2a; --d3: #2e322e; --d4: #2c5a24; --d5: #36891f; --d6: #57d136;
+  --nodata: #4a4f4a; --good: #42c920; --warn: #e0a43a; color-scheme: dark;
+  --f-display: "Poppins", system-ui, sans-serif;
+  --f-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-data: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #111418; --surface: #181c21; --ink: #eef1f4; --ink-2: #b4bcc6; --ink-3: #87909b;
-  --line: #2a3038; --accent: #6da7ec; --accent-soft: #1b2a3d;
-  --s1: #3987e5; --s2: #d95926;
-  --d0: #d24a49; --d1: #a8504f; --d2: #6e3c3c; --d3: #383835; --d4: #2c4a70; --d5: #3d78c4; --d6: #79b0f0;
-  --nodata: #5e5d59; --good: #3fbf3f; --warn: #e0a43a; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #111418; --surface: #181c21; --ink: #eef1f4; --ink-2: #b4bcc6; --ink-3: #87909b;
-  --line: #2a3038; --accent: #6da7ec; --accent-soft: #1b2a3d;
-  --s1: #3987e5; --s2: #d95926;
-  --d0: #d24a49; --d1: #a8504f; --d2: #6e3c3c; --d3: #383835; --d4: #2c4a70; --d5: #3d78c4; --d6: #79b0f0;
-  --nodata: #5e5d59; --good: #3fbf3f; --warn: #e0a43a; color-scheme: dark }
 
 * { box-sizing: border-box }
 body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--f-body); }
@@ -112,14 +101,82 @@ details summary { cursor: pointer; font-size: 13px; color: var(--accent) }
 footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 6px }
 @media (max-width: 560px) { .prow { grid-template-columns: 1fr } h2 { font-size: 21px } }
 @media (prefers-reduced-motion: no-preference) { .rg { transition: opacity .15s } }
+
+/* ---------- identidade do portfólio ---------- */
+body { background: #000; font-weight: 300 }
+#stars { position: fixed; inset: 0; z-index: -1; pointer-events: none }
+h1 { font-weight: 700; color: #c4c4c4; text-shadow: 0 0 10px rgb(66 201 32 / .55), 0 0 22px rgb(66 201 32 / .25); letter-spacing: -0.01em }
+h2 { font-weight: 600; color: #c4c4c4 }
+h3 { font-weight: 600; color: var(--ink) }
+strong, b { font-weight: 600 }
+p.muted, .muted { color: var(--ink-2) }
+.eyebrow { font: 500 12px/1 var(--f-data); color: var(--accent); letter-spacing: .14em }
+.eyebrow::before { content: "<"; margin-right: 2px } .eyebrow::after { content: "/>"; margin-left: 2px }
+header { gap: 16px }
+.brand small { font-size: 12px; color: var(--ink-3) }
+.logo-ring { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: radial-gradient(circle, #0b0d0b 60%, transparent 61%), conic-gradient(from 0deg, var(--accent), transparent 40%, var(--accent));
+  box-shadow: 0 0 14px var(--glow) }
+.brand .logo-ring img { width: 32px; height: 32px }
+.pill { border-radius: 9999px; background: rgb(0 0 0 / .45); font-weight: 500 }
+.pill.ok { color: var(--accent); border-color: rgb(66 201 32 / .45); box-shadow: 0 0 6px rgb(66 201 32 / .15) }
+.pill.ok::before, .pill.wait::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; background: currentColor; box-shadow: 0 0 6px currentColor }
+.pill.wait { color: var(--warn); border-color: rgb(224 164 58 / .45) }
+.btn { border-radius: 9999px; background: #000; color: #fff; font-weight: 600; border: 1.5px solid var(--accent); box-shadow: 0 0 8px rgb(66 201 32 / .35), inset 0 0 6px rgb(66 201 32 / .12) }
+.btn:hover { background: var(--accent-soft); box-shadow: 0 0 14px rgb(66 201 32 / .55) }
+a { color: var(--accent) }
+.lock { border-radius: 12px; border: 1px solid rgb(66 201 32 / .35); border-left: 3px solid var(--accent); background: rgb(66 201 32 / .06); color: var(--ink-2) }
+.lock b { color: var(--mint) }
+.tiles { border-radius: 14px; background: var(--line); border-color: rgb(66 201 32 / .3) }
+.tile { background: #050705 }
+.tile b { font: 500 26px/1.1 var(--f-data); color: #00ff41; text-shadow: 0 0 6px #00ff41, 0 0 12px #00aa22 }
+.tile span { color: var(--ink-2) }
+figure { border-radius: 14px; background: rgb(11 13 11 / .88); border-color: var(--line); backdrop-filter: blur(2px) }
+.sec-head .num { color: var(--accent) }
+.seg { border-radius: 9999px; border-color: rgb(66 201 32 / .35) }
+.seg button { background: transparent; color: var(--ink-2); font-weight: 500 }
+.seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px rgb(66 201 32 / .5) }
+.pbox { border-color: rgb(66 201 32 / .5); background: var(--accent-soft) }
+.valbox, .pbox { border-radius: 10px }
+.valrow b { color: var(--mint) }
+th { color: var(--accent) }
+#tip { background: #050705; color: var(--ink); border: 1px solid rgb(66 201 32 / .5); box-shadow: 0 0 14px var(--glow) }
+footer { border-top-color: var(--line) }
+::selection { background: var(--accent); color: #000 }
+
+/* ---------- animações ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease var(--d, 0ms), transform .6s cubic-bezier(.2,.8,.2,1) var(--d, 0ms) }
+  .reveal.in { opacity: 1; transform: none }
+  figure.reveal:not(.in) [class^="mk-"], figure.reveal:not(.in) [class*=" mk-"] { animation-play-state: paused }
+  .mk-pop { transform-box: fill-box; transform-origin: center; animation: pop .45s cubic-bezier(.2,1.6,.4,1) both }
+  .mk-grow { transform-box: fill-box; animation: grow .7s cubic-bezier(.2,.8,.2,1) both }
+  .mk-fade, .mk-wipe { animation: fadein .55s ease both }
+  .mk-draw { stroke-dashoffset: calc(var(--len, 0) * 1px); animation: draw 1.4s cubic-bezier(.4,0,.2,1) both }
+  @keyframes pop { from { opacity: 0; transform: scale(0) } }
+  @keyframes grow { from { transform: scaleY(0) } }
+  @keyframes fadein { from { opacity: 0 } }
+  @keyframes draw { to { stroke-dashoffset: 0 } }
+  .tile { transition: background .25s, box-shadow .25s }
+  .tile:hover { background: #0a120a; box-shadow: inset 0 0 0 1px rgb(66 201 32 / .4), 0 0 16px rgb(66 201 32 / .15) }
+  figure { transition: border-color .25s, box-shadow .25s }
+  figure:hover { border-color: rgb(66 201 32 / .45); box-shadow: 0 0 22px rgb(66 201 32 / .12) }
+  h1 { animation: glow-in 1.4s ease both }
+  @keyframes glow-in { from { opacity: 0; text-shadow: 0 0 0 transparent; transform: translateY(8px) } }
+  .logo-ring { animation: ring 6s linear infinite }
+  .logo-ring img { animation: ring 6s linear infinite reverse }
+  @keyframes ring { to { transform: rotate(360deg) } }
+  .pill.wait::before { animation: blink 1.4s ease-in-out infinite }
+  @keyframes blink { 50% { opacity: .25 } }
+}
 </style>
 
 <div class="wrap">
   <header>
-    <!--logo-->
+    <div class="brand"><span class="logo-ring"><img src="assets/logo.png" alt="Símbolo dos Institutos Federais"></span><small>Página pessoal de pesquisa de TCC, não oficial do IFSul nem da Rede Federal.</small></div>
     <span class="eyebrow">TCC · Especialização EaD na EPT · IFSul</span>
     <h1>Aderência territorial e evasão na Rede Federal</h1>
-    <p class="muted">Estado do projeto antes do pré-registro: dados, classificador CNAE → curso, índices de aderência, poder estatístico e revisão sistemática. <a href="https://brunokobi.tech">Bruno Kobi</a>, novembro de 2026.</p>
+    <p class="muted">Estado do projeto no pré-registro: dados, classificador CNAE → curso, índices de aderência, poder estatístico e revisão sistemática. <a href="https://brunokobi.tech">Bruno Kobi</a>, novembro de 2026.</p>
     <div class="links">
       <a class="btn" href="https://github.com/brunokobi/tcc_ept">Código no GitHub</a>
       <a class="btn" href="https://brunokobi.tech">Portfólio do autor</a>
@@ -127,13 +184,13 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
     <div class="status">
       <span class="pill ok">G1 painel de ciclos ✓</span>
       <span class="pill ok">G2 classificador ✓</span>
-      <span class="pill wait">G3 pré-registro OSF · pendente</span>
+      <span class="pill ok">G3 pré-registro OSF ✓</span>
       <span class="pill ok">Código dos modelos pronto ✓</span>
-      <span class="pill">G4 resultados · bloqueado até o OSF</span>
+      <span class="pill wait">G4 resultados · em processamento</span>
     </div>
   </header>
 
-  <div class="lock"><b>Nenhum efeito foi estimado.</b> Tudo nesta página é descritivo. Nenhum gráfico relaciona evasão ou conclusão aos índices Q, S ou B; essa relação só será olhada depois do registro no OSF.</div>
+  <div class="lock"><b>Plano pré-registrado no OSF em 05/12/2026</b> (<a href="https://osf.io/q4fdk">osf.io/q4fdk</a>, em embargo até 05/12/2027). Tudo nesta página ainda é descritivo: nenhum gráfico relaciona evasão ou conclusão aos índices Q, S ou B. Os resultados dos modelos entram aqui quando a rodada pré-registrada terminar.</div>
 
   <div class="tiles" id="tiles"></div>
 
@@ -143,7 +200,7 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
       <h2>O LLM classifica as atividades econômicas bem acima das linhas de base</h2>
       <p class="muted">Avaliação única no split de teste (201 subclasses CNAE), contra a referência anotada por LLM (ADR-0004). O intervalo do T final não se sobrepõe ao da linha de base, que é o critério do marco G2.</p>
     </div>
-    <figure>
+    <figure class="reveal">
       <svg id="ch-class" viewBox="0 0 640 230" role="img" aria-label="Macro-F1 por método com intervalo de confiança"></svg>
       <details>
         <summary>F1 por eixo tecnológico</summary>
@@ -158,9 +215,9 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
     <div class="sec-head">
       <span class="num">2 · Índice de aderência estrutural Q</span>
       <h2>Onde cada curso tem mais emprego ligado do que a média do país</h2>
-      <p class="muted">Q = ln QL: participação do emprego ligado ao curso na região imediata dividida pela participação nacional. Zero é a média do Brasil; azul é acima, vermelho abaixo. Cursos de setores concentrados em metrópoles, como Informática, ficam abaixo da média na maior parte do território.</p>
+      <p class="muted">Q = ln QL: participação do emprego ligado ao curso na região imediata dividida pela participação nacional. Zero é a média do Brasil; verde é acima, vermelho abaixo. Cursos de setores concentrados em metrópoles, como Informática, ficam abaixo da média na maior parte do território.</p>
     </div>
-    <figure>
+    <figure class="reveal">
       <div class="controls">
         <div class="seg" id="sel-course" role="group" aria-label="Curso"></div>
         <label class="check"><input type="checkbox" id="chk-offer" checked> marcar regiões com oferta do curso</label>
@@ -178,11 +235,11 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
       <p class="muted">O caminho O usa só as ocupações CBO que o CNCT associa a cada curso, sem texto nem LLM. A correlação de postos entre os dois Q nos ciclos é a medida de convergência pré-definida.</p>
     </div>
     <div class="two">
-      <figure>
+      <figure class="reveal">
         <svg id="ch-conv" viewBox="0 0 420 380" role="img" aria-label="Dispersão do Q pelo caminho T contra o caminho O"></svg>
         <div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Presencial</span><span><i class="sw" style="background:var(--s2)"></i>EaD</span><span class="muted">amostra de 2.500 ciclos</span></div>
       </figure>
-      <figure>
+      <figure class="reveal">
         <h3>Sentinela: Agropecuária</h3>
         <p class="small muted">Se o índice mede o que diz, o Q de Agropecuária deve subir com o peso da agropecuária no emprego do território.</p>
         <svg id="ch-sent" viewBox="0 0 360 220" role="img" aria-label="Q médio de Agropecuária por tercil do emprego agropecuário"></svg>
@@ -198,7 +255,7 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
       <h2>Q, S e B cobrem 98% dos ciclos, 96% dos EaD</h2>
       <p class="muted">Q é a aderência estrutural no ano anterior ao início (H1a, H2). S é o crescimento do emprego ligado ao curso durante o ciclo (H1b), e B é o instrumento Bartik que prevê S pelo crescimento nacional de cada setor.</p>
     </div>
-    <figure>
+    <figure class="reveal">
       <div class="controls"><div class="seg" id="sel-var" role="group" aria-label="Índice"></div></div>
       <svg id="ch-dist" viewBox="0 0 640 240" role="img" aria-label="Distribuição do índice por modalidade"></svg>
       <div class="legend" id="lg-dist"></div>
@@ -210,9 +267,9 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
     <div class="sec-head">
       <span class="num">5 · A oferta segue o território?</span>
       <h2>Na maioria dos eixos, os cursos estão onde o emprego ligado é maior</h2>
-      <p class="muted">Para cada eixo, o Q mediano de todos os pares território × curso, separando os territórios que têm o curso dos que não têm. Se a oferta seguisse o território, o ponto azul ficaria à direita do cinza. É uma descritiva sem desfechos, prevista no pré-registro como checagem de seleção da oferta.</p>
+      <p class="muted">Para cada eixo, o Q mediano de todos os pares território × curso, separando os territórios que têm o curso dos que não têm. Se a oferta seguisse o território, o ponto verde ficaria à direita do cinza. É uma descritiva sem desfechos, prevista no pré-registro como checagem de seleção da oferta.</p>
     </div>
-    <figure>
+    <figure class="reveal">
       <svg id="ch-oferta" viewBox="0 0 640 400" role="img" aria-label="Q mediano por eixo em territórios com e sem oferta do curso"></svg>
       <div class="legend"><span><i class="sw" style="background:var(--ink-3)"></i>territórios sem oferta do curso</span><span><i class="sw" style="background:var(--s1)"></i>territórios com oferta</span></div>
       <div class="src" id="src-oferta"></div>
@@ -225,7 +282,7 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
       <h2>H1a detecta efeitos pequenos; H2 só efeitos grandes</h2>
       <p class="muted">Efeito mínimo detectável a 80% de poder, por 1 desvio-padrão de Q, simulado com a estrutura real dos dados e efeitos fixos de campus × ano e curso × ano. Por isso H2 (diferença EaD × presencial) está registrada como secundária.</p>
     </div>
-    <figure>
+    <figure class="reveal">
       <div class="tbl"><table id="tb-mde"><thead><tr><th>Hipótese</th><th class="n">Evasão (p.p.)</th><th class="n">Conclusão (p.p.)</th></tr></thead><tbody></tbody></table></div>
       <div class="src" id="src-mde"></div>
     </figure>
@@ -237,7 +294,7 @@ footer { font-size: 13px; color: var(--ink-3); border-top: 1px solid var(--line)
       <h2>Nenhum estudo brasileiro liga aderência curso × território à evasão</h2>
       <p class="muted">Os estudos brasileiros que relacionam evasão ao território são qualitativos ou locais. Os mais próximos são uma dissertação sobre desenvolvimento regional e evasão no Instituto Federal Catarinense e um estudo sobre evasão no técnico em Mineração do IFMG num contexto de demanda regional favorável. Fora do Brasil, o paralelo mais próximo relaciona a evasão na Espanha à estrutura setorial dos mercados de trabalho locais, e há ampla evidência de que booms de emprego local reduzem a permanência escolar, o que sustenta H1b e o uso do instrumento Bartik.</p>
     </div>
-    <figure>
+    <figure class="reveal">
       <div class="prisma" id="prisma"></div>
       <div class="src">Busca na OpenAlex (4 strings, título + resumo, 2008+), bola de neve para trás e para frente, EduCAPES e BDTD (a BDTD bloqueou a busca automática). Triagem por LLM com leitura dos resumos; conferência humana pendente. Categorias: A território × EPT, B evasão na Rede Federal, C EaD técnica, D choques de demanda.</div>
     </figure>
@@ -276,10 +333,29 @@ const pct = v => (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 1 })
 function el(tag, attrs = {}, parent) {
   const e = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-  if (parent) parent.appendChild(e);
+  if (parent) { parent.appendChild(e); mark(e, tag, attrs); }
   return e;
 }
-function txt(parent, x, y, s, attrs = {}) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
+/* Animação das marcas: cada marca de dado recebe uma classe e um atraso escalonado.
+   Só anima quando a figura entra na tela (classe .in, posta pelo IntersectionObserver). */
+function mark(e, tag, a) {
+  if (a.visibility === "hidden" || a.fill === "transparent" || a.class === "grid" || a.class === "axis") return;
+  const svg = e.ownerSVGElement || e;
+  const i = svg.__i = (svg.__i || 0) + 1;
+  let k = null;
+  if (tag === "circle") k = "mk-pop";
+  else if (tag === "rect") k = "mk-grow";
+  else if (tag === "path" && a.fill === "none") k = "mk-draw";
+  else if (tag === "path") k = "mk-fade";
+  else if (tag === "line") k = "mk-wipe";
+  if (!k) return;
+  e.classList.add(k);
+  e.style.animationDelay = Math.min(i, 80) * 14 + "ms";
+  if (k === "mk-draw") requestAnimationFrame(() => {
+    const L = e.getTotalLength ? e.getTotalLength() : 0;
+    e.style.setProperty("--len", L); e.style.strokeDasharray = L;
+  });
+}function txt(parent, x, y, s, attrs = {}) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
 const tip = document.getElementById("tip");
 function showTip(ev, html) {
   tip.innerHTML = html; tip.hidden = false;
@@ -310,6 +386,7 @@ function seg(container, items, current, onPick) {
 Promise.resolve(DADOS).then(D => {
   tiles(D); classifier(D.classificador); independent(D.validacao_independente); map(D.mapa); convergence(D.convergencia); sentinel(D.sentinela);
   distributions(D.distribuicoes, D.cobertura); if (D.selecao_oferta) offer(D.selecao_oferta); power(D.mde); prisma(D.prisma);
+  observeReveal();
 }).catch(() => {
   document.getElementById("map-box").innerHTML = '<p class="loading">Não foi possível carregar os dados da página. Recarregue para tentar de novo.</p>';
 });
@@ -324,9 +401,33 @@ function tiles(D) {
     [fmt(D.convergencia.rho), "convergência T × O no Q (Spearman)"],
     [fmt(D.mde.H1a.evasao, 1) + " p.p.", "efeito mínimo detectável de H1a na evasão"],
   ];
-  document.getElementById("tiles").innerHTML = items.map(([b, s]) => `<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("");
+  document.getElementById("tiles").innerHTML = items.map(([b, s], i) => `<div class="tile reveal" style="--d:${i * 90}ms"><b data-v="${b}">${b}</b><span>${s}</span></div>`).join("");
+  observeReveal();
 }
-
+/* Conta de 0 até o valor, mantendo o formato brasileiro (milhar com ponto, decimal com vírgula). */
+function countUp(b) {
+  const full = b.dataset.v, m = full.match(/[\d.]+(,\d+)?/);
+  if (!m || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const dec = m[1] ? m[1].length - 1 : 0, target = parseFloat(m[0].replace(/\./g, "").replace(",", "."));
+  const t0 = performance.now(), dur = 1100;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / dur), v = target * (1 - Math.pow(1 - k, 3));
+    b.textContent = full.replace(m[0], v.toLocaleString("pt-BR", { minimumFractionDigits: dec, maximumFractionDigits: dec }));
+    if (k < 1) requestAnimationFrame(step); else b.textContent = full;
+  };
+  requestAnimationFrame(step);
+}
+let revealObs;
+function observeReveal() {
+  if (!("IntersectionObserver" in window)) { document.querySelectorAll(".reveal").forEach(x => x.classList.add("in")); return; }
+  revealObs = revealObs || new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("in");
+    en.target.querySelectorAll("b[data-v]").forEach(countUp);
+    revealObs.unobserve(en.target);
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal:not(.in)").forEach(x => revealObs.observe(x));
+}
 function classifier(C) {
   const svg = document.getElementById("ch-class");
   const rows = [...C.metodos].reverse();
@@ -480,7 +581,7 @@ function offer(O) {
 
 function sentinel(S) {
   const svg = document.getElementById("ch-sent");
-  const items = [["Tercil baixo", S.baixo, "--d1"], ["Tercil médio", S.medio, "--d4"], ["Tercil alto", S.alto, "--d6"]];
+  const items = [["Tercil baixo", S.baixo, "--d1"], ["Tercil médio", S.medio, "--d5"], ["Tercil alto", S.alto, "--d6"]];
   const T = 16, B = 180, lo = -1.5, hi = 1.5, L = 40, R = 350;
   const sy = v => B - (v - lo) / (hi - lo) * (B - T);
   for (const t of [-1.5, -1, -0.5, 0, 0.5, 1, 1.5]) { el("line", { x1: L, x2: R, y1: sy(t), y2: sy(t), class: t === 0 ? "axis" : "grid" }, svg); txt(svg, L - 8, sy(t) + 4, fmt(t, 1), { class: "tick", "text-anchor": "end" }); }
@@ -488,6 +589,7 @@ function sentinel(S) {
   items.forEach(([name, v, c], i) => {
     const x = L + step * i + (step - bw) / 2, y0 = sy(0), y1 = sy(v);
     const r = el("rect", { x, y: Math.min(y0, y1), width: bw, height: Math.abs(y1 - y0), fill: `var(${c})`, rx: 3 }, svg);
+    r.style.transformOrigin = v >= 0 ? "50% 100%" : "50% 0%";
     txt(svg, x + bw / 2, v >= 0 ? y1 - 6 : y1 + 15, (v > 0 ? "+" : "") + fmt(v), { class: "tick", "text-anchor": "middle" });
     txt(svg, x + bw / 2, B + 22, name, { "text-anchor": "middle" });
     hover(r, `<b>${name}</b> do emprego agropecuário<br>Q médio de Agropecuária: ${fmt(v)}`);
@@ -553,4 +655,24 @@ function prisma(P) {
   document.getElementById("prisma").innerHTML = rows.map(([a, n, ex]) =>
     `<div class="prow"><div class="pbox">${a}${n === null ? "" : `<br><b>n = ${int(n)}</b>`}</div>${ex ? `<div class="pbox ex">${ex[0]}<br><b>n = ${int(ex[1])}</b></div>` : "<div></div>"}</div>`).join("");
 }
+
+/* Campo de estrelas do fundo (identidade do portfólio). Parado se o usuário pede menos movimento. */
+(function starfield() {
+  const c = document.createElement("canvas"); c.id = "stars"; c.setAttribute("aria-hidden", "true");
+  document.body.prepend(c);
+  const g = c.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, S = [];
+  const size = () => { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio;
+    c.style.width = innerWidth + "px"; c.style.height = innerHeight + "px";
+    S = Array.from({ length: Math.round(innerWidth * innerHeight / 9000) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.2 + .3) * devicePixelRatio,
+      g: Math.random() < .12, t: Math.random() * 6.28, v: .004 + Math.random() * .01 })); };
+  const draw = () => { g.clearRect(0, 0, W, H);
+    for (const s of S) { s.t += s.v; const a = .35 + .45 * Math.sin(s.t);
+      g.fillStyle = s.g ? `rgba(66,201,32,${a})` : `rgba(255,255,255,${a * .8})`;
+      g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.29); g.fill();
+      if (!still) { s.y += .05 * devicePixelRatio; if (s.y > H) s.y = 0; } }
+    if (!still) requestAnimationFrame(draw); };
+  size(); addEventListener("resize", () => { size(); if (still) draw(); }); draw();
+})();
 </script>
