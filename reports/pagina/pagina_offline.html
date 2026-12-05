@@ -176,7 +176,7 @@ footer { border-top-color: var(--line) }
     <div class="brand"><span class="logo-ring"><img src="assets/logo.png" alt="Símbolo dos Institutos Federais"></span><small>Página pessoal de pesquisa de TCC, não oficial do IFSul nem da Rede Federal.</small></div>
     <span class="eyebrow">TCC · Especialização EaD na EPT · IFSul</span>
     <h1>Aderência territorial e evasão na Rede Federal</h1>
-    <p class="muted">Resultados pré-registrados, dados, classificador CNAE → curso, índices de aderência, poder estatístico e revisão sistemática. <a href="https://brunokobi.tech">Bruno Kobi</a>, novembro de 2026.</p>
+    <p class="muted">Resultados pré-registrados, dados, classificador CNAE → curso, índices de aderência, poder estatístico e revisão sistemática. <a href="https://brunokobi.tech">Bruno Kobi</a>, dezembro de 2026.</p>
     <div class="links">
       <a class="btn" href="https://github.com/brunokobi/tcc_ept">Código no GitHub</a>
       <a class="btn" href="https://brunokobi.tech">Portfólio do autor</a>
@@ -322,22 +322,23 @@ footer { border-top-color: var(--line) }
 
   <section>
     <div class="sec-head">
-      <span class="num">8 · Para decidir com o orientador</span>
-      <h2>O que falta para registrar no OSF</h2>
+      <span class="num">8 · Próximos passos</span>
+      <h2>O que falta depois dos resultados</h2>
+      <p class="muted">Decisões que eram abertas antes do registro (referência por LLM, definições de Q, S e B, edição do CNCT) foram fechadas pelo autor no plano registrado e serão revistas com o orientador, quando houver designação.</p>
     </div>
     <ul class="todo">
-      <li><span><b>ADR-0004</b>: a amostra de referência foi anotada por LLM, sem segundo avaliador humano; uma conferência cega por outro modelo concordou com ela (alfa 0,86). Aceitar, e definir quem fará a validação humana das 80 subclasses já sorteadas.</span></li>
-      <li><span><b>ADR-0005</b>: definições operacionais de Q, S e B (Bartik sobre o emprego ligado ao curso; ciclos com L = 0 só na sensibilidade).</span></li>
-      <li><span><b>Edição do CNCT</b> (4ª ou 5ª) para o mapa principal.</span></li>
-      <li><span><b>Plano do pré-registro</b>: hipóteses, modelos, inferência (Holm; bootstrap selvagem e randomização para H2) e robustez.</span></li>
-      <li><span><b>Revisão</b>: Portal CAPES e Google Scholar (acesso manual), BDTD completa e conferência humana de uma amostra da triagem.</span></li>
-      <li><span><b>Modelos</b>: o código está pronto e testado com dados simulados; com o link do OSF no plano, um comando gera todos os resultados pré-registrados.</span></li>
+      <li><span><b>Validação humana do mapa CNAE → curso</b>: planilha cega com 80 subclasses pronta; a concordância com a referência por LLM reforça a principal contribuição metodológica.</span></li>
+      <li><span><b>Conferência da triagem da revisão</b>: planilha cega com 100 registros (40 incluídos e 60 excluídos pelo LLM); estima quantos estudos a triagem automática perdeu.</span></li>
+      <li><span><b>Revisão da discussão</b>, sobretudo o resultado contrário ao previsto na conclusão dos cursos não subsequentes.</span></li>
+      <li><span><b>Revisão</b>: Portal CAPES e Google Scholar (acesso manual) e BDTD completa.</span></li>
+      <li><span><b>Extensões liberadas pelo G4</b>: estudo de evento, SHAP e painel interativo com filtros.</span></li>
+      <li><span><b>Publicação</b>: DOI no Zenodo para código e dados derivados, template do IFSul e defesa.</span></li>
     </ul>
   </section>
 
   <footer>
     <span>Fontes: PNP (eficiência acadêmica, edições 2018–2023), RAIS 2012–2025, CNCT 4ª ed., CNAE 2.3, malha de regiões imediatas do IBGE. Apenas dados públicos e agregados.</span>
-    <span>Código, dados derivados e documentação: <a href="https://github.com/brunokobi/tcc_ept">github.com/brunokobi/tcc_ept</a> · figuras geradas por <code>scripts/make_figures.py</code>.</span>
+    <span>Código, dados derivados e documentação: <a href="https://github.com/brunokobi/tcc_ept">github.com/brunokobi/tcc_ept</a> · pré-registro: <a href="https://osf.io/q4fdk">osf.io/q4fdk</a> · figuras geradas por <code>scripts/make_figures.py</code>.</span>
     <span>Autor: Bruno Kobi · <a href="https://brunokobi.tech">brunokobi.tech</a></span>
   </footer>
 </div>

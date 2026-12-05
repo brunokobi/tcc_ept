@@ -2,7 +2,7 @@
 # Publishes the advisor's page at https://tccept.brunokobi.tech (vpsrafa, container tccept-web).
 # Run after `python scripts/make_figures.py`. Needs SSH access to the VPS:
 #   TCCEPT_SSH_KEY=<path to key> scripts/deploy_pagina.sh
-# The page is public: it must stay descriptive (no outcome × Q/S/B before the OSF registration).
+# The page is public. Since the OSF registration (2026-12-05) it also shows the pre-registered results.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

@@ -1,6 +1,6 @@
 # Spec 04 — Modelagem e identificação (v2)
 
-> **Bloqueado até o pré-registro (G3).** Antes disso: dados simulados ou subamostra exploratória declarada.
+> **Pré-registrado em 05/12/2026** (https://osf.io/q4fdk) e rodado uma vez sobre os dados reais (`reports/modelos/resultados.json`). Desvio: remoção de grupos com desfecho constante no logit (`docs/pre-registro/desvios.md`).
 
 ## Desfechos
 `evasao(o)` e `conclusao(o)` do ciclo, proporções com denominador = matrículas do ciclo.
@@ -50,6 +50,6 @@ Estudo de evento com aberturas/fechamentos de grandes estabelecimentos (CNPJ), e
 - `models/inference.py` também traz Benjamini–Hochberg; `panel.fit_heterogeneity` faz a heterogeneidade exploratória.
 - `models/placebo.py`: placebos de território, de eixo e de pré-tendência.
 - `models/power.py`: simulação de poder.
-- `scripts/run_models.py`: executa tudo; bloqueado sem o link do OSF; `--simulado` usa desfechos simulados.
+- `scripts/run_models.py`: executa tudo; só roda com os desfechos reais com o link do OSF no plano (já preenchido); `--simulado` usa desfechos simulados.
 - Extensões: `models/event_study.py`, `models/shap_analysis.py` (pós-G4).
 

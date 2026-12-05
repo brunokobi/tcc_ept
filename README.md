@@ -271,7 +271,7 @@ Tudo de uma vez: `scripts/reproduzir.sh` (com `RAIS=1` também baixa e agrega a 
 | [Uso de IA](docs/declaracao-uso-ia.md) | Declaração de uso de IA (rascunho) |
 | [Resumo para o orientador](docs/defesa/resumo-orientador.md) | Uma página com pergunta, desenho e resultados |
 | [Slides](docs/defesa/slides.md) | Apresentação em Markdown (Marp) |
-| [Site de resultados](https://tccept.brunokobi.tech) | Página pública e descritiva: classificador, mapa do Q, convergência, poder, revisão ([ADR-0006](docs/adr/0006-pagina-descritiva-antes-do-g4.md)) |
+| [Site de resultados](https://tccept.brunokobi.tech) | Página pública: resultados pré-registrados, classificador, mapa do Q, convergência, poder e revisão ([ADR-0006](docs/adr/0006-pagina-descritiva-antes-do-g4.md)) |
 | [Resultados](docs/resultados/) | Avaliação do classificador e índices (JSON) |
 | [Figuras](reports/figures/) | Figuras descritivas para o artigo (PNG/SVG) |
 | [Artigo (rascunho)](paper/artigo.md) | Rascunho v1 completo: introdução, revisão, dados, método, validação, resultados pré-registrados, discussão e conclusão |
@@ -299,8 +299,8 @@ Meses relativos ao início do TCC. **Núcleo** antes de **extensões**.
 |---|---|
 | **G1** (fim M3) ✅ | Painel oferta × ciclo montado; ofertas EaD e ciclos confirmados |
 | **G2** (fim M4) ✅ | Mapa T com macro-F1 acima da linha de base; convergência T × O |
-| **G3** (M4) ⏳ | Simulação de poder e pré-registro publicados — **sem G3, nenhum efeito é estimado** |
-| **G4** (fim M6) | Resultados principais e robustez fechados → extensões liberadas |
+| **G3** (M4) ✅ | Simulação de poder e pré-registro publicados: OSF em 05/12/2026 ([osf.io/q4fdk](https://osf.io/q4fdk)) |
+| **G4** (fim M6) ✅ | Resultados principais e robustez fechados (05/12/2026, `reports/modelos/resultados.json`) → extensões liberadas |
 
 ## Ciência aberta e ética
 
@@ -319,14 +319,16 @@ Meses relativos ao início do TCC. **Núcleo** antes de **extensões**.
 - [x] Classificador T avaliado no teste (G2) e caminho O
 - [x] Índices Q, S e B por ciclo
 - [x] Simulação de poder com o Q real
-- [x] Código dos modelos pré-registrados, testado com dados simulados (bloqueado até o OSF)
+- [x] Código dos modelos pré-registrados, testado com dados simulados e congelado na tag `osf-v1`
 - [x] Figuras descritivas e site de resultados ([tccept.brunokobi.tech](https://tccept.brunokobi.tech))
 - [ ] Revisão sistemática: v1.3 feita (143 incluídos); faltam CAPES, Scholar, BDTD completa, conferência humana e leitura completa
 - [ ] Validação humana de uma subamostra da referência (P12): planilha cega pronta em `annotation/validacao_humana.xlsx`, falta anotar
-- [ ] Conferir a correspondência CNAE com as tabelas do IBGE (P21)
-- [ ] Aprovação do orientador (ADR-0004, ADR-0005, edição do CNCT) e pré-registro no OSF
-- [ ] Modelos e resultados
-- [ ] Artigo: rascunho v0 com seções 1–5 em `paper/artigo.md`; resultados e discussão após o OSF
+- [x] Correspondência CNAE conferida com as tabelas do IBGE (P21)
+- [x] Pré-registro no OSF (05/12/2026, [osf.io/q4fdk](https://osf.io/q4fdk), embargo até 05/12/2027), fechado pelo autor sem orientador designado
+- [x] Modelos pré-registrados rodados uma vez sobre os dados reais; um desvio documentado ([desvios.md](docs/pre-registro/desvios.md))
+- [x] Artigo: rascunho v1 completo em `paper/artigo.md` (resultados, discussão e conclusão)
+- [ ] Conferência humana da triagem da revisão (P9): planilha cega pronta em `annotation/conferencia_triagem.xlsx`
+- [ ] Revisão da discussão e aprovação do orientador (a designar); template do IFSul (P7); DOI do Zenodo (P24)
 
 ## Como citar
 

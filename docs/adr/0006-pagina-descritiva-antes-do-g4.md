@@ -21,3 +21,6 @@ A spec 05 prevê o produto técnico (painel, MCP, chat) só depois do G4, quando
 - A página é pública: qualquer atualização antes do OSF precisa manter a regra do item 3.
 - Os números exibidos já constam do pré-registro (seção 4, conhecimento prévio); a página não amplia o que o pesquisador viu dos dados.
 - Para atualizar: `python scripts/make_figures.py` e `TCCEPT_SSH_KEY=<chave> scripts/deploy_pagina.sh`.
+
+## Atualização (2026-12-05)
+Com o registro no OSF (https://osf.io/q4fdk) e a rodada única dos modelos (G4), a restrição do item 3 deixou de valer. O site passou a ter a seção "Resultados pré-registrados", alimentada por `reports/modelos/resultados.json` via `make_figures.py`. O painel interativo com filtros da spec 05 continua sendo extensão.

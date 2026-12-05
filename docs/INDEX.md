@@ -13,7 +13,7 @@
 | [resultados/indices.json](resultados/indices.json) | Índices Q, S, B por ciclo: cobertura, distribuição, convergência T × O e robustez |
 | [resultados/avaliacao-classificador-t.json](resultados/avaliacao-classificador-t.json) | Avaliação única do classificador T no teste (marco G2): métricas, alfa inter-LLM, convergência T × O |
 | [preprojeto/preprojeto-v2.md](preprojeto/preprojeto-v2.md) | Pré-projeto v2 (revisão para A1) |
-| [../paper/artigo.md](../paper/artigo.md) | Rascunho v0 do artigo (seções 1–5; resultados após o OSF) |
+| [../paper/artigo.md](../paper/artigo.md) | Rascunho v1 do artigo, completo (resultados pré-registrados, discussão e conclusão) |
 | **Specs** | |
 | [spec/00-visao-geral.md](spec/00-visao-geral.md) | Pergunta, hipóteses, objetivos e arquitetura do pipeline |
 | [spec/01-fontes-de-dados.md](spec/01-fontes-de-dados.md) | Fontes, chaves de junção, granularidade e harmonização |
@@ -29,7 +29,7 @@
 | [adr/0003-stack.md](adr/0003-stack.md) | Stack técnica — *aceita* |
 | [adr/0004-avaliador-unico.md](adr/0004-avaliador-unico.md) | Amostra de referência anotada por LLM — *proposta* |
 | [adr/0005-indices-q-s-b.md](adr/0005-indices-q-s-b.md) | Definições operacionais de Q, S e B (Bartik sobre emprego ligado, Q com L = 0, w_T esparso) — *proposta* |
-| [adr/0006-pagina-descritiva-antes-do-g4.md](adr/0006-pagina-descritiva-antes-do-g4.md) | Página pública só descritiva (tccept.brunokobi.tech) antes do G4 — *aceita* |
+| [adr/0006-pagina-descritiva-antes-do-g4.md](adr/0006-pagina-descritiva-antes-do-g4.md) | Página pública só descritiva (tccept.brunokobi.tech) antes do G4 — *aceita*; cumprida: depois do G4 o site passou a mostrar os resultados |
 | **Pré-registro e revisão** | |
 | [pre-registro/plano-osf.md](pre-registro/plano-osf.md) | Pré-registro, versão para o OSF (v3) |
 | [pre-registro/osf-formulario.md](pre-registro/osf-formulario.md) | Texto do formulário do OSF campo a campo, pronto para colar |

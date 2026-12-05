@@ -17,18 +17,18 @@ Meses relativos ao início do TCC (M1); ajustar ao calendário oficial. **Núcle
 ## Marcos
 - **G1 (fim M3):** painel oferta × ciclo montado; números de ofertas EaD e de ciclos confirmados. ✅ 22.316 ciclos técnicos (1.855 EaD), edições 2018–2023 da PNP.
 - **G2 (fim M4):** mapeamento T com macro-F1 > baseline; convergência T × O reportada. ✅ macro-F1 0,83 contra 0,46 (teste, 2026-11-20); T × O 0,65.
-- **G3 (M4):** simulação de poder + pré-registro publicados. Sem G3, nada de estimar efeitos. ⏳ MDE calculado e rascunho pronto (`pre-registro/plano-osf.md`); falta o orientador e o OSF.
-- **G4 (fim M6):** resultados principais e robustez fechados → extensões liberadas.
+- **G3 (M4):** simulação de poder + pré-registro publicados. Sem G3, nada de estimar efeitos. ✅ registrado no OSF em 05/12/2026 (https://osf.io/q4fdk), plano fechado pelo autor sem orientador designado.
+- **G4 (fim M6):** resultados principais e robustez fechados → extensões liberadas. ✅ rodada única em 05/12/2026 (`reports/modelos/resultados.json`); um desvio documentado.
 
-## Situação das etapas (2026-11-22)
+## Situação das etapas (2026-12-05)
 | # | Situação |
 |---|---|
 | 1 | v1.3 feita (OpenAlex, bola de neve, releitura por resumo, EduCAPES, BDTD parcial: 143 incluídos); faltam CAPES, Scholar, BDTD completa, conferência humana e leitura completa (P9) |
-| 2 | feita (RAIS 2012–2025, PNP 2018–2023); falta conferir a correspondência CNAE com o IBGE (P21) |
+| 2 | feita (RAIS 2012–2025, PNP 2018–2023); correspondência CNAE conferida com o IBGE (P21) |
 | 3 | feita por LLM (ADR-0004); validação humana de subamostra pendente (P12) |
 | 4 | feita (G2) |
-| 5 | MDE pronto; pré-registro em rascunho |
-| 6 | índices prontos (`docs/resultados/indices.json`); código dos modelos pronto e testado com dados simulados (`scripts/run_models.py --simulado`); estimação real bloqueada até o OSF |
-| 7 | figuras prontas (`reports/figures/`); rascunho v0 do artigo em `paper/artigo.md` (seções 1–5); resultados e discussão após o OSF |
-| 8 | antecipada só a página descritiva em https://tccept.brunokobi.tech (ADR-0006); painel com desfechos, MCP e chat seguem pós-G4 |
+| 5 | feita: MDE e pré-registro no OSF (05/12/2026) |
+| 6 | índices prontos (`docs/resultados/indices.json`); código dos modelos pronto e testado com dados simulados (`scripts/run_models.py --simulado`); modelos rodados sobre os dados reais depois do registro (`reports/modelos/resultados.json`) |
+| 7 | figuras prontas (`reports/figures/`, inclusive a fig9 de resultados); rascunho v1 completo do artigo em `paper/artigo.md`; falta a revisão da discussão (P26) |
+| 8 | site https://tccept.brunokobi.tech com os resultados pré-registrados (ADR-0006); painel com filtros, MCP e chat liberados pelo G4, ainda não feitos (P8) |
 | 9 | — |
