@@ -1,6 +1,6 @@
 # ADR-0001 — Edição do CNCT usada pelo classificador
 
-- **Status:** proposta
+- **Status:** aceita (decisão do pesquisador em 2026-12-05, sem orientador designado; revisar quando houver)
 - **Data:** 2026-11-18
 
 ## Contexto
@@ -15,3 +15,6 @@ Usar a **4ª edição** como principal (coerente com a série histórica da PNP)
 
 ## Consequências
 Precisa de crosswalk 4ª↔5ª; decidir com o orientador (pendência P2).
+
+## Decisão (2026-12-05)
+Usar só a **4ª edição** no pré-registro. A 5ª edição não estava publicada em versão final e não há tabela de correspondência oficial 4ª↔5ª, por isso a variante A6 sai do plano. Se a 5ª for publicada antes da análise, ela pode entrar como análise exploratória, rotulada como tal.

@@ -1,10 +1,10 @@
 # Texto do formulário do OSF, campo a campo
 
-> Para copiar e colar no OSF depois do aval do orientador. A fonte de verdade é `plano-osf.md`: se mudar algo lá, mudar aqui também.
+> Para copiar e colar no OSF. Passo a passo da submissão: `docs/pre-registro/osf-passo-a-passo.md`. A fonte de verdade é `plano-osf.md`: se mudar algo lá, mudar aqui também.
 >
 > **Modelo recomendado:** *Preregistration Template for Secondary Data Analysis* (van den Akker et al., 2021, *Meta-Psychology* 5). É feito para dados que já existem e tem a seção de conhecimento prévio dos dados, que é o ponto sensível deste estudo. Os títulos abaixo seguem os blocos e as perguntas desse modelo. A numeração e o texto exato das perguntas podem variar um pouco na tela do OSF: copie pelo assunto. Se o OSF só oferecer o modelo padrão (*OSF Preregistration*), a tabela no fim faz o de/para.
 >
-> **Antes de registrar:** preencher o nome do orientador; confirmar a edição do CNCT (P2); tirar um *snapshot* do repositório (tag `osf-v1`) e anexar o link. Depois do registro, colar o link em `Link OSF:` no `plano-osf.md`; isso libera o `run_models.py`.
+> **Antes de registrar:** conferir que a tag `osf-v1` existe no GitHub e colar o link dela no campo de identificadores. Depois do registro, colar o link do OSF em `Link OSF:` no `plano-osf.md`; isso libera o `run_models.py`.
 >
 > Idioma: o texto está em português. O OSF aceita, mas uma versão em inglês aumenta o alcance e pode ser gerada a partir desta.
 
@@ -16,7 +16,7 @@
 Aderência territorial dos cursos técnicos da Rede Federal e evasão: presencial × EaD
 
 **Autores**
-Bruno Kobi (IFSul). Orientação: _(nome do orientador)_.
+Bruno Kobi (IFSul). Orientação: a designar (o curso está no início; o plano foi fechado pelo autor e será apresentado ao orientador quando houver designação, com eventuais mudanças registradas como desvio ou em novo registro antes da análise dos desfechos).
 
 **Perguntas de pesquisa**
 1. Cursos técnicos ofertados em territórios onde o emprego ligado ao curso é relativamente concentrado têm menos evasão e mais conclusão?
@@ -38,7 +38,7 @@ Todas as hipóteses são direcionais; os testes são bicaudais com α = 0,05 e c
 **Conjuntos de dados**
 1. **Plataforma Nilo Peçanha (PNP), microdados de eficiência acadêmica, edições 2018 a 2023** (MEC/SETEC). Cada ciclo de matrícula aparece uma vez, na edição seguinte ao fim previsto, com a situação final das matrículas. Subconjunto usado: ciclos de cursos técnicos (integrado, concomitante, subsequente e PROEJA) iniciados de 2011 a 2022: 22.316 ciclos, 1.855 deles EaD.
 2. **RAIS, vínculos ativos em 31/12, 2012 a 2025** (MTE/PDET), agregados por região imediata do IBGE × subclasse CNAE 2.3 harmonizada × ano. Os 24 códigos antigos foram harmonizados para a CNAE 2.3 e conferidos com as tabelas oficiais do IBGE; 4 diferem em sucessores parciais, somando 0,37% dos vínculos de 2012–2017, e foram mantidos.
-3. **Catálogo Nacional de Cursos Técnicos (CNCT), 4ª edição** (MEC), **CNAE 2.3** e **divisão regional de 2017** (IBGE).
+3. **Catálogo Nacional de Cursos Técnicos (CNCT), 4ª edição** (MEC; a 5ª edição não estava publicada em versão final), **CNAE 2.3** e **divisão regional de 2017** (IBGE).
 4. **Mapa CNAE → curso** construído pelo autor (classificador T, spec 02), congelado em `data/reference/map_cnae_curso_v1.parquet`.
 
 **Disponibilidade e acesso**

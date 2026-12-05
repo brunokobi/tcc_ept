@@ -31,8 +31,10 @@
 | [adr/0005-indices-q-s-b.md](adr/0005-indices-q-s-b.md) | Definições operacionais de Q, S e B (Bartik sobre emprego ligado, Q com L = 0, w_T esparso) — *proposta* |
 | [adr/0006-pagina-descritiva-antes-do-g4.md](adr/0006-pagina-descritiva-antes-do-g4.md) | Página pública só descritiva (tccept.brunokobi.tech) antes do G4 — *aceita* |
 | **Pré-registro e revisão** | |
-| [pre-registro/plano-osf.md](pre-registro/plano-osf.md) | Rascunho do pré-registro |
+| [pre-registro/plano-osf.md](pre-registro/plano-osf.md) | Pré-registro, versão para o OSF (v3) |
 | [pre-registro/osf-formulario.md](pre-registro/osf-formulario.md) | Texto do formulário do OSF campo a campo, pronto para colar |
+| [pre-registro/osf-passo-a-passo.md](pre-registro/osf-passo-a-passo.md) | Passo a passo da submissão no OSF (conta, modelo, embargo, link) |
+| [pre-registro/email-coordenacao.md](pre-registro/email-coordenacao.md) | Rascunho de e-mail à coordenação sobre avançar sem orientador |
 | [pre-registro/desvios.md](pre-registro/desvios.md) | Registro de desvios do plano |
 | [declaracao-uso-ia.md](declaracao-uso-ia.md) | Declaração de uso de IA (rascunho): o que foi feito por modelo e o que foi decidido pelo autor |
 | [revisao/protocolo-revisao.md](revisao/protocolo-revisao.md) | Protocolo da revisão sistemática |

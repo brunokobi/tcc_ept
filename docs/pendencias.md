@@ -3,7 +3,7 @@
 | ID | Pendência | Por que importa | Onde decide | Status |
 |---|---|---|---|---|
 | P1 | Localização do aluno/polo na PNP | Território do aluno EaD (H2) | ADR-0002 | **resolvido:** só município da unidade (EaD registrada na unidade, sem polo); ADR-0002 aceita |
-| P2 | Edição do CNCT (4ª × 5ª) | Classificador e robustez | ADR-0001 | aberto |
+| P2 | Edição do CNCT (4ª × 5ª) | Classificador e robustez | ADR-0001 | **resolvido (2026-12-05):** 4ª edição; a 5ª não estava publicada em versão final, a variante A6 sai do plano (ADR-0001) |
 | P3 | CBO por curso no CNCT | Ponte O | spec 02 | **resolvido:** 164/189 cursos civis; ponte O testada |
 | P4 | Granularidade da RAIS | Índices | spec 01 | **resolvido:** microdados com município × subclasse × CBO, 1985–2025 |
 | P5 | Série da PNP e quebra de 2024 | Harmonização | spec 01 | **parcial:** edições 2018–2023 baixadas (safras 2017–2022); 2018 sem código de ciclo (**reconstruído**, ver o log da spec 01) e com categorias diferentes (harmonizadas); edições 2024–2025 a verificar se existem. No dados.gov.br, a última é a "Eficiência Acadêmica 2023" (arquivo alterado em 14/02/2025); a nota técnica do MEC diz que, a partir da edição 2024, matrícula e eficiência vêm unificadas (quebra de formato) |

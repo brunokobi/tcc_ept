@@ -1,6 +1,6 @@
 # ADR-0004 — Amostra de referência anotada por LLM (sem avaliador humano, por ora)
 
-- **Status:** proposta (decisão do pesquisador em 2026-11-20; levar ao orientador)
+- **Status:** aceita (decisão do pesquisador em 2026-11-20, fechada em 2026-12-05 para o pré-registro; levar ao orientador quando designado)
 - **Data:** 2026-11-20
 
 ## Contexto

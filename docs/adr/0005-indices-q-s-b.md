@@ -1,6 +1,6 @@
 # ADR-0005 — Definições operacionais de Q, S e B
 
-- **Status:** proposta (fechar antes do pré-registro); item 3 executado em 2026-11-21
+- **Status:** aceita (fechada pelo pesquisador em 2026-12-05 para o pré-registro); item 3 executado em 2026-11-21
 - **Data:** 2026-11-20
 
 ## Contexto
