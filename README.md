@@ -10,7 +10,7 @@ TCC · Especialização em EaD na Educação Profissional e Tecnológica · IFSu
 
 [![Site](https://img.shields.io/badge/site-tccept.brunokobi.tech-1c5cab?logo=googlechrome&logoColor=white)](https://tccept.brunokobi.tech)
 [![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)](#status)
-[![Fase](https://img.shields.io/badge/fase-pr%C3%A9--registro-blue)](docs/pre-registro/plano-osf.md)
+[![Fase](https://img.shields.io/badge/fase-resultados-green)](docs/pre-registro/plano-osf.md)
 [![G2](https://img.shields.io/badge/G2%20classificador-macro--F1%200%2C83-brightgreen)](docs/resultados/avaliacao-classificador-t.json)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.11-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![pandas](https://img.shields.io/badge/pandas-2.x-150458?logo=pandas&logoColor=white)](https://pandas.pydata.org/)
@@ -157,7 +157,7 @@ Relatório completo: [`docs/prospeccao/relatorio-viabilidade.md`](docs/prospecca
 
 Página interativa com estes resultados (mapa do Q por curso, classificador, convergência, poder e revisão): **[tccept.brunokobi.tech](https://tccept.brunokobi.tech)**
 
-O plano foi pré-registrado no OSF em 05/12/2026 (https://osf.io/q4fdk, embargo até 05/12/2027). Nenhum efeito foi estimado antes do registro. O que já está pronto:
+O plano foi pré-registrado no OSF em 05/12/2026 (https://osf.io/q4fdk, embargo até 05/12/2027) e os modelos foram rodados uma única vez depois do registro: a aderência estrutural não se associa à evasão (−0,16 p.p. por dp, IC 95% −0,70 a 0,38), e o crescimento do emprego no setor eleva a evasão nos cursos subsequentes (+9,8 p.p. por dp). Detalhes no [artigo](paper/artigo.md), seção 6, e em [`reports/modelos/resultados.json`](reports/modelos/resultados.json). O que está pronto:
 
 **Dados.** RAIS 2012–2025 agregada por região imediata × subclasse CNAE 2.3 (totais iguais aos oficiais, exceto 2019 no DF e em SE, [P16](docs/pendencias.md)). PNP: 22.316 ciclos técnicos iniciados em 2011–2022, 1.855 deles EaD. Verificação completa em [`verificacao-dados-completos.md`](docs/prospeccao/verificacao-dados-completos.md).
 
@@ -269,10 +269,12 @@ Tudo de uma vez: `scripts/reproduzir.sh` (com `RAIS=1` também baixa e agrega a 
 | [Pré-registro](docs/pre-registro/plano-osf.md) | Versão v3, registrada no OSF em 05/12/2026 ([osf.io/q4fdk](https://osf.io/q4fdk), embargo até 05/12/2027): hipóteses, modelos, inferência, MDE, robustez |
 | [Formulário do OSF](docs/pre-registro/osf-formulario.md) | O mesmo plano no formato do formulário do OSF, campo a campo |
 | [Uso de IA](docs/declaracao-uso-ia.md) | Declaração de uso de IA (rascunho) |
+| [Resumo para o orientador](docs/defesa/resumo-orientador.md) | Uma página com pergunta, desenho e resultados |
+| [Slides](docs/defesa/slides.md) | Apresentação em Markdown (Marp) |
 | [Site de resultados](https://tccept.brunokobi.tech) | Página pública e descritiva: classificador, mapa do Q, convergência, poder, revisão ([ADR-0006](docs/adr/0006-pagina-descritiva-antes-do-g4.md)) |
 | [Resultados](docs/resultados/) | Avaliação do classificador e índices (JSON) |
 | [Figuras](reports/figures/) | Figuras descritivas para o artigo (PNG/SVG) |
-| [Artigo (rascunho)](paper/artigo.md) | Introdução, revisão, dados, método e validação do índice; resultados após o OSF |
+| [Artigo (rascunho)](paper/artigo.md) | Rascunho v1 completo: introdução, revisão, dados, método, validação, resultados pré-registrados, discussão e conclusão |
 | [Revisão sistemática](docs/revisao/sintese.md) | Busca, triagem PRISMA e síntese preliminar |
 | [Pendências](docs/pendencias.md) | Pontos a verificar (P1–P22) |
 | [Cronograma](docs/cronograma.md) | Etapas, marcos e situação atual |

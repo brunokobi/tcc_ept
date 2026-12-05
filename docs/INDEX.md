@@ -36,6 +36,8 @@
 | [pre-registro/osf-passo-a-passo.md](pre-registro/osf-passo-a-passo.md) | Passo a passo da submissão no OSF (conta, modelo, embargo, link) |
 | [pre-registro/email-coordenacao.md](pre-registro/email-coordenacao.md) | Rascunho de e-mail à coordenação sobre avançar sem orientador |
 | [pre-registro/desvios.md](pre-registro/desvios.md) | Registro de desvios do plano |
+| [defesa/resumo-orientador.md](defesa/resumo-orientador.md) | Resumo de uma página para o orientador: pergunta, dados, desenho, resultados e onde precisa de orientação |
+| [defesa/slides.md](defesa/slides.md) | Slides da apresentação em Markdown (Marp), exportáveis para PPTX |
 | [declaracao-uso-ia.md](declaracao-uso-ia.md) | Declaração de uso de IA (rascunho): o que foi feito por modelo e o que foi decidido pelo autor |
 | [revisao/protocolo-revisao.md](revisao/protocolo-revisao.md) | Protocolo da revisão sistemática |
 | [revisao/sintese.md](revisao/sintese.md) | Busca (OpenAlex), triagem PRISMA e síntese preliminar da revisão |

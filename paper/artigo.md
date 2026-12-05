@@ -28,6 +28,8 @@ As hipóteses, registradas no OSF antes de qualquer estimação, são:
 
 H1a e H1b não se excluem: o desenho separa o **nível** da aderência, que é a estrutura do território, da **variação** de curto prazo da demanda, que é o choque, e cada um corresponde a um mecanismo.
 
+Os resultados separam os dois mecanismos. A aderência estrutural não se associa à evasão, e o intervalo de confiança exclui efeitos acima de 0,7 ponto percentual por desvio-padrão. Os choques de demanda não alteram a evasão nos cursos integrados e concomitantes, mas a elevam fortemente nos subsequentes, em que o estudante já pode trocar a escola pelo emprego. Não há diferença detectável entre presencial e EaD.
+
 ## 2. Referencial e revisão da literatura
 
 ### 2.1 EPT, território e a crítica ao ajuste ao mercado
@@ -217,6 +219,10 @@ No desfecho conclusão há um resultado na direção **oposta** à hipótese: no
 
 **Diagnósticos do Bartik.** O instrumento combina 30.371 choques (subclasse × período), com número efetivo de cerca de 1.418 e maior peso de 0,8%, o que afasta a dependência de poucos choques. Pelos pesos de Rotemberg, porém, a construção de edifícios (CNAE 4120-4/00) responde por 25% da identificação, seguida por telecomunicações (7%). A estimativa equivalente no nível dos choques (BORUSYAK; HULL; JARAVEL, 2022), que agrega S sem separar os subsequentes, é de 0,05 (erro-padrão 0,03) na evasão e 0,08 (0,04) na conclusão. No balanço, os choques se correlacionam com o Q do ano base (t ≈ −3,6), o que já estava declarado no registro; não se correlacionam com matrículas, duração, EaD nem tipo de oferta.
 
+### 6.3 Análises exploratórias
+
+Previstas no registro e rotuladas como exploratórias, as inclinações de Q por eixo tecnológico, região e tipo de oferta não mostram heterogeneidade: depois do ajuste de Benjamini–Hochberg, nenhum grupo tem p abaixo de 0,36 em nenhum dos dois desfechos. As maiores estimativas pontuais (Turismo, Hospitalidade e Lazer; Nordeste) apontam na direção de H1a nos dois desfechos, menos evasão e mais conclusão, mas com intervalos amplos e sem significância após o ajuste. O estudo de evento e a decomposição por SHAP, também listados como exploratórios, não foram executados nesta versão: o primeiro depende de uma fonte de eventos de abertura e fechamento de estabelecimentos ainda não definida (pendência P6).
+
 ## 7. Discussão
 
 **O território estrutural não explica a evasão.** O resultado central é um nulo bem medido. Comparando o mesmo curso em campi onde seu setor pesa mais ou menos, a evasão praticamente não muda, e o intervalo de confiança exclui efeitos acima de 0,7 ponto, pequenos diante de uma evasão média de 44%. O mecanismo de pertencimento, em que o curso ligado à economia local dá sentido à formação e retém o estudante, não aparece nos dados com essa medida. Duas leituras são compatíveis com isso. A primeira é substantiva: a decisão de evadir depende mais de fatores individuais, institucionais e pedagógicos, que a literatura de permanência destaca (seção 2.2), do que da estrutura produtiva do lugar. A segunda é de medida: Q captura o emprego formal no setor, não a percepção do estudante sobre suas chances, nem o emprego informal. O nulo vale para a aderência como a lei a descreve, isto é, a estrutura produtiva do território, e não exclui que vínculos mais diretos (estágios, parcerias com empresas) importem.
@@ -239,6 +245,12 @@ No desfecho conclusão há um resultado na direção **oposta** à hipótese: no
 - **Concentração do instrumento.** Um quarto da identificação de H1b vem de uma subclasse (construção de edifícios); a magnitude dos efeitos nos subsequentes depende desse setor.
 - **Desvio do plano.** O logit fracionário remove grupos de efeito fixo com desfecho constante (separação), regra não prevista no registro; afeta cerca de 0,2% dos ciclos e só esse modelo.
 - **Triagem da revisão por modelo de linguagem**, ainda sem conferência humana; a conferência de uma amostra e a leitura do texto completo dos incluídos estão previstas.
+
+## 9. Conclusão
+
+Este estudo mediu, pela primeira vez em escala nacional, a aderência territorial da oferta técnica da Rede Federal, com um mapeamento entre atividades econômicas e cursos feito por modelos de linguagem e validado por um caminho independente, e testou sua relação com a evasão sob um plano pré-registrado. A aderência estrutural, isto é, o peso do setor do curso no emprego do território, não explica a evasão: o efeito estimado é próximo de zero, com precisão suficiente para descartar efeitos relevantes. O que se associa à evasão é a conjuntura: nos cursos subsequentes, o crescimento do emprego no setor durante o ciclo eleva a evasão e reduz a conclusão, como prevê o custo de oportunidade. Nos cursos integrados e concomitantes, o mesmo crescimento não aumenta a evasão e se associa a mais conclusão, resultado contrário ao previsto que pede replicação.
+
+Para a gestão da Rede, a lição é dupla. Alinhar a oferta ao território pode ter outros méritos, mas não é, por si, uma política de permanência. E a permanência no subsequente depende de reconhecer que o estudante disputa seu tempo com o mercado, sobretudo quando o setor contrata. Ficam abertas a pergunta sobre a EaD, para a qual faltam dados de localização do estudante e poder estatístico, e a validação humana do mapeamento, que reforçaria a principal contribuição metodológica.
 
 ## Disponibilidade de dados e código
 
